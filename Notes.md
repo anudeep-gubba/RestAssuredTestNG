@@ -1,5 +1,29 @@
 # Rest Assured — Complete Notes
 
+*A beginner-friendly, hands-on guide to testing REST APIs in Java with Rest Assured + TestNG.*
+
+## Before You Start
+
+**What you should already know:** basic Java (classes, methods, imports) and how to run a Maven
+project (`mvn test`). You do **not** need any prior API-testing experience — every REST/HTTP/JSON
+term used below is explained the first time it shows up, and there's a [Glossary](#glossary) at
+the very end for quick lookups.
+
+**What this repo actually has right now:** just `pom.xml`, `README.md`, and this file — no `src`
+folder yet. [§17 Project Structure to Create](#17-project-structure-to-create) shows exactly what
+to add.
+
+**How to read these notes:**
+- **Part 1–2** build the mental model — what Rest Assured is, and how a request/response actually
+  works. Mostly reading, a little code.
+- **Part 3–4** are hands-on: copy-pasteable, runnable TestNG tests against free public APIs
+  (`jsonplaceholder.typicode.com`, `httpbin.org`) — no real backend or API key needed, so you can
+  run every example in this file as-is.
+
+If a term feels unfamiliar the first time you read it, keep going — it's almost always explained
+either right there or a few lines later.
+
+---
 
 ## Table of Contents
 
@@ -26,47 +50,62 @@
 **Part 3 — Response Validation & Extraction**
 
 16. [Project Setup](#16-project-setup)
-17. [POJOs Used Below](#17-pojos-used-below)
-18. [Status Code & Status Line Validation](#18-status-code--status-line-validation)
-19. [Response Header Validation](#19-response-header-validation)
-20. [Response Body Validation](#20-response-body-validation)
-21. [JSONPath — Nested Objects & Arrays](#21-jsonpath--nested-objects--arrays)
-22. [Extracting Data from Arrays](#22-extracting-data-from-arrays)
-23. [Hamcrest Matchers](#23-hamcrest-matchers)
-24. [Combining Multiple Assertions](#24-combining-multiple-assertions)
-25. [Validation vs Extraction, `extract()`](#25-validation-vs-extraction-extract)
-26. [Extracting Headers & Cookies](#26-extracting-headers--cookies)
-27. [Response Time & Content-Type Validation](#27-response-time--content-type-validation)
-28. [Response as String & Pretty Print](#28-response-as-string--pretty-print)
-29. [Collection Size / Contents / Negative Validation](#29-collection-size--contents--negative-validation)
-30. [Complete Validation Example](#30-complete-validation-example)
+17. [Project Structure to Create](#17-project-structure-to-create)
+18. [Sample CRUD Test Class](#18-sample-crud-test-class)
+19. [Running the Tests](#19-running-the-tests)
+20. [POJOs Used Below](#20-pojos-used-below)
+21. [Status Code & Status Line Validation](#21-status-code--status-line-validation)
+22. [Response Header Validation](#22-response-header-validation)
+23. [Hamcrest Matchers — Assertion Building Blocks](#23-hamcrest-matchers--assertion-building-blocks)
+24. [Response Body Validation](#24-response-body-validation)
+25. [JSONPath — Nested Objects & Arrays](#25-jsonpath--nested-objects--arrays)
+26. [Extracting Data from Arrays](#26-extracting-data-from-arrays)
+27. [Combining Multiple Assertions](#27-combining-multiple-assertions)
+28. [Validation vs Extraction, `extract()`](#28-validation-vs-extraction-extract)
+29. [Extracting Headers & Cookies](#29-extracting-headers--cookies)
+30. [Response Time & Content-Type Validation](#30-response-time--content-type-validation)
+31. [Response as String & Pretty Print](#31-response-as-string--pretty-print)
+32. [Collection Size / Contents / Negative Validation](#32-collection-size--contents--negative-validation)
+33. [Complete Validation Example](#33-complete-validation-example)
 
 **Part 4 — Advanced Rest Assured**
 
-31. [Authentication (Basic, Preemptive, Bearer/OAuth2)](#31-authentication-basic-preemptive-beareroauth2)
-32. [Serialization (Object → JSON)](#32-serialization-object--json)
-33. [Deserialization (JSON → Object)](#33-deserialization-json--object)
-34. [Deserializing JSON Arrays into `List<T>`](#34-deserializing-json-arrays-into-listt)
-35. [Advanced JSONPath — Filtering](#35-advanced-jsonpath--filtering)
-36. [PUT & DELETE Requests](#36-put--delete-requests)
-37. [POST → Serialize → Send → Deserialize (Full Round Trip)](#37-post--serialize--send--deserialize-full-round-trip)
-38. [Full Runnable Test Class](#38-full-runnable-test-class)
+34. [Authentication (Basic, Preemptive, Bearer/OAuth2)](#34-authentication-basic-preemptive-beareroauth2)
+35. [Serialization (Object → JSON)](#35-serialization-object--json)
+36. [Deserialization (JSON → Object)](#36-deserialization-json--object)
+37. [Deserializing JSON Arrays into `List<T>`](#37-deserializing-json-arrays-into-listt)
+38. [Advanced JSONPath — Filtering](#38-advanced-jsonpath--filtering)
+39. [PUT & DELETE Requests](#39-put--delete-requests)
+40. [POST → Serialize → Send → Deserialize (Full Round Trip)](#40-post--serialize--send--deserialize-full-round-trip)
+41. [Full Runnable Test Class](#41-full-runnable-test-class)
+
+**Appendix**
+
+- [Glossary](#glossary)
 
 ---
 
 ## 1. What is Rest Assured?
 
-Open-source **Java library** for testing/validating REST APIs. Acts as a headless client (no GUI needed).
+Rest Assured is an **open-source Java library** for testing and validating REST APIs — the
+back-end endpoints that return data (usually JSON) instead of a rendered web page. It's a
+**headless client**: it sends real HTTP requests and reads real HTTP responses entirely in code,
+with no browser or GUI involved. Think of it as the code equivalent of a tool like Postman, except
+it lives inside your Java test suite so API checks run automatically alongside the rest of your
+automated tests.
 
-> Automates REST API testing using Java.
+> In one line: **Rest Assured automates REST API testing using Java.**
 
-Supports HTTP methods: `GET`, `POST`, `PUT`, `DELETE`, `PATCH`, `OPTIONS`, `HEAD`
-
-Validates: parameters, headers, cookies, responses, JSON, XML
+It supports every common HTTP method — `GET`, `POST`, `PUT`, `DELETE`, `PATCH`, `OPTIONS`, `HEAD`
+— and can validate every part of a response: status code, headers, cookies, and body content, in
+both JSON and XML.
 
 ---
 
 ## 2. Why Use It?
+
+Compared to sending requests with a raw HTTP client and hand-parsing the response yourself, Rest
+Assured removes most of the boilerplate:
 
 - **Open source** — free, active community
 - **Simplifies testing** — easier than raw HTTP clients
@@ -77,6 +116,8 @@ Validates: parameters, headers, cookies, responses, JSON, XML
 ---
 
 ## 3. Key Features
+
+A quick reference of what Rest Assured gives you out of the box:
 
 | Feature | Description |
 |---|---|
@@ -92,7 +133,10 @@ Validates: parameters, headers, cookies, responses, JSON, XML
 
 ## 4. DSL Syntax & Request Flow
 
-Rest Assured uses a BDD-style, human-readable DSL:
+**DSL** stands for **Domain-Specific Language** — a small, focused vocabulary built for one job
+(here: describing HTTP requests and responses) instead of general-purpose code. Rest Assured's DSL
+reads almost like an English sentence, in the same `given/when/then` style used by BDD
+(Behavior-Driven Development) tools like Cucumber:
 
 ```java
 given()
@@ -122,7 +166,8 @@ Validate Response
 
 ## 5. RequestSpecification
 
-`RequestSpecification` represents the details of an API request. It can contain:
+Every Rest Assured test starts by describing the request you want to send — that description is
+called a `RequestSpecification`, and you build it up inside `given()`. It can contain:
 
 - Base URI
 - Headers
@@ -144,6 +189,10 @@ given()
 
 ## 6. HTTP Methods
 
+If you're new to REST APIs: an API exposes URLs called **endpoints**, and you interact with the
+same endpoint differently depending on which HTTP method you send — the method tells the server
+*what you intend to do* to that resource.
+
 | Method  | Purpose                       |
 | ------- | ------------------------------ |
 | GET     | Retrieve data                 |
@@ -154,7 +203,8 @@ given()
 | HEAD    | Retrieve headers              |
 | OPTIONS | Retrieve supported operations |
 
-Basic examples:
+Basic examples (just showing the syntax — these don't specify a `baseUri` yet, so they won't run
+standalone; fully runnable versions with a real host start in Part 3):
 
 ```java
 given().when().get("/users");
@@ -168,7 +218,8 @@ given().when().delete("/users/1");
 
 ## 7. Request Parameters
 
-**Query Parameters** — part of the query string:
+**Query Parameters** — appended to the URL after a `?`, typically used for filtering, sorting, or
+pagination:
 
 ```text
 /users?page=2
@@ -177,7 +228,8 @@ given().when().delete("/users/1");
 .queryParam("page", 2)
 ```
 
-**Path Parameters** — part of the resource path:
+**Path Parameters** — embedded directly in the URL path, typically used to identify *which*
+resource you mean (e.g. which user):
 
 ```text
 /users/123
@@ -186,21 +238,23 @@ given().when().delete("/users/1");
 .pathParam("id", 123)
 ```
 
-**Form Parameters** — used when sending form-based data.
+**Form Parameters** — used when sending form-encoded data (like an HTML form submission), as
+opposed to a JSON body.
 
 ---
 
 ## 8. Request Headers
 
-Headers provide additional information about the request. Common examples:
+Headers are extra metadata sent alongside a request — they describe the request without being
+part of its actual content. Common examples:
 
 ```text
-Content-Type
-Accept
-Authorization
+Content-Type    — what format the request body is in (e.g. application/json)
+Accept          — what format you want the response in
+Authorization   — credentials/tokens for authenticating the request
 ```
 
-Rest Assured allows headers to be added individually or together:
+Rest Assured lets you add headers individually or several at once:
 
 ```java
 .header("Accept", "application/json")
@@ -210,9 +264,12 @@ Rest Assured allows headers to be added individually or together:
 
 ## 9. Request Body
 
-For methods such as POST, PUT, and PATCH, Rest Assured allows a request body to be supplied along with the appropriate content type.
+For methods such as POST, PUT, and PATCH, you usually need to send data along with the request —
+that data is the **request body**. Most REST APIs speak **JSON** (JavaScript Object Notation): a
+lightweight text format for structured data, written as key–value pairs, optionally nested inside
+objects (`{ }`) and arrays (`[ ]`).
 
-Example:
+Example request body:
 
 ```json
 {
@@ -225,7 +282,7 @@ Example:
 
 ## 10. The Response Object
 
-After sending a request, Rest Assured provides a `Response` object containing:
+After sending a request, Rest Assured hands you back a `Response` object containing:
 
 - Status code
 - Status line
@@ -253,15 +310,18 @@ Response
    └── Body
 ```
 
-The response body can be read as a String or processed as JSON/XML.
+The response body can be read as a plain String, or parsed as structured JSON/XML — which is
+exactly what JSONPath (next section) is for.
 
 ---
 
 ## 11. JSONPath
 
-For JSON responses, Rest Assured provides **JSONPath** to navigate and extract specific data.
+For JSON responses, Rest Assured provides **JSONPath** — a query language for picking a specific
+value out of a JSON document by describing *where* it lives, instead of manually digging through
+nested maps and lists yourself.
 
-Example:
+Given this JSON:
 
 ```json
 {
@@ -270,7 +330,20 @@ Example:
 }
 ```
 
-You can access `id` and `name` directly. JSONPath becomes especially useful when dealing with nested JSON and arrays (e.g. `$['store']['book'][3]['title']`).
+The *formal* JSONPath syntax to reach `id` is `$.id` or `$['id']` (the `$` means "the whole
+document"). Rest Assured also accepts a shorter, simplified path when you use it inside `.body()`
+or `.path()` — you'll see both styles throughout this file:
+
+| You want | Simplified path (used in `.body("...")`) | Formal JSONPath |
+|---|---|---|
+| Top-level field | `"id"` | `$.id` |
+| Nested field | `"address.city"` | `$.address.city` |
+| Array element by index | `"[0].userId"` | `$[0].userId` |
+| Every value of a field across an array | `"title"` (with `getList`) | `$..title` |
+
+JSONPath becomes especially useful once JSON gets deeply nested or contains arrays — e.g. reaching
+a book's title inside a store's inventory: `$['store']['book'][3]['title']`. §25 and §26 put this
+into practice against a real API.
 
 ---
 
@@ -346,43 +419,272 @@ RequestSpecification · HTTP methods · Query parameters · Path parameters · H
 
 > Rest Assured lets you **build a request, send it to the API, receive the response, and access/validate the response data** — all in readable, BDD-style Java code.
 
+If any of this still feels abstract, that's expected — it'll click once you run real code, starting
+right now in Part 3.
+
+---
+
 ## 16. Project Setup
 
-`pom.xml` dependencies (Java 11+, Maven):
+`pom.xml` dependencies (this matches what's actually in this repo's `pom.xml`, Java 21 + Maven):
 
 ```xml
 <dependencies>
+    <!-- Source: https://mvnrepository.com/artifact/io.rest-assured/rest-assured -->
     <dependency>
         <groupId>io.rest-assured</groupId>
         <artifactId>rest-assured</artifactId>
-        <version>5.4.0</version>
-        <scope>test</scope>
+        <version>5.5.6</version>
     </dependency>
+    <!-- Source: https://mvnrepository.com/artifact/org.testng/testng -->
     <dependency>
         <groupId>org.testng</groupId>
         <artifactId>testng</artifactId>
-        <version>7.10.2</version>
-        <scope>test</scope>
-    </dependency>
-    <dependency>
-        <groupId>org.hamcrest</groupId>
-        <artifactId>hamcrest</artifactId>
-        <version>2.2</version>
+        <version>7.11.0</version>
         <scope>test</scope>
     </dependency>
 </dependencies>
 ```
 
-Static imports used throughout:
+Note: there's no separate Hamcrest dependency here — `rest-assured` already pulls Hamcrest in
+**transitively** (as a dependency of a dependency), so `org.hamcrest.Matchers.*` is available for
+free the moment `rest-assured` is on the classpath.
+
+Static imports used throughout this file (add these to the top of any test class you write):
 
 ```java
 import static io.restassured.RestAssured.*;
 import static org.hamcrest.Matchers.*;
 ```
 
+A **static import** lets you call `given()` instead of `RestAssured.given()`, and `equalTo(...)`
+instead of `Matchers.equalTo(...)` — purely a readability shortcut, nothing more.
+
 ---
 
-## 17. POJOs Used Below
+## 17. Project Structure to Create
+
+This repo currently only has `pom.xml` — there's no `src` folder yet. Since dependencies are
+already configured (§16), the fastest path to a working, runnable test suite is to create the
+folders below and drop in one CRUD test class, before circling back to learn each concept
+individually in the rest of Part 3 & 4.
+
+```text
+src
+└── test
+    └── java
+        ├── models
+        │   └── Post.java        # POJO for serialization/deserialization (optional but handy)
+        └── tests
+            └── CrudTests.java   # the 4 CRUD tests below
+```
+
+```bash
+mkdir -p src/test/java/models src/test/java/tests
+```
+
+`Post.java` (same shape used throughout this file, maps `https://jsonplaceholder.typicode.com/posts/{id}`):
+
+```java
+package models;
+
+public class Post {
+    private int userId;
+    private int id;
+    private String title;
+    private String body;
+
+    public int getUserId() { return userId; }
+    public void setUserId(int userId) { this.userId = userId; }
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
+    public String getBody() { return body; }
+    public void setBody(String body) { this.body = body; }
+}
+```
+
+---
+
+## 18. Sample CRUD Test Class
+
+One TestNG class covering **Create (POST)**, **Read (GET)**, **Update (PUT)**, and **Delete (DELETE)**
+against the public `jsonplaceholder.typicode.com` API — no auth needed, safe to run repeatedly since
+it's a fake/mock REST API that just echoes back what you send.
+
+`src/test/java/tests/CrudTests.java`:
+
+```java
+package tests;
+
+import io.restassured.http.ContentType;
+import io.restassured.response.Response;
+import models.Post;
+import org.testng.annotations.Test;
+
+import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.*;
+import static org.testng.Assert.assertEquals;
+
+public class CrudTests {
+
+    private static final String BASE_URI = "https://jsonplaceholder.typicode.com";
+
+    // ---------- CREATE (POST) ----------
+    @Test
+    public void createPost() {
+        Post newPost = new Post();
+        newPost.setUserId(10);
+        newPost.setTitle("Learning Rest Assured CRUD");
+        newPost.setBody("This post is created via a POST request.");
+
+        Post created =
+            given()
+                .baseUri(BASE_URI)
+                .contentType(ContentType.JSON)
+                .body(newPost)
+            .when()
+                .post("/posts")
+            .then()
+                .statusCode(201)
+                .body("title", equalTo(newPost.getTitle()))
+                .extract()
+                .as(Post.class);
+
+        assertEquals(created.getTitle(), newPost.getTitle());
+        System.out.println("Created post id: " + created.getId());
+    }
+
+    // ---------- READ (GET) ----------
+    @Test
+    public void readPost() {
+        given()
+            .baseUri(BASE_URI)
+        .when()
+            .get("/posts/1")
+        .then()
+            .statusCode(200)
+            .body("id", equalTo(1))
+            .body("userId", equalTo(1))
+            .body("title", not(emptyString()));
+    }
+
+    // ---------- UPDATE (PUT) ----------
+    @Test
+    public void updatePost() {
+        Post updatedPost = new Post();
+        updatedPost.setUserId(1);
+        updatedPost.setTitle("Updated Title via PUT");
+        updatedPost.setBody("Updated body content.");
+
+        given()
+            .baseUri(BASE_URI)
+            .contentType(ContentType.JSON)
+            .body(updatedPost)
+        .when()
+            .put("/posts/1")
+        .then()
+            .statusCode(200)
+            .body("title", equalTo("Updated Title via PUT"));
+    }
+
+    // ---------- DELETE ----------
+    @Test
+    public void deletePost() {
+        given()
+            .baseUri(BASE_URI)
+        .when()
+            .delete("/posts/1")
+        .then()
+            .statusCode(200); // jsonplaceholder returns 200 with an empty {} body
+    }
+}
+```
+
+---
+
+## 19. Running the Tests
+
+**Option A — Maven CLI:**
+
+```bash
+mvn test
+```
+
+This picks up any class ending in `*Test`/`*Tests` (or annotated with `@Test`) via the Maven
+Surefire plugin's TestNG support — no extra config needed for a quick run, but adding a
+`testng.xml` (below) gives explicit control over which suites/tests run.
+
+**Option B — `testng.xml` suite file** (place at the project root):
+
+```xml
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="CrudSuite">
+    <test name="CrudTests">
+        <classes>
+            <class name="tests.CrudTests"/>
+        </classes>
+    </test>
+</suite>
+```
+
+Run it with:
+
+```bash
+mvn test -DsuiteXmlFile=testng.xml
+```
+
+**Option C — IDE:** right-click `CrudTests.java` → **Run 'CrudTests'** (IntelliJ auto-detects the
+TestNG annotations once the `testng` dependency in `pom.xml` is resolved).
+
+**Quick sanity check:** all four tests should pass independently — `jsonplaceholder` is a mock
+API, so `createPost` doesn't persist a real row, and `deletePost` doesn't actually remove `/posts/1`
+for anyone else. That's what makes it safe for practicing full CRUD flows.
+
+---
+
+## 20. POJOs Used Below
+
+A **POJO** (Plain Old Java Object) is just a class with private fields plus public getters/setters —
+no special base class, no framework annotations required. Rest Assured uses one of two JSON
+libraries under the hood (Jackson or Gson, whichever is on the classpath) to convert between JSON
+and POJOs automatically:
+
+- **Serialization** (Java → JSON): pass a POJO instance to `.body(someObject)` on a request, and it
+  gets turned into a JSON request body — see [§35 Serialization](#35-serialization-object--json).
+- **Deserialization** (JSON → Java): call `.extract().as(SomeClass.class)` on a response, and the
+  JSON gets turned back into a POJO you can call getters on — see
+  [§36 Deserialization](#36-deserialization-json--object) and
+  [§37 Deserializing JSON Arrays into `List<T>`](#37-deserializing-json-arrays-into-listt).
+
+The mapping is done **by field name**: each JSON key must match a field name in the class (getter/setter
+included) for the value to land in the right place. A field with no matching JSON key is simply left
+at its default (`0`, `null`, etc.); a JSON key with no matching field is ignored.
+
+The four classes below are the POJOs referenced throughout the rest of this file (Parts 3 & 4), and
+they mirror two real endpoints from `jsonplaceholder.typicode.com`:
+
+| Class | Maps to | Notes |
+|---|---|---|
+| `Post` | `GET/POST /posts/{id}` | Flat — 4 primitive/String fields, no nesting. Used directly in [§18 Sample CRUD Test Class](#18-sample-crud-test-class) and the serialization/deserialization examples. |
+| `User` | `GET /users/{id}` | The top-level object for a user; has a nested `Address` and a nested `Company`. |
+| `Address` | `User.address` | Nested inside `User`; itself has a nested `Geo` object — demonstrates a **two-level-deep** nested POJO. |
+| `Geo` | `User.address.geo` | The innermost object (`lat`/`lng` coordinates) — only reachable via `user.getAddress().getGeo()`. |
+| `Company` | `User.company` | A second, sibling nested object inside `User` (alongside `Address`). |
+
+So a single `User` object mirrors this JSON shape:
+
+```text
+User
+├── id, name, username, email, phone, website
+├── address: Address
+│   ├── street, suite, city, zipcode
+│   └── geo: Geo
+│       └── lat, lng
+└── company: Company
+    └── name, catchPhrase, bs
+```
 
 ```java
 // Post.java  — maps https://jsonplaceholder.typicode.com/posts/{id}
@@ -476,7 +778,12 @@ public class User {
 
 ---
 
-## 18. Status Code & Status Line Validation
+## 21. Status Code & Status Line Validation
+
+Every HTTP response starts with a **status code** — a 3-digit number the server uses to say what
+happened (`200` = OK, `201` = Created, `404` = Not Found, `500` = Server Error, and so on). The
+**status line** is the full first line of the raw response, e.g. `HTTP/1.1 200 OK`. Both are
+checked inside `.then()`, which is where every validation in this file happens:
 
 ```java
 @Test
@@ -500,9 +807,16 @@ public void statusLineValidation() {
 }
 ```
 
+`containsString("200")` is a **Hamcrest matcher** — a readable way of expressing "the status line
+should contain the text 200" instead of a raw string comparison. §23 covers matchers properly;
+for now, read `containsString(x)` as "must contain x somewhere".
+
 ---
 
-## 19. Response Header Validation
+## 22. Response Header Validation
+
+Just like you can send headers on a request (§8), the server sends headers back on the response —
+and you can assert on them the same way you assert on status codes:
 
 ```java
 @Test
@@ -528,9 +842,63 @@ public void multipleHeaderValidation() {
 }
 ```
 
+`httpbin.org/response-headers` is a test endpoint that simply echoes back whatever headers you
+pass it as query params — handy for practicing header assertions without needing a real API that
+sets custom headers.
+
 ---
 
-## 20. Response Body Validation
+## 23. Hamcrest Matchers — Assertion Building Blocks
+
+You've already seen `containsString(...)` and `equalTo(...)` used above — both are **Hamcrest
+matchers**. Hamcrest is a small assertion library (bundled transitively with `rest-assured`, see
+§16) that lets you describe *what a value should look like* in plain, readable English instead of
+writing raw comparison logic yourself. Every `.body(path, matcher)` or `.header(name, matcher)` call
+in this file takes a matcher as its second argument.
+
+The matchers you'll run into throughout this file:
+
+| Matcher | Meaning |
+|---|---|
+| `equalTo(x)` | value must equal `x` exactly |
+| `not(matcher)` | value must **not** satisfy `matcher` |
+| `emptyString()` | value must be `""` (used with `not(...)` to mean "must not be blank") |
+| `containsString(x)` | value (a string) must contain `x` somewhere |
+| `greaterThan(x)` / `lessThan(x)` | numeric comparison |
+| `hasItem(x)` | a collection must contain `x` somewhere |
+| `hasItems(x, y, ...)` | a collection must contain all of `x, y, ...` |
+| `hasSize(n)` | a collection must have exactly `n` elements |
+| `everyItem(matcher)` | every element in a collection must satisfy `matcher` |
+
+```java
+@Test
+public void hamcrestMatchersDemo() {
+    given()
+        .baseUri("https://jsonplaceholder.typicode.com")
+    .when()
+        .get("/posts/1")
+    .then()
+        .body("userId", equalTo(1))                     // equalTo()
+        .body("title", not(emptyString()))               // not()
+        .body("id", greaterThan(0))                       // greaterThan()
+        .body("id", lessThan(101));                        // lessThan()
+
+    given()
+        .baseUri("https://jsonplaceholder.typicode.com")
+    .when()
+        .get("/posts")
+    .then()
+        .body("userId", hasItem(1))                        // hasItem()
+        .body("userId", hasItems(1, 2, 3));                 // hasItems()
+}
+```
+
+---
+
+## 24. Response Body Validation
+
+`.body(jsonPath, matcher)` is how you assert on values inside the JSON response body — pick a
+field by its (simplified) JSONPath (§11), then check it with a Hamcrest matcher (§23):
 
 ```java
 @Test
@@ -548,7 +916,10 @@ public void bodyValidation() {
 
 ---
 
-## 21. JSONPath — Nested Objects & Arrays
+## 25. JSONPath — Nested Objects & Arrays
+
+Reaching a nested field is just dot notation (`parent.child`), and reaching an array element is
+just a numeric index in brackets (`[n]`) — both are the simplified JSONPath style introduced in §11:
 
 ```java
 @Test
@@ -580,7 +951,12 @@ public void jsonArrayIndexValidation() {
 
 ---
 
-## 22. Extracting Data from Arrays
+## 26. Extracting Data from Arrays
+
+Sometimes you don't want to *assert* on a value — you want to pull it out and use it (print it,
+loop over it, feed it into another request). That's **extraction**, not validation (§28 covers the
+distinction properly). `response.jsonPath().getList(field, Type)` extracts every value of `field`
+across a JSON array into a Java `List`:
 
 ```java
 @Test
@@ -599,34 +975,10 @@ public void extractListOfValues() {
 
 ---
 
-## 23. Hamcrest Matchers
+## 27. Combining Multiple Assertions
 
-```java
-@Test
-public void hamcrestMatchersDemo() {
-    given()
-        .baseUri("https://jsonplaceholder.typicode.com")
-    .when()
-        .get("/posts/1")
-    .then()
-        .body("userId", equalTo(1))                     // equalTo()
-        .body("title", not(emptyString()))               // not()
-        .body("id", greaterThan(0))                       // greaterThan()
-        .body("id", lessThan(101));                        // lessThan()
-
-    given()
-        .baseUri("https://jsonplaceholder.typicode.com")
-    .when()
-        .get("/posts")
-    .then()
-        .body("userId", hasItem(1))                        // hasItem()
-        .body("userId", hasItems(1, 2, 3));                 // hasItems()
-}
-```
-
----
-
-## 24. Combining Multiple Assertions
+Because `.then()` returns itself after each check, you can chain as many validations as you want
+onto a single request/response — no need to repeat the request to check different things:
 
 ```java
 @Test
@@ -646,7 +998,12 @@ public void combinedAssertions() {
 
 ---
 
-## 25. Validation vs Extraction, `extract()`
+## 28. Validation vs Extraction, `extract()`
+
+Two different questions you can ask about the same response:
+
+- **Validation** — *"Is this true about the response?"* (a pass/fail check, done inside `.then()`)
+- **Extraction** — *"What is this value?"* (pulling data out to use it, via `.extract()`)
 
 ```java
 @Test
@@ -686,7 +1043,11 @@ public void validationVsExtraction() {
 
 ---
 
-## 26. Extracting Headers & Cookies
+## 29. Extracting Headers & Cookies
+
+Headers and cookies can be extracted the same way as body values. A **cookie** is a small piece of
+data the server asks the client to store and send back on future requests (often used for sessions
+or auth):
 
 ```java
 @Test
@@ -719,7 +1080,10 @@ public void extractCookie() {
 
 ---
 
-## 27. Response Time & Content-Type Validation
+## 30. Response Time & Content-Type Validation
+
+Two more things worth checking beyond status/body: how long the request took, and what format the
+response body actually is (`Content-Type`):
 
 ```java
 @Test
@@ -745,7 +1109,10 @@ public void contentTypeValidation() {
 
 ---
 
-## 28. Response as String & Pretty Print
+## 31. Response as String & Pretty Print
+
+When a test fails and you need to see exactly what the server sent back, these two are your
+debugging tools — one gives you the raw body as text, the other prints it nicely formatted:
 
 ```java
 @Test
@@ -765,7 +1132,11 @@ public void responseAsStringAndPrettyPrint() {
 
 ---
 
-## 29. Collection Size / Contents / Negative Validation
+## 32. Collection Size / Contents / Negative Validation
+
+Beyond checking individual fields, you can assert on an entire array's size or contents — and
+**negative validation** means asserting something is *not* true (equally valid and often just as
+important as asserting what *is* true):
 
 ```java
 @Test
@@ -802,9 +1173,15 @@ public void negativeValidation() {
 }
 ```
 
+`"$"` here means "the whole response body" — useful when the body itself is a JSON array (as
+`/posts?userId=1` is), rather than an object with a named array field.
+
 ---
 
-## 30. Complete Validation Example
+## 33. Complete Validation Example
+
+Everything from §21–§32 combined into one realistic test — status, content type, a header, and
+several body fields, including a nested one:
 
 ```java
 @Test
@@ -826,9 +1203,19 @@ public void completeValidationExample() {
 
 ---
 
-## 31. Authentication (Basic, Preemptive, Bearer/OAuth2)
+## 34. Authentication (Basic, Preemptive, Bearer/OAuth2)
 
-`httpbin.org` has dedicated endpoints built exactly for testing auth flows.
+Many real APIs require you to prove who you are before they'll respond. Three common styles, all
+supported via `.auth()`:
+
+- **Basic auth** — a username/password sent with each request. `.auth().basic(user, pass)`.
+- **Preemptive basic auth** — same as above, but the credentials are sent on the *first* request
+  instead of waiting for the server to challenge with a `401` first (some servers require this).
+  `.auth().preemptive().basic(user, pass)`.
+- **Bearer token / OAuth2** — a token (obtained separately, e.g. from a login endpoint) sent in the
+  `Authorization: Bearer <token>` header. `.auth().oauth2(token)`.
+
+`httpbin.org` has dedicated endpoints built exactly for practicing these:
 
 ```java
 @Test
@@ -903,7 +1290,11 @@ public void bearerTokenOAuth2() {
 
 ---
 
-## 32. Serialization (Object → JSON)
+## 35. Serialization (Object → JSON)
+
+**Serialization** means turning a Java object into JSON text. Instead of hand-building a JSON
+string for a request body, build a POJO (§20) and hand it straight to `.body(...)` — Rest Assured
+converts it automatically:
 
 ```java
 @Test
@@ -928,7 +1319,10 @@ public void serializationDemo() {
 
 ---
 
-## 33. Deserialization (JSON → Object)
+## 36. Deserialization (JSON → Object)
+
+**Deserialization** is the reverse: turning a JSON response back into a Java object you can call
+getters on, instead of pulling individual fields out with JSONPath one at a time:
 
 ```java
 @Test
@@ -966,7 +1360,10 @@ public void deserializeNestedObject() {
 
 ---
 
-## 34. Deserializing JSON Arrays into `List<T>`
+## 37. Deserializing JSON Arrays into `List<T>`
+
+The same idea as §36, but for an entire JSON array of objects at once — each element becomes one
+POJO instance in a `List`:
 
 ```java
 @Test
@@ -998,10 +1395,10 @@ public void deserializeUsersArray() {
 
 ---
 
-## 35. Advanced JSONPath — Filtering
+## 38. Advanced JSONPath — Filtering
 
-Rest Assured's JsonPath supports Groovy-style `findAll` closures for filtering collections —
-e.g. "find posts where the title is longer than 40 characters."
+Rest Assured's JsonPath supports Groovy-style `findAll { ... }` closures — a compact way to filter
+a collection down to only the elements matching a condition, without writing a manual Java loop:
 
 ```java
 @Test
@@ -1026,9 +1423,15 @@ public void jsonPathFiltering() {
 }
 ```
 
+`it` refers to "the current element being examined" — same idea as a lambda parameter, just
+Groovy's default name for it.
+
 ---
 
-## 36. PUT & DELETE Requests
+## 39. PUT & DELETE Requests
+
+§18 already bundled PUT and DELETE together with POST/GET as a quick-start CRUD class. Here they're
+shown on their own, matching the topic-by-topic structure of the rest of this Part:
 
 ```java
 @Test
@@ -1062,7 +1465,10 @@ public void deleteRequest() {
 
 ---
 
-## 37. POST → Serialize → Send → Deserialize (Full Round Trip)
+## 40. POST → Serialize → Send → Deserialize (Full Round Trip)
+
+This ties §35 (serialization) and §36 (deserialization) together in one flow: build a POJO, send
+it, and turn the server's response straight back into a POJO — the shape of a realistic API test.
 
 ```java
 @Test
@@ -1094,10 +1500,12 @@ public void fullRoundTripSerializationDeserialization() {
 
 ---
 
-## 38. Full Runnable Test Class
+## 41. Full Runnable Test Class
 
-Everything above, assembled into one file you can drop straight into
-`src/test/java/tests/RestAssuredPart3And4Tests.java` and run with `mvn test`.
+Everything from §21–§40 assembled into one file you can drop straight into
+`src/test/java/tests/RestAssuredPart3And4Tests.java` and run with `mvn test`. This is a separate,
+broader class from the CRUD-focused `CrudTests` in §18 — that one is a minimal quick-start; this
+one is a fuller tour of every topic in Parts 3 & 4.
 
 ```java
 package tests;
@@ -1279,5 +1687,33 @@ Part 1: Fundamentals        Part 2: Requests/Responses     Part 3: Validation   
 > **validate the response** (then), **extract data from it**, and — with authentication and
 > serialization — do all of this against real, secured, structured APIs in clean, readable
 > Java code.
+
+---
+
+## Glossary
+
+| Term | Meaning |
+|---|---|
+| **REST API** | A web service you interact with via HTTP requests to URLs ("endpoints"), usually exchanging JSON. |
+| **Endpoint** | A specific URL path an API exposes, e.g. `/posts/1`. |
+| **Base URI** | The root of an API's URL, e.g. `https://jsonplaceholder.typicode.com` — set once via `.baseUri(...)` instead of repeating it on every request. |
+| **HTTP method** | The verb describing what you want to do to an endpoint: `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, etc. (§6) |
+| **Status code** | 3-digit number the server returns describing the outcome, e.g. `200 OK`, `404 Not Found`. (§21) |
+| **Header** | Metadata sent with a request or response, separate from its body content, e.g. `Content-Type`. (§8, §22) |
+| **Query parameter** | Extra data appended to a URL after `?`, e.g. `?page=2`. (§7) |
+| **Path parameter** | Part of the URL path itself that identifies a specific resource, e.g. the `1` in `/users/1`. (§7) |
+| **Request body** | The data sent along with a POST/PUT/PATCH request, typically JSON. (§9) |
+| **JSON** | JavaScript Object Notation — a text format for structured data using key–value pairs, objects `{}`, and arrays `[]`. (§9) |
+| **JSONPath** | A query syntax for locating a value inside a JSON document by describing where it lives. (§11) |
+| **DSL** | Domain-Specific Language — a small, focused syntax for one job; Rest Assured's `given/when/then` is one. (§4) |
+| **POJO** | Plain Old Java Object — a simple class with fields + getters/setters, no framework baggage. (§20) |
+| **Serialization** | Converting a Java object into JSON (for a request body). (§35) |
+| **Deserialization** | Converting a JSON response back into a Java object. (§36) |
+| **Hamcrest matcher** | A readable assertion helper, e.g. `equalTo(1)`, `containsString("x")`, used as the second argument to `.body(...)`. (§23) |
+| **Assertion** | A pass/fail check on a value — "this must be true, or the test fails." |
+| **Extraction** | Pulling a value out of a response to use it, as opposed to asserting on it. (§28) |
+| **Cookie** | A small piece of data the server asks the client to store and resend on future requests (often for sessions/auth). (§29) |
+| **TestNG** | The Java testing framework used throughout this file (`@Test` annotation, `mvn test` runs it via Surefire). |
+| **Static import** | `import static ...` — lets you call `given()` instead of `RestAssured.given()`. (§16) |
 
 ---

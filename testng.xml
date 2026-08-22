@@ -1,0 +1,43 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="RestAssuredNotesSuite">
+    <test name="CrudTestsBeginner">
+        <classes>
+            <class name="tests.CrudTestsBeginner"/>
+        </classes>
+    </test>
+    <test name="CrudTests">
+        <classes>
+            <class name="tests.CrudTests"/>
+        </classes>
+    </test>
+    <test name="ValidationTests">
+        <classes>
+            <class name="tests.ValidationTests"/>
+        </classes>
+    </test>
+    <test name="JsonPathAndExtractionTests">
+        <classes>
+            <class name="tests.JsonPathAndExtractionTests"/>
+        </classes>
+    </test>
+    <test name="NegativeTests">
+        <classes>
+            <class name="tests.NegativeTests"/>
+        </classes>
+    </test>
+    <test name="SerializationDeserializationTests">
+        <classes>
+            <class name="tests.SerializationDeserializationTests"/>
+        </classes>
+    </test>
+    <test name="PutDeleteTests">
+        <classes>
+            <class name="tests.PutDeleteTests"/>
+        </classes>
+    </test>
+    <test name="AuthenticationSyntaxReference">
+        <classes>
+            <class name="tests.AuthenticationSyntaxReference"/>
+        </classes>
+    </test>
+</suite>

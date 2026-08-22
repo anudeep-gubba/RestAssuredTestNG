@@ -1,0 +1,23 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="EventHubSuite">
+    <test name="HealthAndConfigTests">
+        <classes>
+            <class name="eventhub.tests.HealthAndConfigTests"/>
+        </classes>
+    </test>
+    <test name="AuthTests">
+        <classes>
+            <class name="eventhub.tests.AuthTests"/>
+        </classes>
+    </test>
+    <test name="EventsTests">
+        <classes>
+            <class name="eventhub.tests.EventsTests"/>
+        </classes>
+    </test>
+    <test name="BookingsTests">
+        <classes>
+            <class name="eventhub.tests.BookingsTests"/>
+        </classes>
+    </test>
+</suite>

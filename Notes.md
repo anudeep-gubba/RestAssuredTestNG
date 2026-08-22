@@ -1140,6 +1140,14 @@ That property name is easy to get wrong — it's `surefire.suiteXmlFiles` (plura
 ignores it and Surefire falls back to its default class discovery (`**/*Test.java`, `**/*Tests.java`,
 etc.), so *every* test class on the classpath runs instead of just the ones in your suite file.
 
+**Where the report goes:** by default, Maven Surefire runs TestNG *embedded* and redirects its
+report (`index.html`, `emailable-report.html`, `testng-results.xml`) into
+`target/surefire-reports/` — there's no `test-output/` folder, because that's only where TestNG
+writes when run standalone (outside Maven), e.g. by some IDEs' native TestNG runners. This
+project's `pom.xml` configures Surefire's `reportsDirectory` to point at `test-output/` at the
+project root instead, so the report ends up in the same place either way — open
+`test-output/index.html` after any `mvn test` run.
+
 **Option C — IDE:** right-click either `CrudTestsBeginner.java` or `CrudTests.java` → **Run** (IntelliJ
 auto-detects the TestNG annotations once the `testng` dependency in `pom.xml` is resolved).
 

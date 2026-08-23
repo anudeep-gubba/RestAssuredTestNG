@@ -76,20 +76,24 @@ public final class ConfigManager {
         return getInt("retry.delay.ms", 500);
     }
 
-    public boolean logRequestBody() {
-        return getBoolean("log.request.body", true);
-    }
-
-    public boolean logResponseBody() {
-        return getBoolean("log.response.body", true);
-    }
-
     public String getReportTitle() {
         return get("report.title", "API Automation Report");
     }
 
     public String getReportName() {
         return get("report.name", "API Automation Framework");
+    }
+
+    /**
+     * {@code true} (default, matching historical behavior) always writes
+     * {@code reports/index.html}, so every run replaces the last one — simplest when
+     * each run's report is already archived elsewhere (e.g. uploaded as a CI artifact).
+     * {@code false} gives each run its own timestamped file instead, so a developer
+     * iterating locally can keep several runs' reports side by side to compare rather than
+     * the next run silently erasing the last one.
+     */
+    public boolean overwriteReport() {
+        return getBoolean("report.overwrite", true);
     }
 
     public String get(String key) {

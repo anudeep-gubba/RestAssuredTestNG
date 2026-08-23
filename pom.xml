@@ -36,7 +36,6 @@
         <jackson.version>2.18.2</jackson.version>
         <slf4j.version>2.0.16</slf4j.version>
         <logback.version>1.5.16</logback.version>
-        <extentreports.version>5.1.1</extentreports.version>
     </properties>
 
     <dependencies>
@@ -77,13 +76,6 @@
             <artifactId>logback-classic</artifactId>
             <version>${logback.version}</version>
         </dependency>
-
-        <!-- Reporting -->
-        <dependency>
-            <groupId>com.aventstack</groupId>
-            <artifactId>extentreports</artifactId>
-            <version>${extentreports.version}</version>
-        </dependency>
     </dependencies>
 
     <build>
@@ -116,7 +108,7 @@
                 <configuration>
                     <!-- No testng.xml anywhere: test classes are auto-discovered by Surefire's
                          default include patterns (**/*Tests.java matches every class here), the
-                         Extent listener self-registers via META-INF/services (see apiframework's
+                         report listener self-registers via META-INF/services (see apiframework's
                          src/main/resources), and parallelism/groups are both plain CLI overrides
                          -Dparallel/-DthreadCount/-Dgroups/-DexcludedGroups — no pom.xml edit needed
                          to change any of them. -->

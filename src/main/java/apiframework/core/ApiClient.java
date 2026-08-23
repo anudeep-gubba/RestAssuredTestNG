@@ -1,7 +1,7 @@
 package apiframework.core;
 
 import apiframework.config.ConfigManager;
-import apiframework.reporting.ReportContext;
+import apiframework.reporting.ReportRecorder;
 import apiframework.secrets.SecretStore;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -10,6 +10,8 @@ import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.util.Map;
 
 import static io.restassured.RestAssured.given;
 
@@ -64,25 +66,51 @@ public final class ApiClient {
         return response;
     }
 
+    /**
+     * Logs the call to both slf4j and the report, immediately — not buffered for
+     * later — so the report reads in the same order the test actually ran: this call's
+     * details appear right here, before whatever {@code verify*} calls the caller makes
+     * against the returned {@link ApiResponse} log their own pass/fail lines straight
+     * after.
+     *
+     * <p>Request/response bodies are always logged, to both destinations — this is not
+     * an opt-in a config file can turn off. {@link SecretStore#redact} still masks
+     * sensitive fields (and {@link #formatHeaders} masks the Authorization header
+     * outright), and a very large response body is still truncated, before either
+     * reaches either destination.</p>
+     */
     private void logAndReport(ApiRequest request, Response response, long durationMs) {
         String url = config.getBaseUrl() + request.getEndpoint();
-        log.info("{} {} -> {} ({} ms)", request.getMethod(), url, response.statusCode(), durationMs);
+        int statusCode = response.statusCode();
+        log.info("{} {} -> {} ({} ms)", request.getMethod(), url, statusCode, durationMs);
 
-        StringBuilder summary = new StringBuilder();
-        summary.append("<b>").append(request.getMethod()).append(" ").append(url).append("</b>")
-                .append(" &rarr; <b>").append(response.statusCode()).append("</b> (").append(durationMs).append(" ms)");
+        String requestBody = request.getBody() != null ? SecretStore.redact(toJson(request.getBody())) : null;
+        if (requestBody != null) {
+            log.info("Request: {}", requestBody);
+        }
 
-        if (config.logRequestBody() && request.getBody() != null) {
-            summary.append("<br/><i>Request:</i> ").append(escape(SecretStore.redact(toJson(request.getBody()))));
+        String body = response.getBody().asPrettyString();
+        if (body != null && body.length() > 4000) {
+            body = body.substring(0, 4000) + "... (truncated)";
         }
-        if (config.logResponseBody()) {
-            String body = response.getBody().asPrettyString();
-            if (body != null && body.length() > 4000) {
-                body = body.substring(0, 4000) + "... (truncated)";
-            }
-            summary.append("<br/><i>Response:</i> ").append(escape(SecretStore.redact(body)));
+        String responseBody = SecretStore.redact(body);
+        log.info("Response: {}", responseBody);
+
+        ReportRecorder.logApiCall(request.getMethod().name(), request.getEndpoint(), url, statusCode, durationMs,
+                formatHeaders(request.getHeaders()), requestBody, responseBody);
+    }
+
+    /** Formats headers as {@code "Name: value"} lines for the report, masking the Authorization value outright rather than relying on {@link SecretStore#redact}, which only matches quoted JSON fields, not a raw header line. */
+    private String formatHeaders(Map<String, Object> headers) {
+        if (headers == null || headers.isEmpty()) {
+            return null;
         }
-        ReportContext.logCall(summary.toString());
+        StringBuilder sb = new StringBuilder();
+        headers.forEach((name, value) -> {
+            String shown = "Authorization".equalsIgnoreCase(name) ? "***REDACTED***" : String.valueOf(value);
+            sb.append(name).append(": ").append(shown).append('\n');
+        });
+        return sb.toString().stripTrailing();
     }
 
     /**
@@ -96,12 +124,5 @@ public final class ApiClient {
         } catch (JsonProcessingException e) {
             return String.valueOf(body);
         }
-    }
-
-    private String escape(String value) {
-        if (value == null) {
-            return "";
-        }
-        return value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
     }
 }

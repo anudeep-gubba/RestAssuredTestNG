@@ -81,7 +81,7 @@ public final class SecretStore {
      * Redacts well-known sensitive fields (password, token, secret, API keys, ...) out of a
      * JSON string, plus any bearer token found in free text. Safe to call on any text —
      * returns it unchanged if nothing matches. Used by {@code ApiClient} so request/response
-     * bodies attached to the Extent report and log files never carry live credentials.
+     * bodies attached to the HTML report and log files never carry live credentials.
      */
     public static String redact(String text) {
         if (text == null || text.isEmpty()) {

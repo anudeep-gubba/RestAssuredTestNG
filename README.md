@@ -1,4 +1,4 @@
-# RestAssuredTestNG — Reusable API Framework + EventHub Application
+# RestAssuredTestNG — Reusable API Test Automation Framework
 
 ## Contents
 
@@ -17,27 +17,28 @@
 - [Test data](#test-data)
 - [Secrets](#secrets)
 - [Reporting](#reporting)
+- [Using this for a different API](#using-this-for-a-different-api)
 - [Reference](#reference)
   - [Architecture](#architecture)
   - [No suite XML](#no-suite-xml)
   - [Parallel execution](#parallel-execution)
   - [Configuration](#configuration)
-  - [Test coverage](#test-coverage)
-  - [Reusing for a different project](#reusing-for-a-different-project)
+  - [EventHub example coverage](#eventhub-example-coverage)
 
 ## About this framework
 
-Java + Rest Assured + TestNG framework for the [EventHub](https://api.eventhub.rahulshettyacademy.com/api/docs/) ticket-booking API.
+Java + Rest Assured + TestNG framework for testing **any** REST API — hides Rest Assured internals, auth, test data, reporting, and secrets behind a plain `@Test` surface.
 
-- **Split**: reusable core (`apiframework`, `src/main`) + EventHub app (`eventhub`, `src/test`). See [Project structure](#project-structure).
+- **Split**: reusable core (`apiframework`, `src/main`) — knows nothing about any specific API — plus one application built on top of it (`src/test`). See [Project structure](#project-structure).
+- **Bundled example**: a full application testing the [EventHub](https://api.eventhub.rahulshettyacademy.com/api/docs/) ticket-booking API, so you can see the framework working end-to-end. Point it at your own API instead — see [Using this for a different API](#using-this-for-a-different-api).
 - **Free out of the box:**
-  - Auth — sandbox user registered per test class.
+  - Auth — a test-user/session pattern handled once per test class, not per test.
   - Reporting — auto-captured HTML report. See [Reporting](#reporting).
   - Secrets — never hardcoded, never logged in plaintext. See [Secrets](#secrets).
   - Parallel execution — safe by default. See [Commands to run](#commands-to-run).
   - Zero suite XML — no `testng.xml`. See [No suite XML](#no-suite-xml).
 
-Example test — no request specs, no token plumbing, no manual `extent.log()`:
+Example test (from the bundled application) — no request specs, no token plumbing, no manual `extent.log()`:
 
 ```java
 @Test
@@ -76,7 +77,7 @@ RestAssuredTestNG/
 │   │       ├── logback.xml
 │   │       └── META-INF/services/  self-registers the Extent listener
 │   └── test/
-│       ├── java/eventhub/         EventHub app — the part you'd replace for another API
+│       ├── java/eventhub/         bundled example app — replace this for another API
 │       │   ├── services/           AuthService, EventService, BookingService, HealthService
 │       │   ├── auth/               AuthManager (sandbox user per thread)
 │       │   ├── models/             Event, Booking
@@ -93,7 +94,7 @@ RestAssuredTestNG/
 
 - **Java 21+** — `pom.xml` requires it.
 - **Maven 3.8+** — verified with 3.9.6.
-- **Internet access** — tests hit the live public EventHub sandbox API; no local server/DB.
+- **Internet access to your API under test** — the bundled example targets a live public sandbox, no local server/DB needed.
 - **A terminal** — fully CLI-driven; any IDE works too, but isn't required.
 
 ## Setup
@@ -162,7 +163,7 @@ Nothing to register anywhere (see [No suite XML](#no-suite-xml)) — a new `@Tes
 
 ### Worked example
 
-Real test added to `EventsTests.java`: `GET /events` filters by `city`, same as `category` (already tested), but untested. **One file changed, zero new files** — `events.validEvent` already sets `city: "Bangalore"`.
+Same steps apply to any API — this one uses the bundled EventHub example. Real test added to `EventsTests.java`: `GET /events` filters by `city`, same as `category` (already tested), but untested. **One file changed, zero new files** — `events.validEvent` already sets `city: "Bangalore"`.
 
 ```java
 @Test(groups = {"regression", "events"}, description = "Listing events with a city filter returns only matching events")
@@ -284,6 +285,16 @@ String apiKey   = secretStore.getRequired("payments.apiKey"); // throws if missi
 - Written to **`index.html`** at the project root, every run.
 - Sensitive fields redacted first — see [Secrets](#secrets).
 
+## Using this for a different API
+
+The bundled `eventhub` app is an example, not a dependency — nothing in `apiframework` (`src/main`) references it.
+
+1. Delete `src/test/java/eventhub`, `src/test/resources/eventhub`, and the properties in `config/`/`secrets/`.
+2. New package under `src/test/java`, shaped like `eventhub` was: `services`, `models` (optional), `base`, `tests`.
+3. `config/<env>.properties` with at least `base.url`; `secrets/secrets.properties` for real credentials.
+4. Point `pom.xml`'s `config.dir`/`secrets.dir` at your new package name (or keep the folder name `eventhub`, it's just a name).
+5. `src/main/java/apiframework` — no changes needed.
+
 ## Reference
 
 Deeper internals — not required to get started.
@@ -310,7 +321,7 @@ Rest Assured
 - `secrets` — `SecretStore`.
 - `exceptions` — `ApiFrameworkException`.
 
-**`eventhub`** (`src/test/java`) — the EventHub-specific application:
+**`eventhub`** (`src/test/java`) — the bundled example application, replaceable (see [Using this for a different API](#using-this-for-a-different-api)):
 
 - `services` — `AuthService`/`EventService`/`BookingService`/`HealthService`.
 - `auth` — `AuthManager`, per-thread sandbox user.
@@ -328,7 +339,9 @@ No `testng.xml` anywhere:
 
 ### Parallel execution
 
-Every EventHub account has an isolated data sandbox. Each test **class** runs on its own thread (`parallel=classes`, the default) and registers its own throwaway user in `@BeforeClass` — free data isolation, no shared state:
+**The generic pattern**: each test class runs on its own thread (`parallel=classes`, the default), and anything that needs per-class state (auth, scenario values) is cached in `@BeforeClass` behind a `ThreadLocal` — `apiframework.context.ScenarioContext` and `apiframework.reporting.ReportContext` both work this way, with zero synchronization needed.
+
+**Why it's trivially safe for the bundled example**: every EventHub account has its own isolated data sandbox, so `AuthManager` just registers a throwaway user per class in `@BeforeClass` and each class only ever sees its own data:
 
 ```
 Thread 1 → HealthAndConfigTests  → account A
@@ -337,8 +350,7 @@ Thread 3 → EventsTests           → account C → its own events
 Thread 4 → BookingsTests         → account D → its own events/bookings
 ```
 
-- `ScenarioContext`/`ReportContext` are `ThreadLocal`-backed for the same reason.
-- **Stick to `parallel=classes`**: `AuthManager` caches the sandbox user per thread in `@BeforeClass`, so `parallel=methods` would split one class's methods across threads, each registering its own user — breaking assumptions like "the event this class created is still visible."
+- **Stick to `parallel=classes`**: whatever your API's equivalent of `AuthManager` caches per thread in `@BeforeClass`, `parallel=methods` would split one class's methods across threads, each getting a different cached value — breaking assumptions like "the record this class created earlier is still visible."
 
 ### Configuration
 
@@ -355,7 +367,9 @@ report.name=EventHub API Automation Framework
 - Mapped to `eventhub/config` on the test classpath; `-Dconfig.dir` (defaulted in `pom.xml`) tells `ConfigManager` where to look.
 - Other project: point `config.dir` elsewhere, or reuse `config/` with different values — no Java changes.
 
-### Test coverage
+### EventHub example coverage
+
+What the bundled example app actually tests, for reference:
 
 | Class | Covers |
 |---|---|
@@ -372,11 +386,3 @@ Where the live API differs from its published docs (tests assert reality, not th
 - Booking refs aren't always prefixed `EVT-`.
 - Cancelling a booking hard-deletes it — `GET` after returns 404, not `cancelled`.
 - `price`/`totalPrice` are numeric **strings**, not JSON numbers.
-
-### Reusing for a different project
-
-1. Delete `src/test/java/eventhub`, `src/test/resources/eventhub`, and the properties in `config/`/`secrets/`.
-2. New package under `src/test/java`, shaped like `eventhub`: `services`, `models` (optional), `base`, `tests`.
-3. `config/<env>.properties` with at least `base.url`; `secrets/secrets.properties` for real credentials.
-4. Point `pom.xml`'s `config.dir`/`secrets.dir` at your new package name (or keep `eventhub`).
-5. `src/main/java/apiframework` — no changes needed.

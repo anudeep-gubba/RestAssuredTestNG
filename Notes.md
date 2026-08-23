@@ -1,18 +1,5 @@
 # Rest Assured — Complete Notes
 
-*A beginner-friendly, hands-on guide to testing REST APIs in Java with Rest Assured + TestNG.*
-
-## Prerequisites
-
-- **Basic Java** — classes, methods, imports. That's it; no prior API-testing experience needed.
-- **Maven basics** — comfortable running `mvn test` from a terminal.
-- **A JDK + IDE installed** (IntelliJ, VS Code, etc.) — anything that runs a Maven project.
-- Every REST/HTTP/JSON term used below is explained the first time it comes up, and the
-  [Glossary](#glossary) at the end has quick lookups.
-- Every code example in this file also exists as a real, runnable class under `src/test/java/` —
-  jsonplaceholder-based code in `models/`/`tests/` (§18 walks through the layout), and a second,
-  independent API's tests in `eventhub/` (§44–§52).
-
 **Difficulty tags**, next to each topic below: 🟢 Beginner · 🟡 Intermediate · 🔴 Advanced.
 
 ---

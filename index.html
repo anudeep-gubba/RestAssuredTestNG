@@ -35,7 +35,7 @@
 <a href="#"><span class="badge badge-primary">EventHub API Automation Framework</span></a>
 </li>
 <li class="m-r-10">
-<a href="#"><span class="badge badge-primary">Aug 23, 2026 11:31:59 pm</span></a>
+<a href="#"><span class="badge badge-primary">Aug 23, 2026 11:41:14 pm</span></a>
 </li>
 </ul>
 </div>
@@ -79,12 +79,300 @@
 <li class="dropdown">
 <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-tag"></i></a>
 <ul id="tag-toggle" class="dropdown-menu dropdown-md p-v-0">
-<a class="dropdown-item" href="#">smoke</a><a class="dropdown-item" href="#">regression</a><a class="dropdown-item" href="#">health</a><a class="dropdown-item" href="#">bookings</a><a class="dropdown-item" href="#">auth</a><a class="dropdown-item" href="#">e2e</a><a class="dropdown-item" href="#">events</a>
+<a class="dropdown-item" href="#">regression</a><a class="dropdown-item" href="#">e2e</a><a class="dropdown-item" href="#">smoke</a><a class="dropdown-item" href="#">health</a><a class="dropdown-item" href="#">auth</a><a class="dropdown-item" href="#">bookings</a><a class="dropdown-item" href="#">events</a>
 </ul>
 </li>
 </ul>
 </div>    <div class="test-list-wrapper scrollable">
       <ul class="test-list-item">
+        <li class="test-item"  status="pass" test-id="2"
+          author=""
+          tag="health smoke"
+          device="">
+          <div class="test-detail">
+            <p class="name">getConfig_returnsFeatureFlags</p>
+            <p class="text-sm">
+              <span>11:41:14 pm</span> / <span>00:00:00:268</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">getConfig_returnsFeatureFlags</h5>
+<span class='badge badge-success'>08.23.2026 11:41:14 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:15 pm</span>
+<span class='badge badge-default'>00:00:00:268</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=2</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">health</span>
+<span class="badge badge-pill badge-default">smoke</span></div>
+<div class="m-t-10 m-l-5">GET /config exposes public feature flags</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:41:15 pm</td>
+        <td>
+          <b>GET https://api.eventhub.rahulshettyacademy.com/api/config</b> &rarr; <b>200</b> (256 ms)<br/><i>Response:</i> {
+    "showExploreLinks": false
+}
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>11:41:15 pm</td>
+        <td>
+          Test passed in 323 ms
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="4"
+          author=""
+          tag="regression smoke auth"
+          device="">
+          <div class="test-detail">
+            <p class="name">authMe_withValidToken_returnsUser</p>
+            <p class="text-sm">
+              <span>11:41:14 pm</span> / <span>00:00:00:279</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">authMe_withValidToken_returnsUser</h5>
+<span class='badge badge-success'>08.23.2026 11:41:14 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:15 pm</span>
+<span class='badge badge-default'>00:00:00:279</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=4</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">regression</span>
+<span class="badge badge-pill badge-default">smoke</span>
+<span class="badge badge-pill badge-default">auth</span></div>
+<div class="m-t-10 m-l-5">GET /auth/me with a valid token returns the token's identity</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:41:15 pm</td>
+        <td>
+          <b>GET https://api.eventhub.rahulshettyacademy.com/api/auth/me</b> &rarr; <b>200</b> (263 ms)<br/><i>Response:</i> {
+    "success": true,
+    "user": {
+        "userId": 43380,
+        "email": "fw.qa.1787508673336.36@example.com",
+        "iat": 1787508674,
+        "exp": 1788113474
+    }
+}
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>11:41:15 pm</td>
+        <td>
+          Test passed in 337 ms
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="1"
+          author=""
+          tag="bookings regression smoke"
+          device="">
+          <div class="test-detail">
+            <p class="name">cancelBooking_returns200AndRestoresSeats</p>
+            <p class="text-sm">
+              <span>11:41:14 pm</span> / <span>00:00:00:893</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">cancelBooking_returns200AndRestoresSeats</h5>
+<span class='badge badge-success'>08.23.2026 11:41:14 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:15 pm</span>
+<span class='badge badge-default'>00:00:00:893</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=1</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">bookings</span>
+<span class="badge badge-pill badge-default">regression</span>
+<span class="badge badge-pill badge-default">smoke</span></div>
+<div class="m-t-10 m-l-5">Cancelling a booking restores the event's available seats</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:41:15 pm</td>
+        <td>
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>201</b> (270 ms)<br/><i>Request:</i> {"title":"FW Automated Item 1787508673338.38","description":"Created by the automated API test suite.","category":"Workshop","venue":"Automation Test Hall","city":"Bangalore","eventDate":"2026-10-07T18:11:14.765638Z","price":499,"totalSeats":25,"imageUrl":"https://example.com/banner.jpg"}<br/><i>Response:</i> {
+    "success": true,
+    "data": {
+        "id": 103663,
+        "title": "FW Automated Item 1787508673338.38",
+        "description": "Created by the automated API test suite.",
+        "category": "Workshop",
+        "venue": "Automation Test Hall",
+        "city": "Bangalore",
+        "eventDate": "2026-10-07T18:11:14.765Z",
+        "price": "499",
+        "totalSeats": 25,
+        "availableSeats": 25,
+        "imageUrl": "https://example.com/banner.jpg",
+        "isStatic": false,
+        "userId": 43382,
+        "createdAt": "2026-08-23T18:11:15.020Z",
+        "updatedAt": "2026-08-23T18:11:15.020Z"
+    },
+    "message": "Event created successfully"
+}
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:41:15 pm</td>
+        <td>
+          <b>GET https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (103 ms)<br/><i>Response:</i> {
+    "success": true,
+    "data": {
+        "id": 103663,
+        "title": "FW Automated Item 1787508673338.38",
+        "description": "Created by the automated API test suite.",
+        "category": "Workshop",
+        "venue": "Automation Test Hall",
+        "city": "Bangalore",
+        "eventDate": "2026-10-07T18:11:14.765Z",
+        "price": "499",
+        "totalSeats": 25,
+        "availableSeats": 25,
+        "imageUrl": "https://example.com/banner.jpg",
+        "isStatic": false,
+        "userId": 43382,
+        "createdAt": "2026-08-23T18:11:15.020Z",
+        "updatedAt": "2026-08-23T18:11:15.020Z"
+    }
+}
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:41:15 pm</td>
+        <td>
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/bookings</b> &rarr; <b>201</b> (125 ms)<br/><i>Request:</i> {"eventId":103663,"customerPhone":"+91-6133386797","quantity":2,"customerName":"Priya Sharma","customerEmail":"fw.qa.1787508673341.38@example.com"}<br/><i>Response:</i> {
+    "success": true,
+    "data": {
+        "id": 131411,
+        "eventId": 103663,
+        "userId": 43382,
+        "customerName": "Priya Sharma",
+        "customerEmail": "fw.qa.1787508673341.38@example.com",
+        "customerPhone": "+91-6133386797",
+        "quantity": 2,
+        "totalPrice": "998",
+        "status": "confirmed",
+        "bookingRef": "F-JYIMD7",
+        "createdAt": "2026-08-23T18:11:15.261Z",
+        "updatedAt": "2026-08-23T18:11:15.261Z",
+        "event": {
+            "id": 103663,
+            "title": "FW Automated Item 1787508673338.38",
+            "description": "Created by the automated API test suite.",
+            "category": "Workshop",
+            "venue": "Automation Test Hall",
+            "city": "Bangalore",
+            "eventDate": "2026-10-07T18:11:14.765Z",
+            "price": "499",
+            "totalSeats": 25,
+            "availableSeats": 25,
+            "imageUrl": "https://example.com/banner.jpg",
+            "isStatic": false,
+            "userId": 43382,
+            "createdAt": "2026-08-23T18:11:15.020Z",
+            "updatedAt": "2026-08-23T18:11:15.020Z"
+        }
+    },
+    "message": "Booking confirmed!"
+}
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:41:15 pm</td>
+        <td>
+          <b>DELETE https://api.eventhub.rahulshettyacademy.com/api/bookings/{id}</b> &rarr; <b>200</b> (163 ms)<br/><i>Response:</i> {
+    "success": true,
+    "message": "Booking cancelled"
+}
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:41:15 pm</td>
+        <td>
+          <b>GET https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (192 ms)<br/><i>Response:</i> {
+    "success": true,
+    "data": {
+        "id": 103663,
+        "title": "FW Automated Item 1787508673338.38",
+        "description": "Created by the automated API test suite.",
+        "category": "Workshop",
+        "venue": "Automation Test Hall",
+        "city": "Bangalore",
+        "eventDate": "2026-10-07T18:11:14.765Z",
+        "price": "499",
+        "totalSeats": 25,
+        "availableSeats": 25,
+        "imageUrl": "https://example.com/banner.jpg",
+        "isStatic": false,
+        "userId": 43382,
+        "createdAt": "2026-08-23T18:11:15.020Z",
+        "updatedAt": "2026-08-23T18:11:15.020Z"
+    }
+}
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>11:41:15 pm</td>
+        <td>
+          Test passed in 951 ms
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
         <li class="test-item"  status="pass" test-id="3"
           author=""
           tag="events regression"
@@ -92,7 +380,7 @@
           <div class="test-detail">
             <p class="name">createEvent_missingRequiredFields_returns400Validation</p>
             <p class="text-sm">
-              <span>11:31:59 pm</span> / <span>00:00:00:218</span>
+              <span>11:41:14 pm</span> / <span>00:00:00:281</span>
               <span class="badge pass-bg log float-right">Pass</span>
             </p>
           </div>
@@ -101,9 +389,9 @@
 <div class="p-v-10">
 <div class="info">
 <h5 class="test-status text-pass">createEvent_missingRequiredFields_returns400Validation</h5>
-<span class='badge badge-success'>08.23.2026 11:31:59 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:31:59 pm</span>
-<span class='badge badge-default'>00:00:00:218</span>
+<span class='badge badge-success'>08.23.2026 11:41:14 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:15 pm</span>
+<span class='badge badge-default'>00:00:00:281</span>
 &middot; <span class='uri-anchor badge badge-default'>#test-id=3</span>
 <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
 <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
@@ -119,9 +407,9 @@
   <tbody>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:31:59 pm</td>
+        <td>11:41:15 pm</td>
         <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>400</b> (192 ms)<br/><i>Request:</i> {description=Missing every required field.}<br/><i>Response:</i> {
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>400</b> (252 ms)<br/><i>Request:</i> {"description":"Missing every required field."}<br/><i>Response:</i> {
     "success": false,
     "error": "Validation failed",
     "details": [
@@ -171,297 +459,9 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:31:59 pm</td>
+        <td>11:41:15 pm</td>
         <td>
-          Test passed in 274 ms
-        </td>
-      </tr>
-  </tbody>
-</table>
-</div>
-          </div>
-        </li>
-        <li class="test-item"  status="pass" test-id="4"
-          author=""
-          tag="regression smoke auth"
-          device="">
-          <div class="test-detail">
-            <p class="name">authMe_withValidToken_returnsUser</p>
-            <p class="text-sm">
-              <span>11:31:59 pm</span> / <span>00:00:00:183</span>
-              <span class="badge pass-bg log float-right">Pass</span>
-            </p>
-          </div>
-          <div class="test-contents d-none">
-<div class="detail-head">
-<div class="p-v-10">
-<div class="info">
-<h5 class="test-status text-pass">authMe_withValidToken_returnsUser</h5>
-<span class='badge badge-success'>08.23.2026 11:31:59 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:31:59 pm</span>
-<span class='badge badge-default'>00:00:00:183</span>
-&middot; <span class='uri-anchor badge badge-default'>#test-id=4</span>
-<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
-<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
-<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
-</div>
-<div class="m-t-15"><span class="badge badge-pill badge-default">regression</span>
-<span class="badge badge-pill badge-default">smoke</span>
-<span class="badge badge-pill badge-default">auth</span></div>
-<div class="m-t-10 m-l-5">GET /auth/me with a valid token returns the token's identity</div>
-</div>
-</div><div class="detail-body mt-4">
-<table class="table table-sm">
-  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
-  <tbody>
-      <tr class="event-row">
-        <td><span class="badge log info-bg">Info</span></td>
-        <td>11:31:59 pm</td>
-        <td>
-          <b>GET https://api.eventhub.rahulshettyacademy.com/api/auth/me</b> &rarr; <b>200</b> (165 ms)<br/><i>Response:</i> {
-    "success": true,
-    "user": {
-        "userId": 43358,
-        "email": "fw.qa.1787508117583.36@example.com",
-        "iat": 1787508119,
-        "exp": 1788112919
-    }
-}
-        </td>
-      </tr>
-      <tr class="event-row">
-        <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:31:59 pm</td>
-        <td>
-          Test passed in 239 ms
-        </td>
-      </tr>
-  </tbody>
-</table>
-</div>
-          </div>
-        </li>
-        <li class="test-item"  status="pass" test-id="2"
-          author=""
-          tag="bookings regression smoke"
-          device="">
-          <div class="test-detail">
-            <p class="name">cancelBooking_returns200AndRestoresSeats</p>
-            <p class="text-sm">
-              <span>11:31:59 pm</span> / <span>00:00:00:911</span>
-              <span class="badge pass-bg log float-right">Pass</span>
-            </p>
-          </div>
-          <div class="test-contents d-none">
-<div class="detail-head">
-<div class="p-v-10">
-<div class="info">
-<h5 class="test-status text-pass">cancelBooking_returns200AndRestoresSeats</h5>
-<span class='badge badge-success'>08.23.2026 11:31:59 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:32:00 pm</span>
-<span class='badge badge-default'>00:00:00:911</span>
-&middot; <span class='uri-anchor badge badge-default'>#test-id=2</span>
-<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
-<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
-<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
-</div>
-<div class="m-t-15"><span class="badge badge-pill badge-default">bookings</span>
-<span class="badge badge-pill badge-default">regression</span>
-<span class="badge badge-pill badge-default">smoke</span></div>
-<div class="m-t-10 m-l-5">Cancelling a booking restores the event's available seats</div>
-</div>
-</div><div class="detail-body mt-4">
-<table class="table table-sm">
-  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
-  <tbody>
-      <tr class="event-row">
-        <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:00 pm</td>
-        <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>201</b> (204 ms)<br/><i>Request:</i> {title=FW Automated Item 1787508117584.38, description=Created by the automated API test suite., category=Workshop, venue=Automation Test Hall, city=Bangalore, eventDate=2026-10-07T18:01:59.564916Z, price=499, totalSeats=25, imageUrl=https://example.com/banner.jpg}<br/><i>Response:</i> {
-    "success": true,
-    "data": {
-        "id": 103628,
-        "title": "FW Automated Item 1787508117584.38",
-        "description": "Created by the automated API test suite.",
-        "category": "Workshop",
-        "venue": "Automation Test Hall",
-        "city": "Bangalore",
-        "eventDate": "2026-10-07T18:01:59.564Z",
-        "price": "499",
-        "totalSeats": 25,
-        "availableSeats": 25,
-        "imageUrl": "https://example.com/banner.jpg",
-        "isStatic": false,
-        "userId": 43359,
-        "createdAt": "2026-08-23T18:01:59.756Z",
-        "updatedAt": "2026-08-23T18:01:59.756Z"
-    },
-    "message": "Event created successfully"
-}
-        </td>
-      </tr>
-      <tr class="event-row">
-        <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:00 pm</td>
-        <td>
-          <b>GET https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (98 ms)<br/><i>Response:</i> {
-    "success": true,
-    "data": {
-        "id": 103628,
-        "title": "FW Automated Item 1787508117584.38",
-        "description": "Created by the automated API test suite.",
-        "category": "Workshop",
-        "venue": "Automation Test Hall",
-        "city": "Bangalore",
-        "eventDate": "2026-10-07T18:01:59.564Z",
-        "price": "499",
-        "totalSeats": 25,
-        "availableSeats": 25,
-        "imageUrl": "https://example.com/banner.jpg",
-        "isStatic": false,
-        "userId": 43359,
-        "createdAt": "2026-08-23T18:01:59.756Z",
-        "updatedAt": "2026-08-23T18:01:59.756Z"
-    }
-}
-        </td>
-      </tr>
-      <tr class="event-row">
-        <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:00 pm</td>
-        <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/bookings</b> &rarr; <b>201</b> (104 ms)<br/><i>Request:</i> {eventId=103628, customerPhone=+91-6669755286, quantity=2, customerName=Priya Sharma, customerEmail=fw.qa.1787508117587.38@example.com}<br/><i>Response:</i> {
-    "success": true,
-    "data": {
-        "id": 131389,
-        "eventId": 103628,
-        "userId": 43359,
-        "customerName": "Priya Sharma",
-        "customerEmail": "fw.qa.1787508117587.38@example.com",
-        "customerPhone": "+91-6669755286",
-        "quantity": 2,
-        "totalPrice": "998",
-        "status": "confirmed",
-        "bookingRef": "F-JVIY99",
-        "createdAt": "2026-08-23T18:01:59.971Z",
-        "updatedAt": "2026-08-23T18:01:59.971Z",
-        "event": {
-            "id": 103628,
-            "title": "FW Automated Item 1787508117584.38",
-            "description": "Created by the automated API test suite.",
-            "category": "Workshop",
-            "venue": "Automation Test Hall",
-            "city": "Bangalore",
-            "eventDate": "2026-10-07T18:01:59.564Z",
-            "price": "499",
-            "totalSeats": 25,
-            "availableSeats": 25,
-            "imageUrl": "https://example.com/banner.jpg",
-            "isStatic": false,
-            "userId": 43359,
-            "createdAt": "2026-08-23T18:01:59.756Z",
-            "updatedAt": "2026-08-23T18:01:59.756Z"
-        }
-    },
-    "message": "Booking confirmed!"
-}
-        </td>
-      </tr>
-      <tr class="event-row">
-        <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:00 pm</td>
-        <td>
-          <b>DELETE https://api.eventhub.rahulshettyacademy.com/api/bookings/{id}</b> &rarr; <b>200</b> (255 ms)<br/><i>Response:</i> {
-    "success": true,
-    "message": "Booking cancelled"
-}
-        </td>
-      </tr>
-      <tr class="event-row">
-        <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:00 pm</td>
-        <td>
-          <b>GET https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (202 ms)<br/><i>Response:</i> {
-    "success": true,
-    "data": {
-        "id": 103628,
-        "title": "FW Automated Item 1787508117584.38",
-        "description": "Created by the automated API test suite.",
-        "category": "Workshop",
-        "venue": "Automation Test Hall",
-        "city": "Bangalore",
-        "eventDate": "2026-10-07T18:01:59.564Z",
-        "price": "499",
-        "totalSeats": 25,
-        "availableSeats": 25,
-        "imageUrl": "https://example.com/banner.jpg",
-        "isStatic": false,
-        "userId": 43359,
-        "createdAt": "2026-08-23T18:01:59.756Z",
-        "updatedAt": "2026-08-23T18:01:59.756Z"
-    }
-}
-        </td>
-      </tr>
-      <tr class="event-row">
-        <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:32:00 pm</td>
-        <td>
-          Test passed in 967 ms
-        </td>
-      </tr>
-  </tbody>
-</table>
-</div>
-          </div>
-        </li>
-        <li class="test-item"  status="pass" test-id="1"
-          author=""
-          tag="health smoke"
-          device="">
-          <div class="test-detail">
-            <p class="name">getConfig_returnsFeatureFlags</p>
-            <p class="text-sm">
-              <span>11:31:59 pm</span> / <span>00:00:00:177</span>
-              <span class="badge pass-bg log float-right">Pass</span>
-            </p>
-          </div>
-          <div class="test-contents d-none">
-<div class="detail-head">
-<div class="p-v-10">
-<div class="info">
-<h5 class="test-status text-pass">getConfig_returnsFeatureFlags</h5>
-<span class='badge badge-success'>08.23.2026 11:31:59 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:31:59 pm</span>
-<span class='badge badge-default'>00:00:00:177</span>
-&middot; <span class='uri-anchor badge badge-default'>#test-id=1</span>
-<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
-<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
-<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
-</div>
-<div class="m-t-15"><span class="badge badge-pill badge-default">health</span>
-<span class="badge badge-pill badge-default">smoke</span></div>
-<div class="m-t-10 m-l-5">GET /config exposes public feature flags</div>
-</div>
-</div><div class="detail-body mt-4">
-<table class="table table-sm">
-  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
-  <tbody>
-      <tr class="event-row">
-        <td><span class="badge log info-bg">Info</span></td>
-        <td>11:31:59 pm</td>
-        <td>
-          <b>GET https://api.eventhub.rahulshettyacademy.com/api/config</b> &rarr; <b>200</b> (166 ms)<br/><i>Response:</i> {
-    "showExploreLinks": false
-}
-        </td>
-      </tr>
-      <tr class="event-row">
-        <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:31:59 pm</td>
-        <td>
-          Test passed in 231 ms
+          Test passed in 339 ms
         </td>
       </tr>
   </tbody>
@@ -476,7 +476,7 @@
           <div class="test-detail">
             <p class="name">healthCheck_returnsOkStatus</p>
             <p class="text-sm">
-              <span>11:31:59 pm</span> / <span>00:00:00:105</span>
+              <span>11:41:15 pm</span> / <span>00:00:00:103</span>
               <span class="badge pass-bg log float-right">Pass</span>
             </p>
           </div>
@@ -485,9 +485,9 @@
 <div class="p-v-10">
 <div class="info">
 <h5 class="test-status text-pass">healthCheck_returnsOkStatus</h5>
-<span class='badge badge-success'>08.23.2026 11:31:59 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:31:59 pm</span>
-<span class='badge badge-default'>00:00:00:105</span>
+<span class='badge badge-success'>08.23.2026 11:41:15 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:15 pm</span>
+<span class='badge badge-default'>00:00:00:103</span>
 &middot; <span class='uri-anchor badge badge-default'>#test-id=5</span>
 <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
 <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
@@ -503,20 +503,20 @@
   <tbody>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:31:59 pm</td>
+        <td>11:41:15 pm</td>
         <td>
           <b>GET https://api.eventhub.rahulshettyacademy.com/api/health</b> &rarr; <b>200</b> (94 ms)<br/><i>Response:</i> {
     "status": "ok",
-    "timestamp": "2026-08-23T18:01:59.820Z",
+    "timestamp": "2026-08-23T18:11:15.111Z",
     "dbStatus": "connected"
 }
         </td>
       </tr>
       <tr class="event-row">
         <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:31:59 pm</td>
+        <td>11:41:15 pm</td>
         <td>
-          Test passed in 105 ms
+          Test passed in 103 ms
         </td>
       </tr>
   </tbody>
@@ -531,7 +531,7 @@
           <div class="test-detail">
             <p class="name">authMe_withoutToken_returns401</p>
             <p class="text-sm">
-              <span>11:31:59 pm</span> / <span>00:00:00:096</span>
+              <span>11:41:15 pm</span> / <span>00:00:00:099</span>
               <span class="badge pass-bg log float-right">Pass</span>
             </p>
           </div>
@@ -540,9 +540,9 @@
 <div class="p-v-10">
 <div class="info">
 <h5 class="test-status text-pass">authMe_withoutToken_returns401</h5>
-<span class='badge badge-success'>08.23.2026 11:31:59 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:31:59 pm</span>
-<span class='badge badge-default'>00:00:00:096</span>
+<span class='badge badge-success'>08.23.2026 11:41:15 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:15 pm</span>
+<span class='badge badge-default'>00:00:00:099</span>
 &middot; <span class='uri-anchor badge badge-default'>#test-id=6</span>
 <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
 <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
@@ -558,9 +558,9 @@
   <tbody>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:31:59 pm</td>
+        <td>11:41:15 pm</td>
         <td>
-          <b>GET https://api.eventhub.rahulshettyacademy.com/api/auth/me</b> &rarr; <b>401</b> (91 ms)<br/><i>Response:</i> {
+          <b>GET https://api.eventhub.rahulshettyacademy.com/api/auth/me</b> &rarr; <b>401</b> (95 ms)<br/><i>Response:</i> {
     "success": false,
     "error": "Unauthorized"
 }
@@ -568,9 +568,9 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:31:59 pm</td>
+        <td>11:41:15 pm</td>
         <td>
-          Test passed in 96 ms
+          Test passed in 99 ms
         </td>
       </tr>
   </tbody>
@@ -585,7 +585,7 @@
           <div class="test-detail">
             <p class="name">createEvent_returns201WithMatchingFields</p>
             <p class="text-sm">
-              <span>11:31:59 pm</span> / <span>00:00:00:127</span>
+              <span>11:41:15 pm</span> / <span>00:00:00:129</span>
               <span class="badge pass-bg log float-right">Pass</span>
             </p>
           </div>
@@ -594,9 +594,9 @@
 <div class="p-v-10">
 <div class="info">
 <h5 class="test-status text-pass">createEvent_returns201WithMatchingFields</h5>
-<span class='badge badge-success'>08.23.2026 11:31:59 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:31:59 pm</span>
-<span class='badge badge-default'>00:00:00:127</span>
+<span class='badge badge-success'>08.23.2026 11:41:15 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:15 pm</span>
+<span class='badge badge-default'>00:00:00:129</span>
 &middot; <span class='uri-anchor badge badge-default'>#test-id=7</span>
 <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
 <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
@@ -613,26 +613,26 @@
   <tbody>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:31:59 pm</td>
+        <td>11:41:15 pm</td>
         <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>201</b> (111 ms)<br/><i>Request:</i> {title=FW Automated Item 1787508117585.37, description=Created by the automated API test suite., category=Workshop, venue=Automation Test Hall, city=Bangalore, eventDate=2026-10-07T18:01:59.769974Z, price=499, totalSeats=25, imageUrl=https://example.com/banner.jpg}<br/><i>Response:</i> {
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>201</b> (114 ms)<br/><i>Request:</i> {"title":"FW Automated Item 1787508673339.37","description":"Created by the automated API test suite.","category":"Workshop","venue":"Automation Test Hall","city":"Bangalore","eventDate":"2026-10-07T18:11:15.034339Z","price":499,"totalSeats":25,"imageUrl":"https://example.com/banner.jpg"}<br/><i>Response:</i> {
     "success": true,
     "data": {
-        "id": 103629,
-        "title": "FW Automated Item 1787508117585.37",
+        "id": 103664,
+        "title": "FW Automated Item 1787508673339.37",
         "description": "Created by the automated API test suite.",
         "category": "Workshop",
         "venue": "Automation Test Hall",
         "city": "Bangalore",
-        "eventDate": "2026-10-07T18:01:59.769Z",
+        "eventDate": "2026-10-07T18:11:15.034Z",
         "price": "499",
         "totalSeats": 25,
         "availableSeats": 25,
         "imageUrl": "https://example.com/banner.jpg",
         "isStatic": false,
-        "userId": 43357,
-        "createdAt": "2026-08-23T18:01:59.866Z",
-        "updatedAt": "2026-08-23T18:01:59.866Z"
+        "userId": 43379,
+        "createdAt": "2026-08-23T18:11:15.132Z",
+        "updatedAt": "2026-08-23T18:11:15.132Z"
     },
     "message": "Event created successfully"
 }
@@ -640,9 +640,9 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:31:59 pm</td>
+        <td>11:41:15 pm</td>
         <td>
-          Test passed in 127 ms
+          Test passed in 130 ms
         </td>
       </tr>
   </tbody>
@@ -652,69 +652,12 @@
         </li>
         <li class="test-item"  status="pass" test-id="8"
           author=""
-          tag="regression auth"
-          device="">
-          <div class="test-detail">
-            <p class="name">login_nonExistentUser_returns400</p>
-            <p class="text-sm">
-              <span>11:31:59 pm</span> / <span>00:00:00:097</span>
-              <span class="badge pass-bg log float-right">Pass</span>
-            </p>
-          </div>
-          <div class="test-contents d-none">
-<div class="detail-head">
-<div class="p-v-10">
-<div class="info">
-<h5 class="test-status text-pass">login_nonExistentUser_returns400</h5>
-<span class='badge badge-success'>08.23.2026 11:31:59 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:31:59 pm</span>
-<span class='badge badge-default'>00:00:00:097</span>
-&middot; <span class='uri-anchor badge badge-default'>#test-id=8</span>
-<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
-<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
-<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
-</div>
-<div class="m-t-15"><span class="badge badge-pill badge-default">regression</span>
-<span class="badge badge-pill badge-default">auth</span></div>
-<div class="m-t-10 m-l-5">Logging in with an email that was never registered is rejected</div>
-</div>
-</div><div class="detail-body mt-4">
-<table class="table table-sm">
-  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
-  <tbody>
-      <tr class="event-row">
-        <td><span class="badge log info-bg">Info</span></td>
-        <td>11:31:59 pm</td>
-        <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/auth/login</b> &rarr; <b>400</b> (92 ms)<br/><i>Request:</i> {password=Secret123, email=nobody.here@example.com}<br/><i>Response:</i> {
-    "success": false,
-    "error": "Invalid email or password",
-    "details": [
-        
-    ]
-}
-        </td>
-      </tr>
-      <tr class="event-row">
-        <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:31:59 pm</td>
-        <td>
-          Test passed in 97 ms
-        </td>
-      </tr>
-  </tbody>
-</table>
-</div>
-          </div>
-        </li>
-        <li class="test-item"  status="pass" test-id="9"
-          author=""
           tag="e2e regression smoke"
           device="">
           <div class="test-detail">
             <p class="name">bookingLifecycle_endToEnd</p>
             <p class="text-sm">
-              <span>11:31:59 pm</span> / <span>00:00:02:910</span>
+              <span>11:41:15 pm</span> / <span>00:00:02:418</span>
               <span class="badge pass-bg log float-right">Pass</span>
             </p>
           </div>
@@ -723,10 +666,10 @@
 <div class="p-v-10">
 <div class="info">
 <h5 class="test-status text-pass">bookingLifecycle_endToEnd</h5>
-<span class='badge badge-success'>08.23.2026 11:31:59 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:32:02 pm</span>
-<span class='badge badge-default'>00:00:02:910</span>
-&middot; <span class='uri-anchor badge badge-default'>#test-id=9</span>
+<span class='badge badge-success'>08.23.2026 11:41:15 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:17 pm</span>
+<span class='badge badge-default'>00:00:02:418</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=8</span>
 <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
 <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
 <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
@@ -742,26 +685,26 @@
   <tbody>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>201</b> (105 ms)<br/><i>Request:</i> {title=FW Automated Item 1787508117586.35, description=Created by the automated API test suite., category=Workshop, venue=Automation Test Hall, city=Bangalore, eventDate=2026-10-07T18:01:59.837937Z, price=499, totalSeats=25, imageUrl=https://example.com/banner.jpg}<br/><i>Response:</i> {
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>201</b> (103 ms)<br/><i>Request:</i> {"title":"FW Automated Item 1787508673340.35","description":"Created by the automated API test suite.","category":"Workshop","venue":"Automation Test Hall","city":"Bangalore","eventDate":"2026-10-07T18:11:15.127161Z","price":499,"totalSeats":25,"imageUrl":"https://example.com/banner.jpg"}<br/><i>Response:</i> {
     "success": true,
     "data": {
-        "id": 103630,
-        "title": "FW Automated Item 1787508117586.35",
+        "id": 103665,
+        "title": "FW Automated Item 1787508673340.35",
         "description": "Created by the automated API test suite.",
         "category": "Workshop",
         "venue": "Automation Test Hall",
         "city": "Bangalore",
-        "eventDate": "2026-10-07T18:01:59.837Z",
+        "eventDate": "2026-10-07T18:11:15.127Z",
         "price": "499",
         "totalSeats": 25,
         "availableSeats": 25,
         "imageUrl": "https://example.com/banner.jpg",
         "isStatic": false,
-        "userId": 43360,
-        "createdAt": "2026-08-23T18:01:59.932Z",
-        "updatedAt": "2026-08-23T18:01:59.932Z"
+        "userId": 43381,
+        "createdAt": "2026-08-23T18:11:15.217Z",
+        "updatedAt": "2026-08-23T18:11:15.217Z"
     },
     "message": "Event created successfully"
 }
@@ -769,65 +712,65 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          <b>GET https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (299 ms)<br/><i>Response:</i> {
+          <b>GET https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (209 ms)<br/><i>Response:</i> {
     "success": true,
     "data": {
-        "id": 103630,
-        "title": "FW Automated Item 1787508117586.35",
+        "id": 103665,
+        "title": "FW Automated Item 1787508673340.35",
         "description": "Created by the automated API test suite.",
         "category": "Workshop",
         "venue": "Automation Test Hall",
         "city": "Bangalore",
-        "eventDate": "2026-10-07T18:01:59.837Z",
+        "eventDate": "2026-10-07T18:11:15.127Z",
         "price": "499",
         "totalSeats": 25,
         "availableSeats": 25,
         "imageUrl": "https://example.com/banner.jpg",
         "isStatic": false,
-        "userId": 43360,
-        "createdAt": "2026-08-23T18:01:59.932Z",
-        "updatedAt": "2026-08-23T18:01:59.932Z"
+        "userId": 43381,
+        "createdAt": "2026-08-23T18:11:15.217Z",
+        "updatedAt": "2026-08-23T18:11:15.217Z"
     }
 }
         </td>
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/bookings</b> &rarr; <b>201</b> (211 ms)<br/><i>Request:</i> {customerName=Priya Sharma, customerEmail=fw.qa.1787508117590.35@example.com, customerPhone=+91-6355965180, quantity=2, eventId=103630}<br/><i>Response:</i> {
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/bookings</b> &rarr; <b>201</b> (201 ms)<br/><i>Request:</i> {"customerName":"Priya Sharma","customerEmail":"fw.qa.1787508673344.35@example.com","customerPhone":"+91-6145915784","quantity":2,"eventId":103665}<br/><i>Response:</i> {
     "success": true,
     "data": {
-        "id": 131390,
-        "eventId": 103630,
-        "userId": 43360,
+        "id": 131412,
+        "eventId": 103665,
+        "userId": 43381,
         "customerName": "Priya Sharma",
-        "customerEmail": "fw.qa.1787508117590.35@example.com",
-        "customerPhone": "+91-6355965180",
+        "customerEmail": "fw.qa.1787508673344.35@example.com",
+        "customerPhone": "+91-6145915784",
         "quantity": 2,
         "totalPrice": "998",
         "status": "confirmed",
-        "bookingRef": "F-QZTRHN",
-        "createdAt": "2026-08-23T18:02:00.454Z",
-        "updatedAt": "2026-08-23T18:02:00.454Z",
+        "bookingRef": "F-LZ0OHS",
+        "createdAt": "2026-08-23T18:11:15.638Z",
+        "updatedAt": "2026-08-23T18:11:15.638Z",
         "event": {
-            "id": 103630,
-            "title": "FW Automated Item 1787508117586.35",
+            "id": 103665,
+            "title": "FW Automated Item 1787508673340.35",
             "description": "Created by the automated API test suite.",
             "category": "Workshop",
             "venue": "Automation Test Hall",
             "city": "Bangalore",
-            "eventDate": "2026-10-07T18:01:59.837Z",
+            "eventDate": "2026-10-07T18:11:15.127Z",
             "price": "499",
             "totalSeats": 25,
             "availableSeats": 25,
             "imageUrl": "https://example.com/banner.jpg",
             "isStatic": false,
-            "userId": 43360,
-            "createdAt": "2026-08-23T18:01:59.932Z",
-            "updatedAt": "2026-08-23T18:01:59.932Z"
+            "userId": 43381,
+            "createdAt": "2026-08-23T18:11:15.217Z",
+            "updatedAt": "2026-08-23T18:11:15.217Z"
         }
     },
     "message": "Booking confirmed!"
@@ -836,65 +779,65 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          <b>GET https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (169 ms)<br/><i>Response:</i> {
+          <b>GET https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (527 ms)<br/><i>Response:</i> {
     "success": true,
     "data": {
-        "id": 103630,
-        "title": "FW Automated Item 1787508117586.35",
+        "id": 103665,
+        "title": "FW Automated Item 1787508673340.35",
         "description": "Created by the automated API test suite.",
         "category": "Workshop",
         "venue": "Automation Test Hall",
         "city": "Bangalore",
-        "eventDate": "2026-10-07T18:01:59.837Z",
+        "eventDate": "2026-10-07T18:11:15.127Z",
         "price": "499",
         "totalSeats": 25,
         "availableSeats": 23,
         "imageUrl": "https://example.com/banner.jpg",
         "isStatic": false,
-        "userId": 43360,
-        "createdAt": "2026-08-23T18:01:59.932Z",
-        "updatedAt": "2026-08-23T18:01:59.932Z"
+        "userId": 43381,
+        "createdAt": "2026-08-23T18:11:15.217Z",
+        "updatedAt": "2026-08-23T18:11:15.217Z"
     }
 }
         </td>
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          <b>GET https://api.eventhub.rahulshettyacademy.com/api/bookings/{id}</b> &rarr; <b>200</b> (1371 ms)<br/><i>Response:</i> {
+          <b>GET https://api.eventhub.rahulshettyacademy.com/api/bookings/{id}</b> &rarr; <b>200</b> (108 ms)<br/><i>Response:</i> {
     "success": true,
     "data": {
-        "id": 131390,
-        "eventId": 103630,
-        "userId": 43360,
+        "id": 131412,
+        "eventId": 103665,
+        "userId": 43381,
         "customerName": "Priya Sharma",
-        "customerEmail": "fw.qa.1787508117590.35@example.com",
-        "customerPhone": "+91-6355965180",
+        "customerEmail": "fw.qa.1787508673344.35@example.com",
+        "customerPhone": "+91-6145915784",
         "quantity": 2,
         "totalPrice": "998",
         "status": "confirmed",
-        "bookingRef": "F-QZTRHN",
-        "createdAt": "2026-08-23T18:02:00.454Z",
-        "updatedAt": "2026-08-23T18:02:00.454Z",
+        "bookingRef": "F-LZ0OHS",
+        "createdAt": "2026-08-23T18:11:15.638Z",
+        "updatedAt": "2026-08-23T18:11:15.638Z",
         "event": {
-            "id": 103630,
-            "title": "FW Automated Item 1787508117586.35",
+            "id": 103665,
+            "title": "FW Automated Item 1787508673340.35",
             "description": "Created by the automated API test suite.",
             "category": "Workshop",
             "venue": "Automation Test Hall",
             "city": "Bangalore",
-            "eventDate": "2026-10-07T18:01:59.837Z",
+            "eventDate": "2026-10-07T18:11:15.127Z",
             "price": "499",
             "totalSeats": 25,
             "availableSeats": 25,
             "imageUrl": "https://example.com/banner.jpg",
             "isStatic": false,
-            "userId": 43360,
-            "createdAt": "2026-08-23T18:01:59.932Z",
-            "updatedAt": "2026-08-23T18:01:59.932Z"
+            "userId": 43381,
+            "createdAt": "2026-08-23T18:11:15.217Z",
+            "updatedAt": "2026-08-23T18:11:15.217Z"
         }
     }
 }
@@ -902,39 +845,39 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          <b>GET https://api.eventhub.rahulshettyacademy.com/api/bookings/ref/{ref}</b> &rarr; <b>200</b> (176 ms)<br/><i>Response:</i> {
+          <b>GET https://api.eventhub.rahulshettyacademy.com/api/bookings/ref/{ref}</b> &rarr; <b>200</b> (224 ms)<br/><i>Response:</i> {
     "success": true,
     "data": {
-        "id": 131390,
-        "eventId": 103630,
-        "userId": 43360,
+        "id": 131412,
+        "eventId": 103665,
+        "userId": 43381,
         "customerName": "Priya Sharma",
-        "customerEmail": "fw.qa.1787508117590.35@example.com",
-        "customerPhone": "+91-6355965180",
+        "customerEmail": "fw.qa.1787508673344.35@example.com",
+        "customerPhone": "+91-6145915784",
         "quantity": 2,
         "totalPrice": "998",
         "status": "confirmed",
-        "bookingRef": "F-QZTRHN",
-        "createdAt": "2026-08-23T18:02:00.454Z",
-        "updatedAt": "2026-08-23T18:02:00.454Z",
+        "bookingRef": "F-LZ0OHS",
+        "createdAt": "2026-08-23T18:11:15.638Z",
+        "updatedAt": "2026-08-23T18:11:15.638Z",
         "event": {
-            "id": 103630,
-            "title": "FW Automated Item 1787508117586.35",
+            "id": 103665,
+            "title": "FW Automated Item 1787508673340.35",
             "description": "Created by the automated API test suite.",
             "category": "Workshop",
             "venue": "Automation Test Hall",
             "city": "Bangalore",
-            "eventDate": "2026-10-07T18:01:59.837Z",
+            "eventDate": "2026-10-07T18:11:15.127Z",
             "price": "499",
             "totalSeats": 25,
             "availableSeats": 25,
             "imageUrl": "https://example.com/banner.jpg",
             "isStatic": false,
-            "userId": 43360,
-            "createdAt": "2026-08-23T18:01:59.932Z",
-            "updatedAt": "2026-08-23T18:01:59.932Z"
+            "userId": 43381,
+            "createdAt": "2026-08-23T18:11:15.217Z",
+            "updatedAt": "2026-08-23T18:11:15.217Z"
         }
     }
 }
@@ -942,9 +885,9 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          <b>DELETE https://api.eventhub.rahulshettyacademy.com/api/bookings/{id}</b> &rarr; <b>200</b> (176 ms)<br/><i>Response:</i> {
+          <b>DELETE https://api.eventhub.rahulshettyacademy.com/api/bookings/{id}</b> &rarr; <b>200</b> (364 ms)<br/><i>Response:</i> {
     "success": true,
     "message": "Booking cancelled"
 }
@@ -952,45 +895,45 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          <b>GET https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (94 ms)<br/><i>Response:</i> {
+          <b>GET https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (186 ms)<br/><i>Response:</i> {
     "success": true,
     "data": {
-        "id": 103630,
-        "title": "FW Automated Item 1787508117586.35",
+        "id": 103665,
+        "title": "FW Automated Item 1787508673340.35",
         "description": "Created by the automated API test suite.",
         "category": "Workshop",
         "venue": "Automation Test Hall",
         "city": "Bangalore",
-        "eventDate": "2026-10-07T18:01:59.837Z",
+        "eventDate": "2026-10-07T18:11:15.127Z",
         "price": "499",
         "totalSeats": 25,
         "availableSeats": 25,
         "imageUrl": "https://example.com/banner.jpg",
         "isStatic": false,
-        "userId": 43360,
-        "createdAt": "2026-08-23T18:01:59.932Z",
-        "updatedAt": "2026-08-23T18:01:59.932Z"
+        "userId": 43381,
+        "createdAt": "2026-08-23T18:11:15.217Z",
+        "updatedAt": "2026-08-23T18:11:15.217Z"
     }
 }
         </td>
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          <b>GET https://api.eventhub.rahulshettyacademy.com/api/bookings/{id}</b> &rarr; <b>404</b> (94 ms)<br/><i>Response:</i> {
+          <b>GET https://api.eventhub.rahulshettyacademy.com/api/bookings/{id}</b> &rarr; <b>404</b> (162 ms)<br/><i>Response:</i> {
     "success": false,
-    "error": "Booking with id 131390 not found"
+    "error": "Booking with id 131412 not found"
 }
         </td>
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          <b>DELETE https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (168 ms)<br/><i>Response:</i> {
+          <b>DELETE https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (280 ms)<br/><i>Response:</i> {
     "success": true,
     "message": "Event deleted successfully"
 }
@@ -998,9 +941,66 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          Test passed in 2909 ms
+          Test passed in 2417 ms
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="9"
+          author=""
+          tag="regression auth"
+          device="">
+          <div class="test-detail">
+            <p class="name">login_nonExistentUser_returns400</p>
+            <p class="text-sm">
+              <span>11:41:15 pm</span> / <span>00:00:00:104</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">login_nonExistentUser_returns400</h5>
+<span class='badge badge-success'>08.23.2026 11:41:15 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:15 pm</span>
+<span class='badge badge-default'>00:00:00:104</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=9</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">regression</span>
+<span class="badge badge-pill badge-default">auth</span></div>
+<div class="m-t-10 m-l-5">Logging in with an email that was never registered is rejected</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:41:15 pm</td>
+        <td>
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/auth/login</b> &rarr; <b>400</b> (99 ms)<br/><i>Request:</i> {"email":"nobody.here@example.com","password":"***REDACTED***"}<br/><i>Response:</i> {
+    "success": false,
+    "error": "Invalid email or password",
+    "details": [
+        
+    ]
+}
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>11:41:15 pm</td>
+        <td>
+          Test passed in 104 ms
         </td>
       </tr>
   </tbody>
@@ -1015,7 +1015,7 @@
           <div class="test-detail">
             <p class="name">deleteEvent_thenGetReturns404</p>
             <p class="text-sm">
-              <span>11:31:59 pm</span> / <span>00:00:00:559</span>
+              <span>11:41:15 pm</span> / <span>00:00:00:477</span>
               <span class="badge pass-bg log float-right">Pass</span>
             </p>
           </div>
@@ -1024,9 +1024,9 @@
 <div class="p-v-10">
 <div class="info">
 <h5 class="test-status text-pass">deleteEvent_thenGetReturns404</h5>
-<span class='badge badge-success'>08.23.2026 11:31:59 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:32:00 pm</span>
-<span class='badge badge-default'>00:00:00:559</span>
+<span class='badge badge-success'>08.23.2026 11:41:15 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:15 pm</span>
+<span class='badge badge-default'>00:00:00:477</span>
 &middot; <span class='uri-anchor badge badge-default'>#test-id=10</span>
 <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
 <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
@@ -1043,26 +1043,26 @@
   <tbody>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:00 pm</td>
+        <td>11:41:15 pm</td>
         <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>201</b> (112 ms)<br/><i>Request:</i> {title=FW Automated Item 1787508117588.37, description=Created by the automated API test suite., category=Workshop, venue=Automation Test Hall, city=Bangalore, eventDate=2026-10-07T18:01:59.897071Z, price=499, totalSeats=25, imageUrl=https://example.com/banner.jpg}<br/><i>Response:</i> {
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>201</b> (118 ms)<br/><i>Request:</i> {"title":"FW Automated Item 1787508673342.37","description":"Created by the automated API test suite.","category":"Workshop","venue":"Automation Test Hall","city":"Bangalore","eventDate":"2026-10-07T18:11:15.163897Z","price":499,"totalSeats":25,"imageUrl":"https://example.com/banner.jpg"}<br/><i>Response:</i> {
     "success": true,
     "data": {
-        "id": 103631,
-        "title": "FW Automated Item 1787508117588.37",
+        "id": 103666,
+        "title": "FW Automated Item 1787508673342.37",
         "description": "Created by the automated API test suite.",
         "category": "Workshop",
         "venue": "Automation Test Hall",
         "city": "Bangalore",
-        "eventDate": "2026-10-07T18:01:59.897Z",
+        "eventDate": "2026-10-07T18:11:15.163Z",
         "price": "499",
         "totalSeats": 25,
         "availableSeats": 25,
         "imageUrl": "https://example.com/banner.jpg",
         "isStatic": false,
-        "userId": 43357,
-        "createdAt": "2026-08-23T18:01:59.995Z",
-        "updatedAt": "2026-08-23T18:01:59.995Z"
+        "userId": 43379,
+        "createdAt": "2026-08-23T18:11:15.268Z",
+        "updatedAt": "2026-08-23T18:11:15.268Z"
     },
     "message": "Event created successfully"
 }
@@ -1070,9 +1070,9 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:00 pm</td>
+        <td>11:41:15 pm</td>
         <td>
-          <b>DELETE https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (232 ms)<br/><i>Response:</i> {
+          <b>DELETE https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (158 ms)<br/><i>Response:</i> {
     "success": true,
     "message": "Event deleted successfully"
 }
@@ -1080,19 +1080,19 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:00 pm</td>
+        <td>11:41:15 pm</td>
         <td>
-          <b>GET https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>404</b> (200 ms)<br/><i>Response:</i> {
+          <b>GET https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>404</b> (190 ms)<br/><i>Response:</i> {
     "success": false,
-    "error": "Event with id 103631 not found"
+    "error": "Event with id 103666 not found"
 }
         </td>
       </tr>
       <tr class="event-row">
         <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:32:00 pm</td>
+        <td>11:41:15 pm</td>
         <td>
-          Test passed in 559 ms
+          Test passed in 477 ms
         </td>
       </tr>
   </tbody>
@@ -1107,7 +1107,7 @@
           <div class="test-detail">
             <p class="name">login_validCredentials_returns200AndToken</p>
             <p class="text-sm">
-              <span>11:31:59 pm</span> / <span>00:00:00:536</span>
+              <span>11:41:15 pm</span> / <span>00:00:00:409</span>
               <span class="badge pass-bg log float-right">Pass</span>
             </p>
           </div>
@@ -1116,9 +1116,9 @@
 <div class="p-v-10">
 <div class="info">
 <h5 class="test-status text-pass">login_validCredentials_returns200AndToken</h5>
-<span class='badge badge-success'>08.23.2026 11:31:59 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:32:00 pm</span>
-<span class='badge badge-default'>00:00:00:536</span>
+<span class='badge badge-success'>08.23.2026 11:41:15 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:15 pm</span>
+<span class='badge badge-default'>00:00:00:409</span>
 &middot; <span class='uri-anchor badge badge-default'>#test-id=11</span>
 <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
 <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
@@ -1135,37 +1135,37 @@
   <tbody>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:00 pm</td>
+        <td>11:41:15 pm</td>
         <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/auth/register</b> &rarr; <b>201</b> (318 ms)<br/><i>Request:</i> {email=fw.qa.1787508117589.36@example.com, password=Secret123}<br/><i>Response:</i> {
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/auth/register</b> &rarr; <b>201</b> (207 ms)<br/><i>Request:</i> {"email":"fw.qa.1787508673343.36@example.com","password":"***REDACTED***"}<br/><i>Response:</i> {
     "success": true,
-    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQzMzYxLCJlbWFpbCI6ImZ3LnFhLjE3ODc1MDgxMTc1ODkuMzZAZXhhbXBsZS5jb20iLCJpYXQiOjE3ODc1MDgxMjAsImV4cCI6MTc4ODExMjkyMH0.zgIjKeannK8YY_RTbhTbIva51o8wenlL5cNTYgvfX44",
+    "token": "***REDACTED***",
     "user": {
-        "id": 43361,
-        "email": "fw.qa.1787508117589.36@example.com"
+        "id": 43383,
+        "email": "fw.qa.1787508673343.36@example.com"
     }
 }
         </td>
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:00 pm</td>
+        <td>11:41:15 pm</td>
         <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/auth/login</b> &rarr; <b>200</b> (202 ms)<br/><i>Request:</i> {email=fw.qa.1787508117589.36@example.com, password=Secret123}<br/><i>Response:</i> {
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/auth/login</b> &rarr; <b>200</b> (186 ms)<br/><i>Request:</i> {"email":"fw.qa.1787508673343.36@example.com","password":"***REDACTED***"}<br/><i>Response:</i> {
     "success": true,
-    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQzMzYxLCJlbWFpbCI6ImZ3LnFhLjE3ODc1MDgxMTc1ODkuMzZAZXhhbXBsZS5jb20iLCJpYXQiOjE3ODc1MDgxMjAsImV4cCI6MTc4ODExMjkyMH0.zgIjKeannK8YY_RTbhTbIva51o8wenlL5cNTYgvfX44",
+    "token": "***REDACTED***",
     "user": {
-        "id": 43361,
-        "email": "fw.qa.1787508117589.36@example.com"
+        "id": 43383,
+        "email": "fw.qa.1787508673343.36@example.com"
     }
 }
         </td>
       </tr>
       <tr class="event-row">
         <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:32:00 pm</td>
+        <td>11:41:15 pm</td>
         <td>
-          Test passed in 536 ms
+          Test passed in 409 ms
         </td>
       </tr>
   </tbody>
@@ -1180,7 +1180,7 @@
           <div class="test-detail">
             <p class="name">getEventById_notFound_returns404</p>
             <p class="text-sm">
-              <span>11:32:00 pm</span> / <span>00:00:00:100</span>
+              <span>11:41:15 pm</span> / <span>00:00:00:102</span>
               <span class="badge pass-bg log float-right">Pass</span>
             </p>
           </div>
@@ -1189,9 +1189,9 @@
 <div class="p-v-10">
 <div class="info">
 <h5 class="test-status text-pass">getEventById_notFound_returns404</h5>
-<span class='badge badge-success'>08.23.2026 11:32:00 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:32:00 pm</span>
-<span class='badge badge-default'>00:00:00:100</span>
+<span class='badge badge-success'>08.23.2026 11:41:15 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:15 pm</span>
+<span class='badge badge-default'>00:00:00:102</span>
 &middot; <span class='uri-anchor badge badge-default'>#test-id=12</span>
 <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
 <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
@@ -1207,9 +1207,9 @@
   <tbody>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:00 pm</td>
+        <td>11:41:15 pm</td>
         <td>
-          <b>GET https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>404</b> (97 ms)<br/><i>Response:</i> {
+          <b>GET https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>404</b> (98 ms)<br/><i>Response:</i> {
     "success": false,
     "error": "Event with id 999999999 not found"
 }
@@ -1217,9 +1217,9 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:32:00 pm</td>
+        <td>11:41:15 pm</td>
         <td>
-          Test passed in 100 ms
+          Test passed in 102 ms
         </td>
       </tr>
   </tbody>
@@ -1229,99 +1229,12 @@
         </li>
         <li class="test-item"  status="pass" test-id="13"
           author=""
-          tag="bookings regression"
-          device="">
-          <div class="test-detail">
-            <p class="name">createBooking_excessiveQuantity_returns400Validation</p>
-            <p class="text-sm">
-              <span>11:32:00 pm</span> / <span>00:00:01:460</span>
-              <span class="badge pass-bg log float-right">Pass</span>
-            </p>
-          </div>
-          <div class="test-contents d-none">
-<div class="detail-head">
-<div class="p-v-10">
-<div class="info">
-<h5 class="test-status text-pass">createBooking_excessiveQuantity_returns400Validation</h5>
-<span class='badge badge-success'>08.23.2026 11:32:00 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:32:01 pm</span>
-<span class='badge badge-default'>00:00:01:460</span>
-&middot; <span class='uri-anchor badge badge-default'>#test-id=13</span>
-<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
-<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
-<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
-</div>
-<div class="m-t-15"><span class="badge badge-pill badge-default">bookings</span>
-<span class="badge badge-pill badge-default">regression</span></div>
-<div class="m-t-10 m-l-5">Booking more seats than available fails validation</div>
-</div>
-</div><div class="detail-body mt-4">
-<table class="table table-sm">
-  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
-  <tbody>
-      <tr class="event-row">
-        <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:01 pm</td>
-        <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>201</b> (190 ms)<br/><i>Request:</i> {title=FW Automated Item 1787508117591.38, description=Created by the automated API test suite., category=Workshop, venue=Automation Test Hall, city=Bangalore, eventDate=2026-10-07T18:02:00.463549Z, price=499, totalSeats=25, imageUrl=https://example.com/banner.jpg}<br/><i>Response:</i> {
-    "success": true,
-    "data": {
-        "id": 103632,
-        "title": "FW Automated Item 1787508117591.38",
-        "description": "Created by the automated API test suite.",
-        "category": "Workshop",
-        "venue": "Automation Test Hall",
-        "city": "Bangalore",
-        "eventDate": "2026-10-07T18:02:00.463Z",
-        "price": "499",
-        "totalSeats": 25,
-        "availableSeats": 25,
-        "imageUrl": "https://example.com/banner.jpg",
-        "isStatic": false,
-        "userId": 43359,
-        "createdAt": "2026-08-23T18:02:00.639Z",
-        "updatedAt": "2026-08-23T18:02:00.639Z"
-    },
-    "message": "Event created successfully"
-}
-        </td>
-      </tr>
-      <tr class="event-row">
-        <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:01 pm</td>
-        <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/bookings</b> &rarr; <b>400</b> (1259 ms)<br/><i>Request:</i> {eventId=103632, customerPhone=+91-6161164176, quantity=999, customerName=Greedy Customer, customerEmail=fw.qa.1787508117594.38@example.com}<br/><i>Response:</i> {
-    "success": false,
-    "error": "Validation failed",
-    "details": [
-        {
-            "field": "quantity",
-            "message": "Quantity must be an integer between 1 and 10"
-        }
-    ]
-}
-        </td>
-      </tr>
-      <tr class="event-row">
-        <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:32:01 pm</td>
-        <td>
-          Test passed in 1459 ms
-        </td>
-      </tr>
-  </tbody>
-</table>
-</div>
-          </div>
-        </li>
-        <li class="test-item"  status="pass" test-id="14"
-          author=""
           tag="regression auth"
           device="">
           <div class="test-detail">
             <p class="name">login_wrongPassword_returns400</p>
             <p class="text-sm">
-              <span>11:32:00 pm</span> / <span>00:00:01:557</span>
+              <span>11:41:15 pm</span> / <span>00:00:00:891</span>
               <span class="badge pass-bg log float-right">Pass</span>
             </p>
           </div>
@@ -1330,10 +1243,10 @@
 <div class="p-v-10">
 <div class="info">
 <h5 class="test-status text-pass">login_wrongPassword_returns400</h5>
-<span class='badge badge-success'>08.23.2026 11:32:00 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:32:02 pm</span>
-<span class='badge badge-default'>00:00:01:557</span>
-&middot; <span class='uri-anchor badge badge-default'>#test-id=14</span>
+<span class='badge badge-success'>08.23.2026 11:41:15 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:16 pm</span>
+<span class='badge badge-default'>00:00:00:891</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=13</span>
 <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
 <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
 <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
@@ -1348,23 +1261,23 @@
   <tbody>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:16 pm</td>
         <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/auth/register</b> &rarr; <b>201</b> (191 ms)<br/><i>Request:</i> {email=fw.qa.1787508117592.36@example.com, password=Secret123}<br/><i>Response:</i> {
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/auth/register</b> &rarr; <b>201</b> (640 ms)<br/><i>Request:</i> {"email":"fw.qa.1787508673345.36@example.com","password":"***REDACTED***"}<br/><i>Response:</i> {
     "success": true,
-    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQzMzYyLCJlbWFpbCI6ImZ3LnFhLjE3ODc1MDgxMTc1OTIuMzZAZXhhbXBsZS5jb20iLCJpYXQiOjE3ODc1MDgxMjAsImV4cCI6MTc4ODExMjkyMH0.gTVC9IH6p9IHc5cxvodaB_sfjMg0d6buBgBQEGUR6FQ",
+    "token": "***REDACTED***",
     "user": {
-        "id": 43362,
-        "email": "fw.qa.1787508117592.36@example.com"
+        "id": 43384,
+        "email": "fw.qa.1787508673345.36@example.com"
     }
 }
         </td>
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:16 pm</td>
         <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/auth/login</b> &rarr; <b>400</b> (1360 ms)<br/><i>Request:</i> {password=TotallyWrongPassword, email=fw.qa.1787508117592.36@example.com}<br/><i>Response:</i> {
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/auth/login</b> &rarr; <b>400</b> (244 ms)<br/><i>Request:</i> {"email":"fw.qa.1787508673345.36@example.com","password":"***REDACTED***"}<br/><i>Response:</i> {
     "success": false,
     "error": "Invalid email or password",
     "details": [
@@ -1375,9 +1288,96 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:16 pm</td>
         <td>
-          Test passed in 1557 ms
+          Test passed in 891 ms
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="14"
+          author=""
+          tag="bookings regression"
+          device="">
+          <div class="test-detail">
+            <p class="name">createBooking_excessiveQuantity_returns400Validation</p>
+            <p class="text-sm">
+              <span>11:41:15 pm</span> / <span>00:00:00:626</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">createBooking_excessiveQuantity_returns400Validation</h5>
+<span class='badge badge-success'>08.23.2026 11:41:15 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:16 pm</span>
+<span class='badge badge-default'>00:00:00:626</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=14</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">bookings</span>
+<span class="badge badge-pill badge-default">regression</span></div>
+<div class="m-t-10 m-l-5">Booking more seats than available fails validation</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:41:16 pm</td>
+        <td>
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>201</b> (103 ms)<br/><i>Request:</i> {"title":"FW Automated Item 1787508673346.38","description":"Created by the automated API test suite.","category":"Workshop","venue":"Automation Test Hall","city":"Bangalore","eventDate":"2026-10-07T18:11:15.646216Z","price":499,"totalSeats":25,"imageUrl":"https://example.com/banner.jpg"}<br/><i>Response:</i> {
+    "success": true,
+    "data": {
+        "id": 103667,
+        "title": "FW Automated Item 1787508673346.38",
+        "description": "Created by the automated API test suite.",
+        "category": "Workshop",
+        "venue": "Automation Test Hall",
+        "city": "Bangalore",
+        "eventDate": "2026-10-07T18:11:15.646Z",
+        "price": "499",
+        "totalSeats": 25,
+        "availableSeats": 25,
+        "imageUrl": "https://example.com/banner.jpg",
+        "isStatic": false,
+        "userId": 43382,
+        "createdAt": "2026-08-23T18:11:15.737Z",
+        "updatedAt": "2026-08-23T18:11:15.737Z"
+    },
+    "message": "Event created successfully"
+}
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:41:16 pm</td>
+        <td>
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/bookings</b> &rarr; <b>400</b> (514 ms)<br/><i>Request:</i> {"eventId":103667,"customerPhone":"+91-6730919104","quantity":999,"customerName":"Greedy Customer","customerEmail":"fw.qa.1787508673348.38@example.com"}<br/><i>Response:</i> {
+    "success": false,
+    "error": "Validation failed",
+    "details": [
+        {
+            "field": "quantity",
+            "message": "Quantity must be an integer between 1 and 10"
+        }
+    ]
+}
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>11:41:16 pm</td>
+        <td>
+          Test passed in 626 ms
         </td>
       </tr>
   </tbody>
@@ -1392,7 +1392,7 @@
           <div class="test-detail">
             <p class="name">getEventById_returnsEvent</p>
             <p class="text-sm">
-              <span>11:32:00 pm</span> / <span>00:00:01:606</span>
+              <span>11:41:15 pm</span> / <span>00:00:00:874</span>
               <span class="badge pass-bg log float-right">Pass</span>
             </p>
           </div>
@@ -1401,9 +1401,9 @@
 <div class="p-v-10">
 <div class="info">
 <h5 class="test-status text-pass">getEventById_returnsEvent</h5>
-<span class='badge badge-success'>08.23.2026 11:32:00 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:32:02 pm</span>
-<span class='badge badge-default'>00:00:01:606</span>
+<span class='badge badge-success'>08.23.2026 11:41:15 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:16 pm</span>
+<span class='badge badge-default'>00:00:00:874</span>
 &middot; <span class='uri-anchor badge badge-default'>#test-id=15</span>
 <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
 <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
@@ -1420,26 +1420,26 @@
   <tbody>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:16 pm</td>
         <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>201</b> (256 ms)<br/><i>Request:</i> {title=FW Automated Item 1787508117593.37, description=Created by the automated API test suite., category=Workshop, venue=Automation Test Hall, city=Bangalore, eventDate=2026-10-07T18:02:00.557486Z, price=499, totalSeats=25, imageUrl=https://example.com/banner.jpg}<br/><i>Response:</i> {
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>201</b> (546 ms)<br/><i>Request:</i> {"title":"FW Automated Item 1787508673347.37","description":"Created by the automated API test suite.","category":"Workshop","venue":"Automation Test Hall","city":"Bangalore","eventDate":"2026-10-07T18:11:15.743018Z","price":499,"totalSeats":25,"imageUrl":"https://example.com/banner.jpg"}<br/><i>Response:</i> {
     "success": true,
     "data": {
-        "id": 103633,
-        "title": "FW Automated Item 1787508117593.37",
+        "id": 103668,
+        "title": "FW Automated Item 1787508673347.37",
         "description": "Created by the automated API test suite.",
         "category": "Workshop",
         "venue": "Automation Test Hall",
         "city": "Bangalore",
-        "eventDate": "2026-10-07T18:02:00.557Z",
+        "eventDate": "2026-10-07T18:11:15.743Z",
         "price": "499",
         "totalSeats": 25,
         "availableSeats": 25,
         "imageUrl": "https://example.com/banner.jpg",
         "isStatic": false,
-        "userId": 43357,
-        "createdAt": "2026-08-23T18:02:00.802Z",
-        "updatedAt": "2026-08-23T18:02:00.802Z"
+        "userId": 43379,
+        "createdAt": "2026-08-23T18:11:16.275Z",
+        "updatedAt": "2026-08-23T18:11:16.275Z"
     },
     "message": "Event created successfully"
 }
@@ -1447,35 +1447,35 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:16 pm</td>
         <td>
-          <b>GET https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (1261 ms)<br/><i>Response:</i> {
+          <b>GET https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (238 ms)<br/><i>Response:</i> {
     "success": true,
     "data": {
-        "id": 103633,
-        "title": "FW Automated Item 1787508117593.37",
+        "id": 103668,
+        "title": "FW Automated Item 1787508673347.37",
         "description": "Created by the automated API test suite.",
         "category": "Workshop",
         "venue": "Automation Test Hall",
         "city": "Bangalore",
-        "eventDate": "2026-10-07T18:02:00.557Z",
+        "eventDate": "2026-10-07T18:11:15.743Z",
         "price": "499",
         "totalSeats": 25,
         "availableSeats": 25,
         "imageUrl": "https://example.com/banner.jpg",
         "isStatic": false,
-        "userId": 43357,
-        "createdAt": "2026-08-23T18:02:00.802Z",
-        "updatedAt": "2026-08-23T18:02:00.802Z"
+        "userId": 43379,
+        "createdAt": "2026-08-23T18:11:16.275Z",
+        "updatedAt": "2026-08-23T18:11:16.275Z"
     }
 }
         </td>
       </tr>
       <tr class="event-row">
         <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:16 pm</td>
         <td>
-          Test passed in 1606 ms
+          Test passed in 873 ms
         </td>
       </tr>
   </tbody>
@@ -1490,7 +1490,7 @@
           <div class="test-detail">
             <p class="name">createBooking_nonExistentEvent_returns404</p>
             <p class="text-sm">
-              <span>11:32:01 pm</span> / <span>00:00:00:229</span>
+              <span>11:41:16 pm</span> / <span>00:00:00:127</span>
               <span class="badge pass-bg log float-right">Pass</span>
             </p>
           </div>
@@ -1499,9 +1499,9 @@
 <div class="p-v-10">
 <div class="info">
 <h5 class="test-status text-pass">createBooking_nonExistentEvent_returns404</h5>
-<span class='badge badge-success'>08.23.2026 11:32:01 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:32:02 pm</span>
-<span class='badge badge-default'>00:00:00:229</span>
+<span class='badge badge-success'>08.23.2026 11:41:16 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:16 pm</span>
+<span class='badge badge-default'>00:00:00:127</span>
 &middot; <span class='uri-anchor badge badge-default'>#test-id=16</span>
 <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
 <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
@@ -1517,9 +1517,9 @@
   <tbody>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:16 pm</td>
         <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/bookings</b> &rarr; <b>404</b> (225 ms)<br/><i>Request:</i> {eventId=999999999, customerPhone=+91-6707064844, quantity=2, customerName=Priya Sharma, customerEmail=fw.qa.1787508117595.38@example.com}<br/><i>Response:</i> {
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/bookings</b> &rarr; <b>404</b> (122 ms)<br/><i>Request:</i> {"eventId":999999999,"customerPhone":"+91-6824174398","quantity":2,"customerName":"Priya Sharma","customerEmail":"fw.qa.1787508673349.38@example.com"}<br/><i>Response:</i> {
     "success": false,
     "error": "Event with id 999999999 not found"
 }
@@ -1527,9 +1527,9 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:16 pm</td>
         <td>
-          Test passed in 229 ms
+          Test passed in 127 ms
         </td>
       </tr>
   </tbody>
@@ -1539,83 +1539,12 @@
         </li>
         <li class="test-item"  status="pass" test-id="17"
           author=""
-          tag="regression auth"
-          device="">
-          <div class="test-detail">
-            <p class="name">registerDuplicateEmail_returns400</p>
-            <p class="text-sm">
-              <span>11:32:02 pm</span> / <span>00:00:00:421</span>
-              <span class="badge pass-bg log float-right">Pass</span>
-            </p>
-          </div>
-          <div class="test-contents d-none">
-<div class="detail-head">
-<div class="p-v-10">
-<div class="info">
-<h5 class="test-status text-pass">registerDuplicateEmail_returns400</h5>
-<span class='badge badge-success'>08.23.2026 11:32:02 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:32:02 pm</span>
-<span class='badge badge-default'>00:00:00:421</span>
-&middot; <span class='uri-anchor badge badge-default'>#test-id=17</span>
-<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
-<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
-<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
-</div>
-<div class="m-t-15"><span class="badge badge-pill badge-default">regression</span>
-<span class="badge badge-pill badge-default">auth</span></div>
-<div class="m-t-10 m-l-5">Registering the same email twice is rejected</div>
-</div>
-</div><div class="detail-body mt-4">
-<table class="table table-sm">
-  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
-  <tbody>
-      <tr class="event-row">
-        <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:02 pm</td>
-        <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/auth/register</b> &rarr; <b>201</b> (319 ms)<br/><i>Request:</i> {email=fw.qa.1787508117596.36@example.com, password=Secret123}<br/><i>Response:</i> {
-    "success": true,
-    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQzMzYzLCJlbWFpbCI6ImZ3LnFhLjE3ODc1MDgxMTc1OTYuMzZAZXhhbXBsZS5jb20iLCJpYXQiOjE3ODc1MDgxMjIsImV4cCI6MTc4ODExMjkyMn0.RoP6U6_P6Q0pjfGH1FCwmB6z409iam5iWWYOdK_cRj0",
-    "user": {
-        "id": 43363,
-        "email": "fw.qa.1787508117596.36@example.com"
-    }
-}
-        </td>
-      </tr>
-      <tr class="event-row">
-        <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:02 pm</td>
-        <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/auth/register</b> &rarr; <b>400</b> (95 ms)<br/><i>Request:</i> {email=fw.qa.1787508117596.36@example.com, password=Secret123}<br/><i>Response:</i> {
-    "success": false,
-    "error": "Email already registered",
-    "details": [
-        
-    ]
-}
-        </td>
-      </tr>
-      <tr class="event-row">
-        <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:32:02 pm</td>
-        <td>
-          Test passed in 421 ms
-        </td>
-      </tr>
-  </tbody>
-</table>
-</div>
-          </div>
-        </li>
-        <li class="test-item"  status="pass" test-id="18"
-          author=""
           tag="bookings regression smoke"
           device="">
           <div class="test-detail">
             <p class="name">createBooking_returns201AndDecrementsSeats</p>
             <p class="text-sm">
-              <span>11:32:02 pm</span> / <span>00:00:00:588</span>
+              <span>11:41:16 pm</span> / <span>00:00:00:875</span>
               <span class="badge pass-bg log float-right">Pass</span>
             </p>
           </div>
@@ -1624,10 +1553,10 @@
 <div class="p-v-10">
 <div class="info">
 <h5 class="test-status text-pass">createBooking_returns201AndDecrementsSeats</h5>
-<span class='badge badge-success'>08.23.2026 11:32:02 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:32:02 pm</span>
-<span class='badge badge-default'>00:00:00:588</span>
-&middot; <span class='uri-anchor badge badge-default'>#test-id=18</span>
+<span class='badge badge-success'>08.23.2026 11:41:16 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:17 pm</span>
+<span class='badge badge-default'>00:00:00:875</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=17</span>
 <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
 <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
 <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
@@ -1643,26 +1572,26 @@
   <tbody>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>201</b> (187 ms)<br/><i>Request:</i> {title=FW Automated Item 1787508117597.38, description=Created by the automated API test suite., category=Workshop, venue=Automation Test Hall, city=Bangalore, eventDate=2026-10-07T18:02:02.154322Z, price=499, totalSeats=25, imageUrl=https://example.com/banner.jpg}<br/><i>Response:</i> {
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>201</b> (196 ms)<br/><i>Request:</i> {"title":"FW Automated Item 1787508673350.38","description":"Created by the automated API test suite.","category":"Workshop","venue":"Automation Test Hall","city":"Bangalore","eventDate":"2026-10-07T18:11:16.400992Z","price":499,"totalSeats":25,"imageUrl":"https://example.com/banner.jpg"}<br/><i>Response:</i> {
     "success": true,
     "data": {
-        "id": 103634,
-        "title": "FW Automated Item 1787508117597.38",
+        "id": 103669,
+        "title": "FW Automated Item 1787508673350.38",
         "description": "Created by the automated API test suite.",
         "category": "Workshop",
         "venue": "Automation Test Hall",
         "city": "Bangalore",
-        "eventDate": "2026-10-07T18:02:02.154Z",
+        "eventDate": "2026-10-07T18:11:16.400Z",
         "price": "499",
         "totalSeats": 25,
         "availableSeats": 25,
         "imageUrl": "https://example.com/banner.jpg",
         "isStatic": false,
-        "userId": 43359,
-        "createdAt": "2026-08-23T18:02:02.308Z",
-        "updatedAt": "2026-08-23T18:02:02.308Z"
+        "userId": 43382,
+        "createdAt": "2026-08-23T18:11:16.582Z",
+        "updatedAt": "2026-08-23T18:11:16.582Z"
     },
     "message": "Event created successfully"
 }
@@ -1670,65 +1599,65 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          <b>GET https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (101 ms)<br/><i>Response:</i> {
+          <b>GET https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (288 ms)<br/><i>Response:</i> {
     "success": true,
     "data": {
-        "id": 103634,
-        "title": "FW Automated Item 1787508117597.38",
+        "id": 103669,
+        "title": "FW Automated Item 1787508673350.38",
         "description": "Created by the automated API test suite.",
         "category": "Workshop",
         "venue": "Automation Test Hall",
         "city": "Bangalore",
-        "eventDate": "2026-10-07T18:02:02.154Z",
+        "eventDate": "2026-10-07T18:11:16.400Z",
         "price": "499",
         "totalSeats": 25,
         "availableSeats": 25,
         "imageUrl": "https://example.com/banner.jpg",
         "isStatic": false,
-        "userId": 43359,
-        "createdAt": "2026-08-23T18:02:02.308Z",
-        "updatedAt": "2026-08-23T18:02:02.308Z"
+        "userId": 43382,
+        "createdAt": "2026-08-23T18:11:16.582Z",
+        "updatedAt": "2026-08-23T18:11:16.582Z"
     }
 }
         </td>
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/bookings</b> &rarr; <b>201</b> (103 ms)<br/><i>Request:</i> {eventId=103634, customerPhone=+91-6687258797, quantity=2, customerName=Priya Sharma, customerEmail=fw.qa.1787508117599.38@example.com}<br/><i>Response:</i> {
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/bookings</b> &rarr; <b>201</b> (206 ms)<br/><i>Request:</i> {"eventId":103669,"customerPhone":"+91-6770218784","quantity":2,"customerName":"Priya Sharma","customerEmail":"fw.qa.1787508673352.38@example.com"}<br/><i>Response:</i> {
     "success": true,
     "data": {
-        "id": 131391,
-        "eventId": 103634,
-        "userId": 43359,
+        "id": 131413,
+        "eventId": 103669,
+        "userId": 43382,
         "customerName": "Priya Sharma",
-        "customerEmail": "fw.qa.1787508117599.38@example.com",
-        "customerPhone": "+91-6687258797",
+        "customerEmail": "fw.qa.1787508673352.38@example.com",
+        "customerPhone": "+91-6770218784",
         "quantity": 2,
         "totalPrice": "998",
         "status": "confirmed",
-        "bookingRef": "F-5HOTHE",
-        "createdAt": "2026-08-23T18:02:02.544Z",
-        "updatedAt": "2026-08-23T18:02:02.544Z",
+        "bookingRef": "F-8AVY1V",
+        "createdAt": "2026-08-23T18:11:17.093Z",
+        "updatedAt": "2026-08-23T18:11:17.093Z",
         "event": {
-            "id": 103634,
-            "title": "FW Automated Item 1787508117597.38",
+            "id": 103669,
+            "title": "FW Automated Item 1787508673350.38",
             "description": "Created by the automated API test suite.",
             "category": "Workshop",
             "venue": "Automation Test Hall",
             "city": "Bangalore",
-            "eventDate": "2026-10-07T18:02:02.154Z",
+            "eventDate": "2026-10-07T18:11:16.400Z",
             "price": "499",
             "totalSeats": 25,
             "availableSeats": 25,
             "imageUrl": "https://example.com/banner.jpg",
             "isStatic": false,
-            "userId": 43359,
-            "createdAt": "2026-08-23T18:02:02.308Z",
-            "updatedAt": "2026-08-23T18:02:02.308Z"
+            "userId": 43382,
+            "createdAt": "2026-08-23T18:11:16.582Z",
+            "updatedAt": "2026-08-23T18:11:16.582Z"
         }
     },
     "message": "Booking confirmed!"
@@ -1737,35 +1666,106 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          <b>GET https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (169 ms)<br/><i>Response:</i> {
+          <b>GET https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (152 ms)<br/><i>Response:</i> {
     "success": true,
     "data": {
-        "id": 103634,
-        "title": "FW Automated Item 1787508117597.38",
+        "id": 103669,
+        "title": "FW Automated Item 1787508673350.38",
         "description": "Created by the automated API test suite.",
         "category": "Workshop",
         "venue": "Automation Test Hall",
         "city": "Bangalore",
-        "eventDate": "2026-10-07T18:02:02.154Z",
+        "eventDate": "2026-10-07T18:11:16.400Z",
         "price": "499",
         "totalSeats": 25,
         "availableSeats": 23,
         "imageUrl": "https://example.com/banner.jpg",
         "isStatic": false,
-        "userId": 43359,
-        "createdAt": "2026-08-23T18:02:02.308Z",
-        "updatedAt": "2026-08-23T18:02:02.308Z"
+        "userId": 43382,
+        "createdAt": "2026-08-23T18:11:16.582Z",
+        "updatedAt": "2026-08-23T18:11:16.582Z"
     }
 }
         </td>
       </tr>
       <tr class="event-row">
         <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          Test passed in 587 ms
+          Test passed in 875 ms
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="18"
+          author=""
+          tag="regression auth"
+          device="">
+          <div class="test-detail">
+            <p class="name">registerDuplicateEmail_returns400</p>
+            <p class="text-sm">
+              <span>11:41:16 pm</span> / <span>00:00:00:560</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">registerDuplicateEmail_returns400</h5>
+<span class='badge badge-success'>08.23.2026 11:41:16 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:17 pm</span>
+<span class='badge badge-default'>00:00:00:560</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=18</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">regression</span>
+<span class="badge badge-pill badge-default">auth</span></div>
+<div class="m-t-10 m-l-5">Registering the same email twice is rejected</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:41:17 pm</td>
+        <td>
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/auth/register</b> &rarr; <b>201</b> (364 ms)<br/><i>Request:</i> {"email":"fw.qa.1787508673351.36@example.com","password":"***REDACTED***"}<br/><i>Response:</i> {
+    "success": true,
+    "token": "***REDACTED***",
+    "user": {
+        "id": 43385,
+        "email": "fw.qa.1787508673351.36@example.com"
+    }
+}
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:41:17 pm</td>
+        <td>
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/auth/register</b> &rarr; <b>400</b> (189 ms)<br/><i>Request:</i> {"email":"fw.qa.1787508673351.36@example.com","password":"***REDACTED***"}<br/><i>Response:</i> {
+    "success": false,
+    "error": "Email already registered",
+    "details": [
+        
+    ]
+}
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>11:41:17 pm</td>
+        <td>
+          Test passed in 560 ms
         </td>
       </tr>
   </tbody>
@@ -1780,7 +1780,7 @@
           <div class="test-detail">
             <p class="name">getEvents_withoutToken_returns401</p>
             <p class="text-sm">
-              <span>11:32:02 pm</span> / <span>00:00:00:184</span>
+              <span>11:41:16 pm</span> / <span>00:00:00:283</span>
               <span class="badge pass-bg log float-right">Pass</span>
             </p>
           </div>
@@ -1789,9 +1789,9 @@
 <div class="p-v-10">
 <div class="info">
 <h5 class="test-status text-pass">getEvents_withoutToken_returns401</h5>
-<span class='badge badge-success'>08.23.2026 11:32:02 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:32:02 pm</span>
-<span class='badge badge-default'>00:00:00:184</span>
+<span class='badge badge-success'>08.23.2026 11:41:16 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:16 pm</span>
+<span class='badge badge-default'>00:00:00:283</span>
 &middot; <span class='uri-anchor badge badge-default'>#test-id=19</span>
 <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
 <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
@@ -1807,9 +1807,9 @@
   <tbody>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:16 pm</td>
         <td>
-          <b>GET https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>401</b> (178 ms)<br/><i>Response:</i> {
+          <b>GET https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>401</b> (270 ms)<br/><i>Response:</i> {
     "success": false,
     "error": "Unauthorized"
 }
@@ -1817,9 +1817,9 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:16 pm</td>
         <td>
-          Test passed in 184 ms
+          Test passed in 282 ms
         </td>
       </tr>
   </tbody>
@@ -1834,7 +1834,7 @@
           <div class="test-detail">
             <p class="name">listEvents_withCategoryFilter_returnsOnlyMatchingCategory</p>
             <p class="text-sm">
-              <span>11:32:02 pm</span> / <span>00:00:00:245</span>
+              <span>11:41:16 pm</span> / <span>00:00:00:408</span>
               <span class="badge pass-bg log float-right">Pass</span>
             </p>
           </div>
@@ -1843,9 +1843,9 @@
 <div class="p-v-10">
 <div class="info">
 <h5 class="test-status text-pass">listEvents_withCategoryFilter_returnsOnlyMatchingCategory</h5>
-<span class='badge badge-success'>08.23.2026 11:32:02 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:32:02 pm</span>
-<span class='badge badge-default'>00:00:00:245</span>
+<span class='badge badge-success'>08.23.2026 11:41:16 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:17 pm</span>
+<span class='badge badge-default'>00:00:00:408</span>
 &middot; <span class='uri-anchor badge badge-default'>#test-id=20</span>
 <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
 <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
@@ -1861,26 +1861,26 @@
   <tbody>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>201</b> (108 ms)<br/><i>Request:</i> {title=FW Automated Item 1787508117598.37, description=Created by the automated API test suite., category=Workshop, venue=Automation Test Hall, city=Bangalore, eventDate=2026-10-07T18:02:02.349434Z, price=499, totalSeats=25, imageUrl=https://example.com/banner.jpg}<br/><i>Response:</i> {
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>201</b> (204 ms)<br/><i>Request:</i> {"title":"FW Automated Item 1787508673353.37","description":"Created by the automated API test suite.","category":"Workshop","venue":"Automation Test Hall","city":"Bangalore","eventDate":"2026-10-07T18:11:16.900281Z","price":499,"totalSeats":25,"imageUrl":"https://example.com/banner.jpg"}<br/><i>Response:</i> {
     "success": true,
     "data": {
-        "id": 103635,
-        "title": "FW Automated Item 1787508117598.37",
+        "id": 103670,
+        "title": "FW Automated Item 1787508673353.37",
         "description": "Created by the automated API test suite.",
         "category": "Workshop",
         "venue": "Automation Test Hall",
         "city": "Bangalore",
-        "eventDate": "2026-10-07T18:02:02.349Z",
+        "eventDate": "2026-10-07T18:11:16.900Z",
         "price": "499",
         "totalSeats": 25,
         "availableSeats": 25,
         "imageUrl": "https://example.com/banner.jpg",
         "isStatic": false,
-        "userId": 43357,
-        "createdAt": "2026-08-23T18:02:02.447Z",
-        "updatedAt": "2026-08-23T18:02:02.447Z"
+        "userId": 43379,
+        "createdAt": "2026-08-23T18:11:17.092Z",
+        "updatedAt": "2026-08-23T18:11:17.092Z"
     },
     "message": "Event created successfully"
 }
@@ -1888,61 +1888,61 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          <b>GET https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>200</b> (120 ms)<br/><i>Response:</i> {
+          <b>GET https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>200</b> (184 ms)<br/><i>Response:</i> {
     "success": true,
     "data": [
         {
-            "id": 103635,
-            "title": "FW Automated Item 1787508117598.37",
+            "id": 103670,
+            "title": "FW Automated Item 1787508673353.37",
             "description": "Created by the automated API test suite.",
             "category": "Workshop",
             "venue": "Automation Test Hall",
             "city": "Bangalore",
-            "eventDate": "2026-10-07T18:02:02.349Z",
+            "eventDate": "2026-10-07T18:11:16.900Z",
             "price": "499",
             "totalSeats": 25,
             "availableSeats": 25,
             "imageUrl": "https://example.com/banner.jpg",
             "isStatic": false,
-            "userId": 43357,
-            "createdAt": "2026-08-23T18:02:02.447Z",
-            "updatedAt": "2026-08-23T18:02:02.447Z"
+            "userId": 43379,
+            "createdAt": "2026-08-23T18:11:17.092Z",
+            "updatedAt": "2026-08-23T18:11:17.092Z"
         },
         {
-            "id": 103633,
-            "title": "FW Automated Item 1787508117593.37",
+            "id": 103668,
+            "title": "FW Automated Item 1787508673347.37",
             "description": "Created by the automated API test suite.",
             "category": "Workshop",
             "venue": "Automation Test Hall",
             "city": "Bangalore",
-            "eventDate": "2026-10-07T18:02:00.557Z",
+            "eventDate": "2026-10-07T18:11:15.743Z",
             "price": "499",
             "totalSeats": 25,
             "availableSeats": 25,
             "imageUrl": "https://example.com/banner.jpg",
             "isStatic": false,
-            "userId": 43357,
-            "createdAt": "2026-08-23T18:02:00.802Z",
-            "updatedAt": "2026-08-23T18:02:00.802Z"
+            "userId": 43379,
+            "createdAt": "2026-08-23T18:11:16.275Z",
+            "updatedAt": "2026-08-23T18:11:16.275Z"
         },
         {
-            "id": 103629,
-            "title": "FW Automated Item 1787508117585.37",
+            "id": 103664,
+            "title": "FW Automated Item 1787508673339.37",
             "description": "Created by the automated API test suite.",
             "category": "Workshop",
             "venue": "Automation Test Hall",
             "city": "Bangalore",
-            "eventDate": "2026-10-07T18:01:59.769Z",
+            "eventDate": "2026-10-07T18:11:15.034Z",
             "price": "499",
             "totalSeats": 25,
             "availableSeats": 25,
             "imageUrl": "https://example.com/banner.jpg",
             "isStatic": false,
-            "userId": 43357,
-            "createdAt": "2026-08-23T18:01:59.866Z",
-            "updatedAt": "2026-08-23T18:01:59.866Z"
+            "userId": 43379,
+            "createdAt": "2026-08-23T18:11:15.132Z",
+            "updatedAt": "2026-08-23T18:11:15.132Z"
         }
     ],
     "pagination": {
@@ -1956,9 +1956,9 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          Test passed in 245 ms
+          Test passed in 408 ms
         </td>
       </tr>
   </tbody>
@@ -1973,7 +1973,7 @@
           <div class="test-detail">
             <p class="name">registerInvalidEmail_returns400Validation</p>
             <p class="text-sm">
-              <span>11:32:02 pm</span> / <span>00:00:00:101</span>
+              <span>11:41:17 pm</span> / <span>00:00:00:169</span>
               <span class="badge pass-bg log float-right">Pass</span>
             </p>
           </div>
@@ -1982,9 +1982,9 @@
 <div class="p-v-10">
 <div class="info">
 <h5 class="test-status text-pass">registerInvalidEmail_returns400Validation</h5>
-<span class='badge badge-success'>08.23.2026 11:32:02 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:32:02 pm</span>
-<span class='badge badge-default'>00:00:00:101</span>
+<span class='badge badge-success'>08.23.2026 11:41:17 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:17 pm</span>
+<span class='badge badge-default'>00:00:00:169</span>
 &middot; <span class='uri-anchor badge badge-default'>#test-id=21</span>
 <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
 <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
@@ -2000,9 +2000,9 @@
   <tbody>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/auth/register</b> &rarr; <b>400</b> (98 ms)<br/><i>Request:</i> {email=not-an-email, password=Secret123}<br/><i>Response:</i> {
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/auth/register</b> &rarr; <b>400</b> (163 ms)<br/><i>Request:</i> {"email":"not-an-email","password":"***REDACTED***"}<br/><i>Response:</i> {
     "success": false,
     "error": "Validation failed",
     "details": [
@@ -2016,9 +2016,9 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          Test passed in 101 ms
+          Test passed in 170 ms
         </td>
       </tr>
   </tbody>
@@ -2033,7 +2033,7 @@
           <div class="test-detail">
             <p class="name">registerNewUser_returns201AndToken</p>
             <p class="text-sm">
-              <span>11:32:02 pm</span> / <span>00:00:00:208</span>
+              <span>11:41:17 pm</span> / <span>00:00:00:295</span>
               <span class="badge pass-bg log float-right">Pass</span>
             </p>
           </div>
@@ -2042,9 +2042,9 @@
 <div class="p-v-10">
 <div class="info">
 <h5 class="test-status text-pass">registerNewUser_returns201AndToken</h5>
-<span class='badge badge-success'>08.23.2026 11:32:02 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:32:02 pm</span>
-<span class='badge badge-default'>00:00:00:208</span>
+<span class='badge badge-success'>08.23.2026 11:41:17 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:17 pm</span>
+<span class='badge badge-default'>00:00:00:295</span>
 &middot; <span class='uri-anchor badge badge-default'>#test-id=22</span>
 <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
 <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
@@ -2061,23 +2061,23 @@
   <tbody>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/auth/register</b> &rarr; <b>201</b> (196 ms)<br/><i>Request:</i> {email=fw.qa.1787508117600.36@example.com, password=Secret123}<br/><i>Response:</i> {
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/auth/register</b> &rarr; <b>201</b> (276 ms)<br/><i>Request:</i> {"email":"fw.qa.1787508673354.36@example.com","password":"***REDACTED***"}<br/><i>Response:</i> {
     "success": true,
-    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQzMzY0LCJlbWFpbCI6ImZ3LnFhLjE3ODc1MDgxMTc2MDAuMzZAZXhhbXBsZS5jb20iLCJpYXQiOjE3ODc1MDgxMjIsImV4cCI6MTc4ODExMjkyMn0.B9ssaSt3Vm38TyQcmB-1dvWCMVF9lL1uVpQMOYWAOlY",
+    "token": "***REDACTED***",
     "user": {
-        "id": 43364,
-        "email": "fw.qa.1787508117600.36@example.com"
+        "id": 43386,
+        "email": "fw.qa.1787508673354.36@example.com"
     }
 }
         </td>
       </tr>
       <tr class="event-row">
         <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          Test passed in 208 ms
+          Test passed in 295 ms
         </td>
       </tr>
   </tbody>
@@ -2087,137 +2087,12 @@
         </li>
         <li class="test-item"  status="pass" test-id="23"
           author=""
-          tag="events regression smoke"
-          device="">
-          <div class="test-detail">
-            <p class="name">updateEvent_returns200WithUpdatedFields</p>
-            <p class="text-sm">
-              <span>11:32:02 pm</span> / <span>00:00:00:464</span>
-              <span class="badge pass-bg log float-right">Pass</span>
-            </p>
-          </div>
-          <div class="test-contents d-none">
-<div class="detail-head">
-<div class="p-v-10">
-<div class="info">
-<h5 class="test-status text-pass">updateEvent_returns200WithUpdatedFields</h5>
-<span class='badge badge-success'>08.23.2026 11:32:02 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:32:03 pm</span>
-<span class='badge badge-default'>00:00:00:464</span>
-&middot; <span class='uri-anchor badge badge-default'>#test-id=23</span>
-<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
-<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
-<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
-</div>
-<div class="m-t-15"><span class="badge badge-pill badge-default">events</span>
-<span class="badge badge-pill badge-default">regression</span>
-<span class="badge badge-pill badge-default">smoke</span></div>
-<div class="m-t-10 m-l-5">Updating an event persists the new field values</div>
-</div>
-</div><div class="detail-body mt-4">
-<table class="table table-sm">
-  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
-  <tbody>
-      <tr class="event-row">
-        <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:03 pm</td>
-        <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>201</b> (156 ms)<br/><i>Request:</i> {title=FW Automated Item 1787508117601.37, description=Created by the automated API test suite., category=Workshop, venue=Automation Test Hall, city=Bangalore, eventDate=2026-10-07T18:02:02.595454Z, price=499, totalSeats=25, imageUrl=https://example.com/banner.jpg}<br/><i>Response:</i> {
-    "success": true,
-    "data": {
-        "id": 103636,
-        "title": "FW Automated Item 1787508117601.37",
-        "description": "Created by the automated API test suite.",
-        "category": "Workshop",
-        "venue": "Automation Test Hall",
-        "city": "Bangalore",
-        "eventDate": "2026-10-07T18:02:02.595Z",
-        "price": "499",
-        "totalSeats": 25,
-        "availableSeats": 25,
-        "imageUrl": "https://example.com/banner.jpg",
-        "isStatic": false,
-        "userId": 43357,
-        "createdAt": "2026-08-23T18:02:02.735Z",
-        "updatedAt": "2026-08-23T18:02:02.735Z"
-    },
-    "message": "Event created successfully"
-}
-        </td>
-      </tr>
-      <tr class="event-row">
-        <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:03 pm</td>
-        <td>
-          <b>PUT https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (198 ms)<br/><i>Request:</i> {title=FW Automated Item 1787508117604.37 (Updated), description=Updated by the automated API test suite., category=Workshop, venue=Updated Test Hall, city=Chennai, eventDate=2026-10-12T18:02:02.754799Z, price=599, totalSeats=30}<br/><i>Response:</i> {
-    "success": true,
-    "data": {
-        "id": 103636,
-        "title": "FW Automated Item 1787508117604.37 (Updated)",
-        "description": "Updated by the automated API test suite.",
-        "category": "Workshop",
-        "venue": "Updated Test Hall",
-        "city": "Chennai",
-        "eventDate": "2026-10-12T18:02:02.754Z",
-        "price": "599",
-        "totalSeats": 30,
-        "availableSeats": 25,
-        "imageUrl": "https://example.com/banner.jpg",
-        "isStatic": false,
-        "userId": 43357,
-        "createdAt": "2026-08-23T18:02:02.735Z",
-        "updatedAt": "2026-08-23T18:02:02.939Z"
-    },
-    "message": "Event updated successfully"
-}
-        </td>
-      </tr>
-      <tr class="event-row">
-        <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:03 pm</td>
-        <td>
-          <b>GET https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (94 ms)<br/><i>Response:</i> {
-    "success": true,
-    "data": {
-        "id": 103636,
-        "title": "FW Automated Item 1787508117604.37 (Updated)",
-        "description": "Updated by the automated API test suite.",
-        "category": "Workshop",
-        "venue": "Updated Test Hall",
-        "city": "Chennai",
-        "eventDate": "2026-10-12T18:02:02.754Z",
-        "price": "599",
-        "totalSeats": 30,
-        "availableSeats": 25,
-        "imageUrl": "https://example.com/banner.jpg",
-        "isStatic": false,
-        "userId": 43357,
-        "createdAt": "2026-08-23T18:02:02.735Z",
-        "updatedAt": "2026-08-23T18:02:02.939Z"
-    }
-}
-        </td>
-      </tr>
-      <tr class="event-row">
-        <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:32:03 pm</td>
-        <td>
-          Test passed in 464 ms
-        </td>
-      </tr>
-  </tbody>
-</table>
-</div>
-          </div>
-        </li>
-        <li class="test-item"  status="pass" test-id="24"
-          author=""
           tag="bookings regression smoke"
           device="">
           <div class="test-detail">
             <p class="name">getBookingById_returnsBooking</p>
             <p class="text-sm">
-              <span>11:32:02 pm</span> / <span>00:00:00:385</span>
+              <span>11:41:17 pm</span> / <span>00:00:00:487</span>
               <span class="badge pass-bg log float-right">Pass</span>
             </p>
           </div>
@@ -2226,10 +2101,10 @@
 <div class="p-v-10">
 <div class="info">
 <h5 class="test-status text-pass">getBookingById_returnsBooking</h5>
-<span class='badge badge-success'>08.23.2026 11:32:02 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:32:03 pm</span>
-<span class='badge badge-default'>00:00:00:385</span>
-&middot; <span class='uri-anchor badge badge-default'>#test-id=24</span>
+<span class='badge badge-success'>08.23.2026 11:41:17 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:17 pm</span>
+<span class='badge badge-default'>00:00:00:487</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=23</span>
 <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
 <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
 <span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
@@ -2245,26 +2120,26 @@
   <tbody>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:03 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>201</b> (172 ms)<br/><i>Request:</i> {title=FW Automated Item 1787508117602.38, description=Created by the automated API test suite., category=Workshop, venue=Automation Test Hall, city=Bangalore, eventDate=2026-10-07T18:02:02.742522Z, price=499, totalSeats=25, imageUrl=https://example.com/banner.jpg}<br/><i>Response:</i> {
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>201</b> (265 ms)<br/><i>Request:</i> {"title":"FW Automated Item 1787508673355.38","description":"Created by the automated API test suite.","category":"Workshop","venue":"Automation Test Hall","city":"Bangalore","eventDate":"2026-10-07T18:11:17.276469Z","price":499,"totalSeats":25,"imageUrl":"https://example.com/banner.jpg"}<br/><i>Response:</i> {
     "success": true,
     "data": {
-        "id": 103637,
-        "title": "FW Automated Item 1787508117602.38",
+        "id": 103672,
+        "title": "FW Automated Item 1787508673355.38",
         "description": "Created by the automated API test suite.",
         "category": "Workshop",
         "venue": "Automation Test Hall",
         "city": "Bangalore",
-        "eventDate": "2026-10-07T18:02:02.742Z",
+        "eventDate": "2026-10-07T18:11:17.276Z",
         "price": "499",
         "totalSeats": 25,
         "availableSeats": 25,
         "imageUrl": "https://example.com/banner.jpg",
         "isStatic": false,
-        "userId": 43359,
-        "createdAt": "2026-08-23T18:02:02.905Z",
-        "updatedAt": "2026-08-23T18:02:02.905Z"
+        "userId": 43382,
+        "createdAt": "2026-08-23T18:11:17.458Z",
+        "updatedAt": "2026-08-23T18:11:17.458Z"
     },
     "message": "Event created successfully"
 }
@@ -2272,39 +2147,39 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:03 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/bookings</b> &rarr; <b>201</b> (104 ms)<br/><i>Request:</i> {eventId=103637, customerPhone=+91-6844513547, quantity=2, customerName=Priya Sharma, customerEmail=fw.qa.1787508117606.38@example.com}<br/><i>Response:</i> {
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/bookings</b> &rarr; <b>201</b> (114 ms)<br/><i>Request:</i> {"eventId":103672,"customerPhone":"+91-6895390029","quantity":2,"customerName":"Priya Sharma","customerEmail":"fw.qa.1787508673358.38@example.com"}<br/><i>Response:</i> {
     "success": true,
     "data": {
-        "id": 131392,
-        "eventId": 103637,
-        "userId": 43359,
+        "id": 131414,
+        "eventId": 103672,
+        "userId": 43382,
         "customerName": "Priya Sharma",
-        "customerEmail": "fw.qa.1787508117606.38@example.com",
-        "customerPhone": "+91-6844513547",
+        "customerEmail": "fw.qa.1787508673358.38@example.com",
+        "customerPhone": "+91-6895390029",
         "quantity": 2,
         "totalPrice": "998",
         "status": "confirmed",
-        "bookingRef": "F-DNNN1W",
-        "createdAt": "2026-08-23T18:02:03.013Z",
-        "updatedAt": "2026-08-23T18:02:03.013Z",
+        "bookingRef": "F-ALUZTP",
+        "createdAt": "2026-08-23T18:11:17.648Z",
+        "updatedAt": "2026-08-23T18:11:17.648Z",
         "event": {
-            "id": 103637,
-            "title": "FW Automated Item 1787508117602.38",
+            "id": 103672,
+            "title": "FW Automated Item 1787508673355.38",
             "description": "Created by the automated API test suite.",
             "category": "Workshop",
             "venue": "Automation Test Hall",
             "city": "Bangalore",
-            "eventDate": "2026-10-07T18:02:02.742Z",
+            "eventDate": "2026-10-07T18:11:17.276Z",
             "price": "499",
             "totalSeats": 25,
             "availableSeats": 25,
             "imageUrl": "https://example.com/banner.jpg",
             "isStatic": false,
-            "userId": 43359,
-            "createdAt": "2026-08-23T18:02:02.905Z",
-            "updatedAt": "2026-08-23T18:02:02.905Z"
+            "userId": 43382,
+            "createdAt": "2026-08-23T18:11:17.458Z",
+            "updatedAt": "2026-08-23T18:11:17.458Z"
         }
     },
     "message": "Booking confirmed!"
@@ -2313,39 +2188,39 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:03 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          <b>GET https://api.eventhub.rahulshettyacademy.com/api/bookings/{id}</b> &rarr; <b>200</b> (95 ms)<br/><i>Response:</i> {
+          <b>GET https://api.eventhub.rahulshettyacademy.com/api/bookings/{id}</b> &rarr; <b>200</b> (91 ms)<br/><i>Response:</i> {
     "success": true,
     "data": {
-        "id": 131392,
-        "eventId": 103637,
-        "userId": 43359,
+        "id": 131414,
+        "eventId": 103672,
+        "userId": 43382,
         "customerName": "Priya Sharma",
-        "customerEmail": "fw.qa.1787508117606.38@example.com",
-        "customerPhone": "+91-6844513547",
+        "customerEmail": "fw.qa.1787508673358.38@example.com",
+        "customerPhone": "+91-6895390029",
         "quantity": 2,
         "totalPrice": "998",
         "status": "confirmed",
-        "bookingRef": "F-DNNN1W",
-        "createdAt": "2026-08-23T18:02:03.013Z",
-        "updatedAt": "2026-08-23T18:02:03.013Z",
+        "bookingRef": "F-ALUZTP",
+        "createdAt": "2026-08-23T18:11:17.648Z",
+        "updatedAt": "2026-08-23T18:11:17.648Z",
         "event": {
-            "id": 103637,
-            "title": "FW Automated Item 1787508117602.38",
+            "id": 103672,
+            "title": "FW Automated Item 1787508673355.38",
             "description": "Created by the automated API test suite.",
             "category": "Workshop",
             "venue": "Automation Test Hall",
             "city": "Bangalore",
-            "eventDate": "2026-10-07T18:02:02.742Z",
+            "eventDate": "2026-10-07T18:11:17.276Z",
             "price": "499",
             "totalSeats": 25,
             "availableSeats": 25,
             "imageUrl": "https://example.com/banner.jpg",
             "isStatic": false,
-            "userId": 43359,
-            "createdAt": "2026-08-23T18:02:02.905Z",
-            "updatedAt": "2026-08-23T18:02:02.905Z"
+            "userId": 43382,
+            "createdAt": "2026-08-23T18:11:17.458Z",
+            "updatedAt": "2026-08-23T18:11:17.458Z"
         }
     }
 }
@@ -2353,9 +2228,134 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:32:03 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          Test passed in 385 ms
+          Test passed in 486 ms
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="24"
+          author=""
+          tag="events regression smoke"
+          device="">
+          <div class="test-detail">
+            <p class="name">updateEvent_returns200WithUpdatedFields</p>
+            <p class="text-sm">
+              <span>11:41:17 pm</span> / <span>00:00:00:455</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">updateEvent_returns200WithUpdatedFields</h5>
+<span class='badge badge-success'>08.23.2026 11:41:17 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:17 pm</span>
+<span class='badge badge-default'>00:00:00:455</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=24</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">events</span>
+<span class="badge badge-pill badge-default">regression</span>
+<span class="badge badge-pill badge-default">smoke</span></div>
+<div class="m-t-10 m-l-5">Updating an event persists the new field values</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:41:17 pm</td>
+        <td>
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>201</b> (233 ms)<br/><i>Request:</i> {"title":"FW Automated Item 1787508673356.37","description":"Created by the automated API test suite.","category":"Workshop","venue":"Automation Test Hall","city":"Bangalore","eventDate":"2026-10-07T18:11:17.308403Z","price":499,"totalSeats":25,"imageUrl":"https://example.com/banner.jpg"}<br/><i>Response:</i> {
+    "success": true,
+    "data": {
+        "id": 103671,
+        "title": "FW Automated Item 1787508673356.37",
+        "description": "Created by the automated API test suite.",
+        "category": "Workshop",
+        "venue": "Automation Test Hall",
+        "city": "Bangalore",
+        "eventDate": "2026-10-07T18:11:17.308Z",
+        "price": "499",
+        "totalSeats": 25,
+        "availableSeats": 25,
+        "imageUrl": "https://example.com/banner.jpg",
+        "isStatic": false,
+        "userId": 43379,
+        "createdAt": "2026-08-23T18:11:17.458Z",
+        "updatedAt": "2026-08-23T18:11:17.458Z"
+    },
+    "message": "Event created successfully"
+}
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:41:17 pm</td>
+        <td>
+          <b>PUT https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (109 ms)<br/><i>Request:</i> {"title":"FW Automated Item 1787508673359.37 (Updated)","description":"Updated by the automated API test suite.","category":"Workshop","venue":"Updated Test Hall","city":"Chennai","eventDate":"2026-10-12T18:11:17.550546Z","price":599,"totalSeats":30}<br/><i>Response:</i> {
+    "success": true,
+    "data": {
+        "id": 103671,
+        "title": "FW Automated Item 1787508673359.37 (Updated)",
+        "description": "Updated by the automated API test suite.",
+        "category": "Workshop",
+        "venue": "Updated Test Hall",
+        "city": "Chennai",
+        "eventDate": "2026-10-12T18:11:17.550Z",
+        "price": "599",
+        "totalSeats": 30,
+        "availableSeats": 25,
+        "imageUrl": "https://example.com/banner.jpg",
+        "isStatic": false,
+        "userId": 43379,
+        "createdAt": "2026-08-23T18:11:17.458Z",
+        "updatedAt": "2026-08-23T18:11:17.645Z"
+    },
+    "message": "Event updated successfully"
+}
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log info-bg">Info</span></td>
+        <td>11:41:17 pm</td>
+        <td>
+          <b>GET https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (89 ms)<br/><i>Response:</i> {
+    "success": true,
+    "data": {
+        "id": 103671,
+        "title": "FW Automated Item 1787508673359.37 (Updated)",
+        "description": "Updated by the automated API test suite.",
+        "category": "Workshop",
+        "venue": "Updated Test Hall",
+        "city": "Chennai",
+        "eventDate": "2026-10-12T18:11:17.550Z",
+        "price": "599",
+        "totalSeats": 30,
+        "availableSeats": 25,
+        "imageUrl": "https://example.com/banner.jpg",
+        "isStatic": false,
+        "userId": 43379,
+        "createdAt": "2026-08-23T18:11:17.458Z",
+        "updatedAt": "2026-08-23T18:11:17.645Z"
+    }
+}
+        </td>
+      </tr>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>11:41:17 pm</td>
+        <td>
+          Test passed in 454 ms
         </td>
       </tr>
   </tbody>
@@ -2370,7 +2370,7 @@
           <div class="test-detail">
             <p class="name">eventLifecycle_createUpdateDelete_endToEnd</p>
             <p class="text-sm">
-              <span>11:32:02 pm</span> / <span>00:00:00:678</span>
+              <span>11:41:17 pm</span> / <span>00:00:00:582</span>
               <span class="badge pass-bg log float-right">Pass</span>
             </p>
           </div>
@@ -2379,9 +2379,9 @@
 <div class="p-v-10">
 <div class="info">
 <h5 class="test-status text-pass">eventLifecycle_createUpdateDelete_endToEnd</h5>
-<span class='badge badge-success'>08.23.2026 11:32:02 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:32:03 pm</span>
-<span class='badge badge-default'>00:00:00:678</span>
+<span class='badge badge-success'>08.23.2026 11:41:17 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:18 pm</span>
+<span class='badge badge-default'>00:00:00:582</span>
 &middot; <span class='uri-anchor badge badge-default'>#test-id=25</span>
 <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
 <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
@@ -2397,26 +2397,26 @@
   <tbody>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:03 pm</td>
+        <td>11:41:18 pm</td>
         <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>201</b> (202 ms)<br/><i>Request:</i> {title=FW Automated Item 1787508117603.35, description=Created by the automated API test suite., category=Workshop, venue=Automation Test Hall, city=Bangalore, eventDate=2026-10-07T18:02:02.747501Z, price=499, totalSeats=25, imageUrl=https://example.com/banner.jpg}<br/><i>Response:</i> {
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>201</b> (102 ms)<br/><i>Request:</i> {"title":"FW Automated Item 1787508673357.35","description":"Created by the automated API test suite.","category":"Workshop","venue":"Automation Test Hall","city":"Bangalore","eventDate":"2026-10-07T18:11:17.545138Z","price":499,"totalSeats":25,"imageUrl":"https://example.com/banner.jpg"}<br/><i>Response:</i> {
     "success": true,
     "data": {
-        "id": 103638,
-        "title": "FW Automated Item 1787508117603.35",
+        "id": 103673,
+        "title": "FW Automated Item 1787508673357.35",
         "description": "Created by the automated API test suite.",
         "category": "Workshop",
         "venue": "Automation Test Hall",
         "city": "Bangalore",
-        "eventDate": "2026-10-07T18:02:02.747Z",
+        "eventDate": "2026-10-07T18:11:17.545Z",
         "price": "499",
         "totalSeats": 25,
         "availableSeats": 25,
         "imageUrl": "https://example.com/banner.jpg",
         "isStatic": false,
-        "userId": 43360,
-        "createdAt": "2026-08-23T18:02:02.938Z",
-        "updatedAt": "2026-08-23T18:02:02.938Z"
+        "userId": 43381,
+        "createdAt": "2026-08-23T18:11:17.636Z",
+        "updatedAt": "2026-08-23T18:11:17.636Z"
     },
     "message": "Event created successfully"
 }
@@ -2424,26 +2424,26 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:03 pm</td>
+        <td>11:41:18 pm</td>
         <td>
-          <b>PUT https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (102 ms)<br/><i>Request:</i> {title=FW Automated Item 1787508117607.35 (Updated), description=Updated by the automated API test suite., category=Workshop, venue=Updated Test Hall, city=Chennai, eventDate=2026-10-12T18:02:02.953502Z, price=599, totalSeats=30}<br/><i>Response:</i> {
+          <b>PUT https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (105 ms)<br/><i>Request:</i> {"title":"FW Automated Item 1787508673361.35 (Updated)","description":"Updated by the automated API test suite.","category":"Workshop","venue":"Updated Test Hall","city":"Chennai","eventDate":"2026-10-12T18:11:17.652808Z","price":599,"totalSeats":30}<br/><i>Response:</i> {
     "success": true,
     "data": {
-        "id": 103638,
-        "title": "FW Automated Item 1787508117607.35 (Updated)",
+        "id": 103673,
+        "title": "FW Automated Item 1787508673361.35 (Updated)",
         "description": "Updated by the automated API test suite.",
         "category": "Workshop",
         "venue": "Updated Test Hall",
         "city": "Chennai",
-        "eventDate": "2026-10-12T18:02:02.953Z",
+        "eventDate": "2026-10-12T18:11:17.652Z",
         "price": "599",
         "totalSeats": 30,
         "availableSeats": 25,
         "imageUrl": "https://example.com/banner.jpg",
         "isStatic": false,
-        "userId": 43360,
-        "createdAt": "2026-08-23T18:02:02.938Z",
-        "updatedAt": "2026-08-23T18:02:03.043Z"
+        "userId": 43381,
+        "createdAt": "2026-08-23T18:11:17.636Z",
+        "updatedAt": "2026-08-23T18:11:17.743Z"
     },
     "message": "Event updated successfully"
 }
@@ -2451,35 +2451,35 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:03 pm</td>
+        <td>11:41:18 pm</td>
         <td>
           <b>GET https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (95 ms)<br/><i>Response:</i> {
     "success": true,
     "data": {
-        "id": 103638,
-        "title": "FW Automated Item 1787508117607.35 (Updated)",
+        "id": 103673,
+        "title": "FW Automated Item 1787508673361.35 (Updated)",
         "description": "Updated by the automated API test suite.",
         "category": "Workshop",
         "venue": "Updated Test Hall",
         "city": "Chennai",
-        "eventDate": "2026-10-12T18:02:02.953Z",
+        "eventDate": "2026-10-12T18:11:17.652Z",
         "price": "599",
         "totalSeats": 30,
         "availableSeats": 25,
         "imageUrl": "https://example.com/banner.jpg",
         "isStatic": false,
-        "userId": 43360,
-        "createdAt": "2026-08-23T18:02:02.938Z",
-        "updatedAt": "2026-08-23T18:02:03.043Z"
+        "userId": 43381,
+        "createdAt": "2026-08-23T18:11:17.636Z",
+        "updatedAt": "2026-08-23T18:11:17.743Z"
     }
 }
         </td>
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:03 pm</td>
+        <td>11:41:18 pm</td>
         <td>
-          <b>DELETE https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (101 ms)<br/><i>Response:</i> {
+          <b>DELETE https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>200</b> (100 ms)<br/><i>Response:</i> {
     "success": true,
     "message": "Event deleted successfully"
 }
@@ -2487,19 +2487,19 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:03 pm</td>
+        <td>11:41:18 pm</td>
         <td>
-          <b>GET https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>404</b> (164 ms)<br/><i>Response:</i> {
+          <b>GET https://api.eventhub.rahulshettyacademy.com/api/events/{id}</b> &rarr; <b>404</b> (160 ms)<br/><i>Response:</i> {
     "success": false,
-    "error": "Event with id 103638 not found"
+    "error": "Event with id 103673 not found"
 }
         </td>
       </tr>
       <tr class="event-row">
         <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:32:03 pm</td>
+        <td>11:41:18 pm</td>
         <td>
-          Test passed in 678 ms
+          Test passed in 582 ms
         </td>
       </tr>
   </tbody>
@@ -2514,7 +2514,7 @@
           <div class="test-detail">
             <p class="name">registerShortPassword_returns400Validation</p>
             <p class="text-sm">
-              <span>11:32:02 pm</span> / <span>00:00:00:185</span>
+              <span>11:41:17 pm</span> / <span>00:00:00:101</span>
               <span class="badge pass-bg log float-right">Pass</span>
             </p>
           </div>
@@ -2523,9 +2523,9 @@
 <div class="p-v-10">
 <div class="info">
 <h5 class="test-status text-pass">registerShortPassword_returns400Validation</h5>
-<span class='badge badge-success'>08.23.2026 11:32:02 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:32:02 pm</span>
-<span class='badge badge-default'>00:00:00:185</span>
+<span class='badge badge-success'>08.23.2026 11:41:17 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:17 pm</span>
+<span class='badge badge-default'>00:00:00:101</span>
 &middot; <span class='uri-anchor badge badge-default'>#test-id=26</span>
 <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
 <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
@@ -2541,9 +2541,9 @@
   <tbody>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/auth/register</b> &rarr; <b>400</b> (182 ms)<br/><i>Request:</i> {email=fw.qa.1787508117605.36@example.com, password=123}<br/><i>Response:</i> {
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/auth/register</b> &rarr; <b>400</b> (96 ms)<br/><i>Request:</i> {"email":"fw.qa.1787508673360.36@example.com","password":"***REDACTED***"}<br/><i>Response:</i> {
     "success": false,
     "error": "Validation failed",
     "details": [
@@ -2557,9 +2557,9 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:32:02 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          Test passed in 185 ms
+          Test passed in 100 ms
         </td>
       </tr>
   </tbody>
@@ -2574,7 +2574,7 @@
           <div class="test-detail">
             <p class="name">getBookingByRef_notFound_returns404</p>
             <p class="text-sm">
-              <span>11:32:03 pm</span> / <span>00:00:00:093</span>
+              <span>11:41:17 pm</span> / <span>00:00:00:098</span>
               <span class="badge pass-bg log float-right">Pass</span>
             </p>
           </div>
@@ -2583,9 +2583,9 @@
 <div class="p-v-10">
 <div class="info">
 <h5 class="test-status text-pass">getBookingByRef_notFound_returns404</h5>
-<span class='badge badge-success'>08.23.2026 11:32:03 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:32:03 pm</span>
-<span class='badge badge-default'>00:00:00:093</span>
+<span class='badge badge-success'>08.23.2026 11:41:17 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:17 pm</span>
+<span class='badge badge-default'>00:00:00:098</span>
 &middot; <span class='uri-anchor badge badge-default'>#test-id=27</span>
 <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
 <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
@@ -2601,9 +2601,9 @@
   <tbody>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:03 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          <b>GET https://api.eventhub.rahulshettyacademy.com/api/bookings/ref/{ref}</b> &rarr; <b>404</b> (90 ms)<br/><i>Response:</i> {
+          <b>GET https://api.eventhub.rahulshettyacademy.com/api/bookings/ref/{ref}</b> &rarr; <b>404</b> (93 ms)<br/><i>Response:</i> {
     "success": false,
     "error": "Booking with reference \"NOPE-999999\" not found"
 }
@@ -2611,9 +2611,9 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:32:03 pm</td>
+        <td>11:41:17 pm</td>
         <td>
-          Test passed in 93 ms
+          Test passed in 97 ms
         </td>
       </tr>
   </tbody>
@@ -2628,7 +2628,7 @@
           <div class="test-detail">
             <p class="name">getBookingByRef_returnsBooking</p>
             <p class="text-sm">
-              <span>11:32:03 pm</span> / <span>00:00:00:381</span>
+              <span>11:41:17 pm</span> / <span>00:00:00:413</span>
               <span class="badge pass-bg log float-right">Pass</span>
             </p>
           </div>
@@ -2637,9 +2637,9 @@
 <div class="p-v-10">
 <div class="info">
 <h5 class="test-status text-pass">getBookingByRef_returnsBooking</h5>
-<span class='badge badge-success'>08.23.2026 11:32:03 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:32:03 pm</span>
-<span class='badge badge-default'>00:00:00:381</span>
+<span class='badge badge-success'>08.23.2026 11:41:17 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:18 pm</span>
+<span class='badge badge-default'>00:00:00:413</span>
 &middot; <span class='uri-anchor badge badge-default'>#test-id=28</span>
 <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
 <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
@@ -2656,26 +2656,26 @@
   <tbody>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:03 pm</td>
+        <td>11:41:18 pm</td>
         <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>201</b> (168 ms)<br/><i>Request:</i> {title=FW Automated Item 1787508117608.38, description=Created by the automated API test suite., category=Workshop, venue=Automation Test Hall, city=Bangalore, eventDate=2026-10-07T18:02:03.222011Z, price=499, totalSeats=25, imageUrl=https://example.com/banner.jpg}<br/><i>Response:</i> {
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>201</b> (106 ms)<br/><i>Request:</i> {"title":"FW Automated Item 1787508673362.38","description":"Created by the automated API test suite.","category":"Workshop","venue":"Automation Test Hall","city":"Bangalore","eventDate":"2026-10-07T18:11:17.861560Z","price":499,"totalSeats":25,"imageUrl":"https://example.com/banner.jpg"}<br/><i>Response:</i> {
     "success": true,
     "data": {
-        "id": 103639,
-        "title": "FW Automated Item 1787508117608.38",
+        "id": 103674,
+        "title": "FW Automated Item 1787508673362.38",
         "description": "Created by the automated API test suite.",
         "category": "Workshop",
         "venue": "Automation Test Hall",
         "city": "Bangalore",
-        "eventDate": "2026-10-07T18:02:03.222Z",
+        "eventDate": "2026-10-07T18:11:17.861Z",
         "price": "499",
         "totalSeats": 25,
         "availableSeats": 25,
         "imageUrl": "https://example.com/banner.jpg",
         "isStatic": false,
-        "userId": 43359,
-        "createdAt": "2026-08-23T18:02:03.313Z",
-        "updatedAt": "2026-08-23T18:02:03.313Z"
+        "userId": 43382,
+        "createdAt": "2026-08-23T18:11:17.952Z",
+        "updatedAt": "2026-08-23T18:11:17.952Z"
     },
     "message": "Event created successfully"
 }
@@ -2683,39 +2683,39 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:03 pm</td>
+        <td>11:41:18 pm</td>
         <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/bookings</b> &rarr; <b>201</b> (102 ms)<br/><i>Request:</i> {eventId=103639, customerPhone=+91-6604271467, quantity=2, customerName=Priya Sharma, customerEmail=fw.qa.1787508117609.38@example.com}<br/><i>Response:</i> {
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/bookings</b> &rarr; <b>201</b> (188 ms)<br/><i>Request:</i> {"eventId":103674,"customerPhone":"+91-6527678385","quantity":2,"customerName":"Priya Sharma","customerEmail":"fw.qa.1787508673363.38@example.com"}<br/><i>Response:</i> {
     "success": true,
     "data": {
-        "id": 131393,
-        "eventId": 103639,
-        "userId": 43359,
+        "id": 131415,
+        "eventId": 103674,
+        "userId": 43382,
         "customerName": "Priya Sharma",
-        "customerEmail": "fw.qa.1787508117609.38@example.com",
-        "customerPhone": "+91-6604271467",
+        "customerEmail": "fw.qa.1787508673363.38@example.com",
+        "customerPhone": "+91-6527678385",
         "quantity": 2,
         "totalPrice": "998",
         "status": "confirmed",
-        "bookingRef": "F-28A79I",
-        "createdAt": "2026-08-23T18:02:03.485Z",
-        "updatedAt": "2026-08-23T18:02:03.485Z",
+        "bookingRef": "F-GGQB8O",
+        "createdAt": "2026-08-23T18:11:18.149Z",
+        "updatedAt": "2026-08-23T18:11:18.149Z",
         "event": {
-            "id": 103639,
-            "title": "FW Automated Item 1787508117608.38",
+            "id": 103674,
+            "title": "FW Automated Item 1787508673362.38",
             "description": "Created by the automated API test suite.",
             "category": "Workshop",
             "venue": "Automation Test Hall",
             "city": "Bangalore",
-            "eventDate": "2026-10-07T18:02:03.222Z",
+            "eventDate": "2026-10-07T18:11:17.861Z",
             "price": "499",
             "totalSeats": 25,
             "availableSeats": 25,
             "imageUrl": "https://example.com/banner.jpg",
             "isStatic": false,
-            "userId": 43359,
-            "createdAt": "2026-08-23T18:02:03.313Z",
-            "updatedAt": "2026-08-23T18:02:03.313Z"
+            "userId": 43382,
+            "createdAt": "2026-08-23T18:11:17.952Z",
+            "updatedAt": "2026-08-23T18:11:17.952Z"
         }
     },
     "message": "Booking confirmed!"
@@ -2724,39 +2724,39 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:03 pm</td>
+        <td>11:41:18 pm</td>
         <td>
-          <b>GET https://api.eventhub.rahulshettyacademy.com/api/bookings/ref/{ref}</b> &rarr; <b>200</b> (94 ms)<br/><i>Response:</i> {
+          <b>GET https://api.eventhub.rahulshettyacademy.com/api/bookings/ref/{ref}</b> &rarr; <b>200</b> (98 ms)<br/><i>Response:</i> {
     "success": true,
     "data": {
-        "id": 131393,
-        "eventId": 103639,
-        "userId": 43359,
+        "id": 131415,
+        "eventId": 103674,
+        "userId": 43382,
         "customerName": "Priya Sharma",
-        "customerEmail": "fw.qa.1787508117609.38@example.com",
-        "customerPhone": "+91-6604271467",
+        "customerEmail": "fw.qa.1787508673363.38@example.com",
+        "customerPhone": "+91-6527678385",
         "quantity": 2,
         "totalPrice": "998",
         "status": "confirmed",
-        "bookingRef": "F-28A79I",
-        "createdAt": "2026-08-23T18:02:03.485Z",
-        "updatedAt": "2026-08-23T18:02:03.485Z",
+        "bookingRef": "F-GGQB8O",
+        "createdAt": "2026-08-23T18:11:18.149Z",
+        "updatedAt": "2026-08-23T18:11:18.149Z",
         "event": {
-            "id": 103639,
-            "title": "FW Automated Item 1787508117608.38",
+            "id": 103674,
+            "title": "FW Automated Item 1787508673362.38",
             "description": "Created by the automated API test suite.",
             "category": "Workshop",
             "venue": "Automation Test Hall",
             "city": "Bangalore",
-            "eventDate": "2026-10-07T18:02:03.222Z",
+            "eventDate": "2026-10-07T18:11:17.861Z",
             "price": "499",
             "totalSeats": 25,
             "availableSeats": 25,
             "imageUrl": "https://example.com/banner.jpg",
             "isStatic": false,
-            "userId": 43359,
-            "createdAt": "2026-08-23T18:02:03.313Z",
-            "updatedAt": "2026-08-23T18:02:03.313Z"
+            "userId": 43382,
+            "createdAt": "2026-08-23T18:11:17.952Z",
+            "updatedAt": "2026-08-23T18:11:17.952Z"
         }
     }
 }
@@ -2764,9 +2764,9 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:32:03 pm</td>
+        <td>11:41:18 pm</td>
         <td>
-          Test passed in 381 ms
+          Test passed in 413 ms
         </td>
       </tr>
   </tbody>
@@ -2781,7 +2781,7 @@
           <div class="test-detail">
             <p class="name">listBookings_filterByEventId_returnsOnlyThatEvent</p>
             <p class="text-sm">
-              <span>11:32:03 pm</span> / <span>00:00:00:390</span>
+              <span>11:41:18 pm</span> / <span>00:00:00:392</span>
               <span class="badge pass-bg log float-right">Pass</span>
             </p>
           </div>
@@ -2790,9 +2790,9 @@
 <div class="p-v-10">
 <div class="info">
 <h5 class="test-status text-pass">listBookings_filterByEventId_returnsOnlyThatEvent</h5>
-<span class='badge badge-success'>08.23.2026 11:32:03 pm</span>
-<span class='badge badge-danger'>08.23.2026 11:32:03 pm</span>
-<span class='badge badge-default'>00:00:00:390</span>
+<span class='badge badge-success'>08.23.2026 11:41:18 pm</span>
+<span class='badge badge-danger'>08.23.2026 11:41:18 pm</span>
+<span class='badge badge-default'>00:00:00:392</span>
 &middot; <span class='uri-anchor badge badge-default'>#test-id=29</span>
 <span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
 <span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
@@ -2808,26 +2808,26 @@
   <tbody>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:03 pm</td>
+        <td>11:41:18 pm</td>
         <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>201</b> (99 ms)<br/><i>Request:</i> {title=FW Automated Item 1787508117610.38, description=Created by the automated API test suite., category=Workshop, venue=Automation Test Hall, city=Bangalore, eventDate=2026-10-07T18:02:03.603417Z, price=499, totalSeats=25, imageUrl=https://example.com/banner.jpg}<br/><i>Response:</i> {
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/events</b> &rarr; <b>201</b> (102 ms)<br/><i>Request:</i> {"title":"FW Automated Item 1787508673364.38","description":"Created by the automated API test suite.","category":"Workshop","venue":"Automation Test Hall","city":"Bangalore","eventDate":"2026-10-07T18:11:18.275474Z","price":499,"totalSeats":25,"imageUrl":"https://example.com/banner.jpg"}<br/><i>Response:</i> {
     "success": true,
     "data": {
-        "id": 103640,
-        "title": "FW Automated Item 1787508117610.38",
+        "id": 103675,
+        "title": "FW Automated Item 1787508673364.38",
         "description": "Created by the automated API test suite.",
         "category": "Workshop",
         "venue": "Automation Test Hall",
         "city": "Bangalore",
-        "eventDate": "2026-10-07T18:02:03.603Z",
+        "eventDate": "2026-10-07T18:11:18.275Z",
         "price": "499",
         "totalSeats": 25,
         "availableSeats": 25,
         "imageUrl": "https://example.com/banner.jpg",
         "isStatic": false,
-        "userId": 43359,
-        "createdAt": "2026-08-23T18:02:03.693Z",
-        "updatedAt": "2026-08-23T18:02:03.693Z"
+        "userId": 43382,
+        "createdAt": "2026-08-23T18:11:18.367Z",
+        "updatedAt": "2026-08-23T18:11:18.367Z"
     },
     "message": "Event created successfully"
 }
@@ -2835,39 +2835,39 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:03 pm</td>
+        <td>11:41:18 pm</td>
         <td>
-          <b>POST https://api.eventhub.rahulshettyacademy.com/api/bookings</b> &rarr; <b>201</b> (103 ms)<br/><i>Request:</i> {eventId=103640, customerPhone=+91-6373986237, quantity=2, customerName=Priya Sharma, customerEmail=fw.qa.1787508117611.38@example.com}<br/><i>Response:</i> {
+          <b>POST https://api.eventhub.rahulshettyacademy.com/api/bookings</b> &rarr; <b>201</b> (102 ms)<br/><i>Request:</i> {"eventId":103675,"customerPhone":"+91-6699408443","quantity":2,"customerName":"Priya Sharma","customerEmail":"fw.qa.1787508673365.38@example.com"}<br/><i>Response:</i> {
     "success": true,
     "data": {
-        "id": 131394,
-        "eventId": 103640,
-        "userId": 43359,
+        "id": 131416,
+        "eventId": 103675,
+        "userId": 43382,
         "customerName": "Priya Sharma",
-        "customerEmail": "fw.qa.1787508117611.38@example.com",
-        "customerPhone": "+91-6373986237",
+        "customerEmail": "fw.qa.1787508673365.38@example.com",
+        "customerPhone": "+91-6699408443",
         "quantity": 2,
         "totalPrice": "998",
         "status": "confirmed",
-        "bookingRef": "F-1Q91JH",
-        "createdAt": "2026-08-23T18:02:03.798Z",
-        "updatedAt": "2026-08-23T18:02:03.798Z",
+        "bookingRef": "F-JY9USD",
+        "createdAt": "2026-08-23T18:11:18.476Z",
+        "updatedAt": "2026-08-23T18:11:18.476Z",
         "event": {
-            "id": 103640,
-            "title": "FW Automated Item 1787508117610.38",
+            "id": 103675,
+            "title": "FW Automated Item 1787508673364.38",
             "description": "Created by the automated API test suite.",
             "category": "Workshop",
             "venue": "Automation Test Hall",
             "city": "Bangalore",
-            "eventDate": "2026-10-07T18:02:03.603Z",
+            "eventDate": "2026-10-07T18:11:18.275Z",
             "price": "499",
             "totalSeats": 25,
             "availableSeats": 25,
             "imageUrl": "https://example.com/banner.jpg",
             "isStatic": false,
-            "userId": 43359,
-            "createdAt": "2026-08-23T18:02:03.693Z",
-            "updatedAt": "2026-08-23T18:02:03.693Z"
+            "userId": 43382,
+            "createdAt": "2026-08-23T18:11:18.367Z",
+            "updatedAt": "2026-08-23T18:11:18.367Z"
         }
     },
     "message": "Booking confirmed!"
@@ -2876,40 +2876,40 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log info-bg">Info</span></td>
-        <td>11:32:03 pm</td>
+        <td>11:41:18 pm</td>
         <td>
-          <b>GET https://api.eventhub.rahulshettyacademy.com/api/bookings</b> &rarr; <b>200</b> (168 ms)<br/><i>Response:</i> {
+          <b>GET https://api.eventhub.rahulshettyacademy.com/api/bookings</b> &rarr; <b>200</b> (163 ms)<br/><i>Response:</i> {
     "success": true,
     "data": [
         {
-            "id": 131394,
-            "eventId": 103640,
-            "userId": 43359,
+            "id": 131416,
+            "eventId": 103675,
+            "userId": 43382,
             "customerName": "Priya Sharma",
-            "customerEmail": "fw.qa.1787508117611.38@example.com",
-            "customerPhone": "+91-6373986237",
+            "customerEmail": "fw.qa.1787508673365.38@example.com",
+            "customerPhone": "+91-6699408443",
             "quantity": 2,
             "totalPrice": "998",
             "status": "confirmed",
-            "bookingRef": "F-1Q91JH",
-            "createdAt": "2026-08-23T18:02:03.798Z",
-            "updatedAt": "2026-08-23T18:02:03.798Z",
+            "bookingRef": "F-JY9USD",
+            "createdAt": "2026-08-23T18:11:18.476Z",
+            "updatedAt": "2026-08-23T18:11:18.476Z",
             "event": {
-                "id": 103640,
-                "title": "FW Automated Item 1787508117610.38",
+                "id": 103675,
+                "title": "FW Automated Item 1787508673364.38",
                 "description": "Created by the automated API test suite.",
                 "category": "Workshop",
                 "venue": "Automation Test Hall",
                 "city": "Bangalore",
-                "eventDate": "2026-10-07T18:02:03.603Z",
+                "eventDate": "2026-10-07T18:11:18.275Z",
                 "price": "499",
                 "totalSeats": 25,
                 "availableSeats": 25,
                 "imageUrl": "https://example.com/banner.jpg",
                 "isStatic": false,
-                "userId": 43359,
-                "createdAt": "2026-08-23T18:02:03.693Z",
-                "updatedAt": "2026-08-23T18:02:03.693Z"
+                "userId": 43382,
+                "createdAt": "2026-08-23T18:11:18.367Z",
+                "updatedAt": "2026-08-23T18:11:18.367Z"
             }
         }
     ],
@@ -2924,9 +2924,9 @@
       </tr>
       <tr class="event-row">
         <td><span class="badge log pass-bg">Pass</span></td>
-        <td>11:32:03 pm</td>
+        <td>11:41:18 pm</td>
         <td>
-          Test passed in 389 ms
+          Test passed in 392 ms
         </td>
       </tr>
   </tbody>
@@ -2954,130 +2954,6 @@
 <li class="test-item">
 <div class="test-detail">
 <span class="meta">
-<span class='badge log pass-bg'>14</span>
-</span>
-<p class="name">smoke</p>
-<p class="duration text-sm">14 tests</p>
-</div>
-<div class="test-contents d-none">
-<div class="info">
-<h4>smoke</h4>
-<span status="pass" class='badge log pass-bg'>14 passed</span>
-</div>
-<table class='table table-sm mt-4'>
-<thead>
-<tr>
-<th class="status-col">Status</th>
-<th class="timestamp-col">Timestamp</th>
-<th>TestName</th>
-</tr>
-</thead>
-<tbody>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:31:59 pm</td>
-<td>
-<a href="#" class="linked" test-id='1' id='1'>getConfig_returnsFeatureFlags</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:31:59 pm</td>
-<td>
-<a href="#" class="linked" test-id='2' id='2'>cancelBooking_returns200AndRestoresSeats</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:31:59 pm</td>
-<td>
-<a href="#" class="linked" test-id='4' id='4'>authMe_withValidToken_returnsUser</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:31:59 pm</td>
-<td>
-<a href="#" class="linked" test-id='5' id='5'>healthCheck_returnsOkStatus</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:31:59 pm</td>
-<td>
-<a href="#" class="linked" test-id='7' id='7'>createEvent_returns201WithMatchingFields</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:31:59 pm</td>
-<td>
-<a href="#" class="linked" test-id='9' id='9'>bookingLifecycle_endToEnd</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:31:59 pm</td>
-<td>
-<a href="#" class="linked" test-id='10' id='10'>deleteEvent_thenGetReturns404</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:31:59 pm</td>
-<td>
-<a href="#" class="linked" test-id='11' id='11'>login_validCredentials_returns200AndToken</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:00 pm</td>
-<td>
-<a href="#" class="linked" test-id='15' id='15'>getEventById_returnsEvent</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:02 pm</td>
-<td>
-<a href="#" class="linked" test-id='18' id='18'>createBooking_returns201AndDecrementsSeats</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:02 pm</td>
-<td>
-<a href="#" class="linked" test-id='22' id='22'>registerNewUser_returns201AndToken</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:02 pm</td>
-<td>
-<a href="#" class="linked" test-id='23' id='23'>updateEvent_returns200WithUpdatedFields</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:02 pm</td>
-<td>
-<a href="#" class="linked" test-id='24' id='24'>getBookingById_returnsBooking</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:03 pm</td>
-<td>
-<a href="#" class="linked" test-id='28' id='28'>getBookingByRef_returnsBooking</a>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</li>
-<li class="test-item">
-<div class="test-detail">
-<span class="meta">
 <span class='badge log pass-bg'>27</span>
 </span>
 <p class="name">regression</p>
@@ -3099,402 +2975,191 @@
 <tbody>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:31:59 pm</td>
+<td>23:41:14 pm</td>
+<td>
+<a href="#" class="linked" test-id='1' id='1'>cancelBooking_returns200AndRestoresSeats</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:14 pm</td>
 <td>
 <a href="#" class="linked" test-id='3' id='3'>createEvent_missingRequiredFields_returns400Validation</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:31:59 pm</td>
-<td>
-<a href="#" class="linked" test-id='2' id='2'>cancelBooking_returns200AndRestoresSeats</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:31:59 pm</td>
+<td>23:41:14 pm</td>
 <td>
 <a href="#" class="linked" test-id='4' id='4'>authMe_withValidToken_returnsUser</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:31:59 pm</td>
+<td>23:41:15 pm</td>
 <td>
 <a href="#" class="linked" test-id='6' id='6'>authMe_withoutToken_returns401</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:31:59 pm</td>
+<td>23:41:15 pm</td>
 <td>
 <a href="#" class="linked" test-id='7' id='7'>createEvent_returns201WithMatchingFields</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:31:59 pm</td>
+<td>23:41:15 pm</td>
 <td>
-<a href="#" class="linked" test-id='8' id='8'>login_nonExistentUser_returns400</a>
+<a href="#" class="linked" test-id='8' id='8'>bookingLifecycle_endToEnd</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:31:59 pm</td>
+<td>23:41:15 pm</td>
 <td>
-<a href="#" class="linked" test-id='9' id='9'>bookingLifecycle_endToEnd</a>
+<a href="#" class="linked" test-id='9' id='9'>login_nonExistentUser_returns400</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:31:59 pm</td>
+<td>23:41:15 pm</td>
 <td>
 <a href="#" class="linked" test-id='10' id='10'>deleteEvent_thenGetReturns404</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:31:59 pm</td>
+<td>23:41:15 pm</td>
 <td>
 <a href="#" class="linked" test-id='11' id='11'>login_validCredentials_returns200AndToken</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:00 pm</td>
+<td>23:41:15 pm</td>
 <td>
 <a href="#" class="linked" test-id='12' id='12'>getEventById_notFound_returns404</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:00 pm</td>
+<td>23:41:15 pm</td>
 <td>
-<a href="#" class="linked" test-id='13' id='13'>createBooking_excessiveQuantity_returns400Validation</a>
+<a href="#" class="linked" test-id='13' id='13'>login_wrongPassword_returns400</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:00 pm</td>
+<td>23:41:15 pm</td>
 <td>
-<a href="#" class="linked" test-id='14' id='14'>login_wrongPassword_returns400</a>
+<a href="#" class="linked" test-id='14' id='14'>createBooking_excessiveQuantity_returns400Validation</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:00 pm</td>
+<td>23:41:15 pm</td>
 <td>
 <a href="#" class="linked" test-id='15' id='15'>getEventById_returnsEvent</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:01 pm</td>
+<td>23:41:16 pm</td>
 <td>
 <a href="#" class="linked" test-id='16' id='16'>createBooking_nonExistentEvent_returns404</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:02 pm</td>
+<td>23:41:16 pm</td>
 <td>
-<a href="#" class="linked" test-id='17' id='17'>registerDuplicateEmail_returns400</a>
+<a href="#" class="linked" test-id='17' id='17'>createBooking_returns201AndDecrementsSeats</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:02 pm</td>
+<td>23:41:16 pm</td>
 <td>
-<a href="#" class="linked" test-id='18' id='18'>createBooking_returns201AndDecrementsSeats</a>
+<a href="#" class="linked" test-id='18' id='18'>registerDuplicateEmail_returns400</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:02 pm</td>
+<td>23:41:16 pm</td>
 <td>
 <a href="#" class="linked" test-id='19' id='19'>getEvents_withoutToken_returns401</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:02 pm</td>
+<td>23:41:16 pm</td>
 <td>
 <a href="#" class="linked" test-id='20' id='20'>listEvents_withCategoryFilter_returnsOnlyMatchingCategory</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:02 pm</td>
+<td>23:41:17 pm</td>
 <td>
 <a href="#" class="linked" test-id='21' id='21'>registerInvalidEmail_returns400Validation</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:02 pm</td>
+<td>23:41:17 pm</td>
 <td>
 <a href="#" class="linked" test-id='22' id='22'>registerNewUser_returns201AndToken</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:02 pm</td>
+<td>23:41:17 pm</td>
 <td>
-<a href="#" class="linked" test-id='23' id='23'>updateEvent_returns200WithUpdatedFields</a>
+<a href="#" class="linked" test-id='23' id='23'>getBookingById_returnsBooking</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:02 pm</td>
+<td>23:41:17 pm</td>
 <td>
-<a href="#" class="linked" test-id='24' id='24'>getBookingById_returnsBooking</a>
+<a href="#" class="linked" test-id='24' id='24'>updateEvent_returns200WithUpdatedFields</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:02 pm</td>
+<td>23:41:17 pm</td>
 <td>
 <a href="#" class="linked" test-id='25' id='25'>eventLifecycle_createUpdateDelete_endToEnd</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:02 pm</td>
+<td>23:41:17 pm</td>
 <td>
 <a href="#" class="linked" test-id='26' id='26'>registerShortPassword_returns400Validation</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:03 pm</td>
+<td>23:41:17 pm</td>
 <td>
 <a href="#" class="linked" test-id='27' id='27'>getBookingByRef_notFound_returns404</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:03 pm</td>
+<td>23:41:17 pm</td>
 <td>
 <a href="#" class="linked" test-id='28' id='28'>getBookingByRef_returnsBooking</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:03 pm</td>
+<td>23:41:18 pm</td>
 <td>
 <a href="#" class="linked" test-id='29' id='29'>listBookings_filterByEventId_returnsOnlyThatEvent</a>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</li>
-<li class="test-item">
-<div class="test-detail">
-<span class="meta">
-<span class='badge log pass-bg'>2</span>
-</span>
-<p class="name">health</p>
-<p class="duration text-sm">2 tests</p>
-</div>
-<div class="test-contents d-none">
-<div class="info">
-<h4>health</h4>
-<span status="pass" class='badge log pass-bg'>2 passed</span>
-</div>
-<table class='table table-sm mt-4'>
-<thead>
-<tr>
-<th class="status-col">Status</th>
-<th class="timestamp-col">Timestamp</th>
-<th>TestName</th>
-</tr>
-</thead>
-<tbody>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:31:59 pm</td>
-<td>
-<a href="#" class="linked" test-id='1' id='1'>getConfig_returnsFeatureFlags</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:31:59 pm</td>
-<td>
-<a href="#" class="linked" test-id='5' id='5'>healthCheck_returnsOkStatus</a>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</li>
-<li class="test-item">
-<div class="test-detail">
-<span class="meta">
-<span class='badge log pass-bg'>8</span>
-</span>
-<p class="name">bookings</p>
-<p class="duration text-sm">8 tests</p>
-</div>
-<div class="test-contents d-none">
-<div class="info">
-<h4>bookings</h4>
-<span status="pass" class='badge log pass-bg'>8 passed</span>
-</div>
-<table class='table table-sm mt-4'>
-<thead>
-<tr>
-<th class="status-col">Status</th>
-<th class="timestamp-col">Timestamp</th>
-<th>TestName</th>
-</tr>
-</thead>
-<tbody>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:31:59 pm</td>
-<td>
-<a href="#" class="linked" test-id='2' id='2'>cancelBooking_returns200AndRestoresSeats</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:00 pm</td>
-<td>
-<a href="#" class="linked" test-id='13' id='13'>createBooking_excessiveQuantity_returns400Validation</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:01 pm</td>
-<td>
-<a href="#" class="linked" test-id='16' id='16'>createBooking_nonExistentEvent_returns404</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:02 pm</td>
-<td>
-<a href="#" class="linked" test-id='18' id='18'>createBooking_returns201AndDecrementsSeats</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:02 pm</td>
-<td>
-<a href="#" class="linked" test-id='24' id='24'>getBookingById_returnsBooking</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:03 pm</td>
-<td>
-<a href="#" class="linked" test-id='27' id='27'>getBookingByRef_notFound_returns404</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:03 pm</td>
-<td>
-<a href="#" class="linked" test-id='28' id='28'>getBookingByRef_returnsBooking</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:03 pm</td>
-<td>
-<a href="#" class="linked" test-id='29' id='29'>listBookings_filterByEventId_returnsOnlyThatEvent</a>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</li>
-<li class="test-item">
-<div class="test-detail">
-<span class="meta">
-<span class='badge log pass-bg'>9</span>
-</span>
-<p class="name">auth</p>
-<p class="duration text-sm">9 tests</p>
-</div>
-<div class="test-contents d-none">
-<div class="info">
-<h4>auth</h4>
-<span status="pass" class='badge log pass-bg'>9 passed</span>
-</div>
-<table class='table table-sm mt-4'>
-<thead>
-<tr>
-<th class="status-col">Status</th>
-<th class="timestamp-col">Timestamp</th>
-<th>TestName</th>
-</tr>
-</thead>
-<tbody>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:31:59 pm</td>
-<td>
-<a href="#" class="linked" test-id='4' id='4'>authMe_withValidToken_returnsUser</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:31:59 pm</td>
-<td>
-<a href="#" class="linked" test-id='6' id='6'>authMe_withoutToken_returns401</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:31:59 pm</td>
-<td>
-<a href="#" class="linked" test-id='8' id='8'>login_nonExistentUser_returns400</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:31:59 pm</td>
-<td>
-<a href="#" class="linked" test-id='11' id='11'>login_validCredentials_returns200AndToken</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:00 pm</td>
-<td>
-<a href="#" class="linked" test-id='14' id='14'>login_wrongPassword_returns400</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:02 pm</td>
-<td>
-<a href="#" class="linked" test-id='17' id='17'>registerDuplicateEmail_returns400</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:02 pm</td>
-<td>
-<a href="#" class="linked" test-id='21' id='21'>registerInvalidEmail_returns400Validation</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:02 pm</td>
-<td>
-<a href="#" class="linked" test-id='22' id='22'>registerNewUser_returns201AndToken</a>
-</td>
-</tr>
-<tr class="tag-test-status" status="pass">
-<td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:02 pm</td>
-<td>
-<a href="#" class="linked" test-id='26' id='26'>registerShortPassword_returns400Validation</a>
 </td>
 </tr>
 </tbody>
@@ -3525,16 +3190,351 @@
 <tbody>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:31:59 pm</td>
+<td>23:41:15 pm</td>
 <td>
-<a href="#" class="linked" test-id='9' id='9'>bookingLifecycle_endToEnd</a>
+<a href="#" class="linked" test-id='8' id='8'>bookingLifecycle_endToEnd</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:02 pm</td>
+<td>23:41:17 pm</td>
 <td>
 <a href="#" class="linked" test-id='25' id='25'>eventLifecycle_createUpdateDelete_endToEnd</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>14</span>
+</span>
+<p class="name">smoke</p>
+<p class="duration text-sm">14 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>smoke</h4>
+<span status="pass" class='badge log pass-bg'>14 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:14 pm</td>
+<td>
+<a href="#" class="linked" test-id='2' id='2'>getConfig_returnsFeatureFlags</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:14 pm</td>
+<td>
+<a href="#" class="linked" test-id='1' id='1'>cancelBooking_returns200AndRestoresSeats</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:14 pm</td>
+<td>
+<a href="#" class="linked" test-id='4' id='4'>authMe_withValidToken_returnsUser</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:15 pm</td>
+<td>
+<a href="#" class="linked" test-id='5' id='5'>healthCheck_returnsOkStatus</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:15 pm</td>
+<td>
+<a href="#" class="linked" test-id='7' id='7'>createEvent_returns201WithMatchingFields</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:15 pm</td>
+<td>
+<a href="#" class="linked" test-id='8' id='8'>bookingLifecycle_endToEnd</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:15 pm</td>
+<td>
+<a href="#" class="linked" test-id='10' id='10'>deleteEvent_thenGetReturns404</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:15 pm</td>
+<td>
+<a href="#" class="linked" test-id='11' id='11'>login_validCredentials_returns200AndToken</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:15 pm</td>
+<td>
+<a href="#" class="linked" test-id='15' id='15'>getEventById_returnsEvent</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:16 pm</td>
+<td>
+<a href="#" class="linked" test-id='17' id='17'>createBooking_returns201AndDecrementsSeats</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:17 pm</td>
+<td>
+<a href="#" class="linked" test-id='22' id='22'>registerNewUser_returns201AndToken</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:17 pm</td>
+<td>
+<a href="#" class="linked" test-id='23' id='23'>getBookingById_returnsBooking</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:17 pm</td>
+<td>
+<a href="#" class="linked" test-id='24' id='24'>updateEvent_returns200WithUpdatedFields</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:17 pm</td>
+<td>
+<a href="#" class="linked" test-id='28' id='28'>getBookingByRef_returnsBooking</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>2</span>
+</span>
+<p class="name">health</p>
+<p class="duration text-sm">2 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>health</h4>
+<span status="pass" class='badge log pass-bg'>2 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:14 pm</td>
+<td>
+<a href="#" class="linked" test-id='2' id='2'>getConfig_returnsFeatureFlags</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:15 pm</td>
+<td>
+<a href="#" class="linked" test-id='5' id='5'>healthCheck_returnsOkStatus</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>9</span>
+</span>
+<p class="name">auth</p>
+<p class="duration text-sm">9 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>auth</h4>
+<span status="pass" class='badge log pass-bg'>9 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:14 pm</td>
+<td>
+<a href="#" class="linked" test-id='4' id='4'>authMe_withValidToken_returnsUser</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:15 pm</td>
+<td>
+<a href="#" class="linked" test-id='6' id='6'>authMe_withoutToken_returns401</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:15 pm</td>
+<td>
+<a href="#" class="linked" test-id='9' id='9'>login_nonExistentUser_returns400</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:15 pm</td>
+<td>
+<a href="#" class="linked" test-id='11' id='11'>login_validCredentials_returns200AndToken</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:15 pm</td>
+<td>
+<a href="#" class="linked" test-id='13' id='13'>login_wrongPassword_returns400</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:16 pm</td>
+<td>
+<a href="#" class="linked" test-id='18' id='18'>registerDuplicateEmail_returns400</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:17 pm</td>
+<td>
+<a href="#" class="linked" test-id='21' id='21'>registerInvalidEmail_returns400Validation</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:17 pm</td>
+<td>
+<a href="#" class="linked" test-id='22' id='22'>registerNewUser_returns201AndToken</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:17 pm</td>
+<td>
+<a href="#" class="linked" test-id='26' id='26'>registerShortPassword_returns400Validation</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>8</span>
+</span>
+<p class="name">bookings</p>
+<p class="duration text-sm">8 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>bookings</h4>
+<span status="pass" class='badge log pass-bg'>8 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:14 pm</td>
+<td>
+<a href="#" class="linked" test-id='1' id='1'>cancelBooking_returns200AndRestoresSeats</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:15 pm</td>
+<td>
+<a href="#" class="linked" test-id='14' id='14'>createBooking_excessiveQuantity_returns400Validation</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:16 pm</td>
+<td>
+<a href="#" class="linked" test-id='16' id='16'>createBooking_nonExistentEvent_returns404</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:16 pm</td>
+<td>
+<a href="#" class="linked" test-id='17' id='17'>createBooking_returns201AndDecrementsSeats</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:17 pm</td>
+<td>
+<a href="#" class="linked" test-id='23' id='23'>getBookingById_returnsBooking</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:17 pm</td>
+<td>
+<a href="#" class="linked" test-id='27' id='27'>getBookingByRef_notFound_returns404</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:17 pm</td>
+<td>
+<a href="#" class="linked" test-id='28' id='28'>getBookingByRef_returnsBooking</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>23:41:18 pm</td>
+<td>
+<a href="#" class="linked" test-id='29' id='29'>listBookings_filterByEventId_returnsOnlyThatEvent</a>
 </td>
 </tr>
 </tbody>
@@ -3565,58 +3565,58 @@
 <tbody>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:31:59 pm</td>
+<td>23:41:14 pm</td>
 <td>
 <a href="#" class="linked" test-id='3' id='3'>createEvent_missingRequiredFields_returns400Validation</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:31:59 pm</td>
+<td>23:41:15 pm</td>
 <td>
 <a href="#" class="linked" test-id='7' id='7'>createEvent_returns201WithMatchingFields</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:31:59 pm</td>
+<td>23:41:15 pm</td>
 <td>
 <a href="#" class="linked" test-id='10' id='10'>deleteEvent_thenGetReturns404</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:00 pm</td>
+<td>23:41:15 pm</td>
 <td>
 <a href="#" class="linked" test-id='12' id='12'>getEventById_notFound_returns404</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:00 pm</td>
+<td>23:41:15 pm</td>
 <td>
 <a href="#" class="linked" test-id='15' id='15'>getEventById_returnsEvent</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:02 pm</td>
+<td>23:41:16 pm</td>
 <td>
 <a href="#" class="linked" test-id='19' id='19'>getEvents_withoutToken_returns401</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:02 pm</td>
+<td>23:41:16 pm</td>
 <td>
 <a href="#" class="linked" test-id='20' id='20'>listEvents_withCategoryFilter_returnsOnlyMatchingCategory</a>
 </td>
 </tr>
 <tr class="tag-test-status" status="pass">
 <td><span class="badge log pass-bg">Pass</span></td>
-<td>23:32:02 pm</td>
+<td>23:41:17 pm</td>
 <td>
-<a href="#" class="linked" test-id='23' id='23'>updateEvent_returns200WithUpdatedFields</a>
+<a href="#" class="linked" test-id='24' id='24'>updateEvent_returns200WithUpdatedFields</a>
 </td>
 </tr>
 </tbody>
@@ -3636,13 +3636,13 @@
 <div class="col-md-3">
 <div class="card"><div class="card-body">
 <p class="m-b-0">Started</p>
-<h3>Aug 23, 2026 11:31:59 pm</h3>
+<h3>Aug 23, 2026 11:41:14 pm</h3>
 </div></div>
 </div>
 <div class="col-md-3">
 <div class="card"><div class="card-body">
 <p class="m-b-0">Ended</p>
-<h3>Aug 23, 2026 11:32:04 pm</h3>
+<h3>Aug 23, 2026 11:41:18 pm</h3>
 </div></div>
 </div>
 <div class="col-md-3">
@@ -3712,7 +3712,7 @@
 </div></div>
 <script>
 var timeline = {
-"createEvent_missingRequiredFields_returns400Validation":0.218,"authMe_withValidToken_returnsUser":0.183,"cancelBooking_returns200AndRestoresSeats":0.911,"getConfig_returnsFeatureFlags":0.177,"healthCheck_returnsOkStatus":0.105,"authMe_withoutToken_returns401":0.096,"createEvent_returns201WithMatchingFields":0.127,"login_nonExistentUser_returns400":0.097,"bookingLifecycle_endToEnd":2.91,"deleteEvent_thenGetReturns404":0.559,"login_validCredentials_returns200AndToken":0.536,"getEventById_notFound_returns404":0.1,"createBooking_excessiveQuantity_returns400Validation":1.46,"login_wrongPassword_returns400":1.557,"getEventById_returnsEvent":1.606,"createBooking_nonExistentEvent_returns404":0.229,"registerDuplicateEmail_returns400":0.421,"createBooking_returns201AndDecrementsSeats":0.588,"getEvents_withoutToken_returns401":0.184,"listEvents_withCategoryFilter_returnsOnlyMatchingCategory":0.245,"registerInvalidEmail_returns400Validation":0.101,"registerNewUser_returns201AndToken":0.208,"updateEvent_returns200WithUpdatedFields":0.464,"getBookingById_returnsBooking":0.385,"eventLifecycle_createUpdateDelete_endToEnd":0.678,"registerShortPassword_returns400Validation":0.185,"getBookingByRef_notFound_returns404":0.093,"getBookingByRef_returnsBooking":0.381,"listBookings_filterByEventId_returnsOnlyThatEvent":0.39
+"getConfig_returnsFeatureFlags":0.268,"authMe_withValidToken_returnsUser":0.279,"cancelBooking_returns200AndRestoresSeats":0.893,"createEvent_missingRequiredFields_returns400Validation":0.281,"healthCheck_returnsOkStatus":0.103,"authMe_withoutToken_returns401":0.099,"createEvent_returns201WithMatchingFields":0.129,"bookingLifecycle_endToEnd":2.418,"login_nonExistentUser_returns400":0.104,"deleteEvent_thenGetReturns404":0.477,"login_validCredentials_returns200AndToken":0.409,"getEventById_notFound_returns404":0.102,"login_wrongPassword_returns400":0.891,"createBooking_excessiveQuantity_returns400Validation":0.626,"getEventById_returnsEvent":0.874,"createBooking_nonExistentEvent_returns404":0.127,"createBooking_returns201AndDecrementsSeats":0.875,"registerDuplicateEmail_returns400":0.56,"getEvents_withoutToken_returns401":0.283,"listEvents_withCategoryFilter_returnsOnlyMatchingCategory":0.408,"registerInvalidEmail_returns400Validation":0.169,"registerNewUser_returns201AndToken":0.295,"getBookingById_returnsBooking":0.487,"updateEvent_returns200WithUpdatedFields":0.455,"eventLifecycle_createUpdateDelete_endToEnd":0.582,"registerShortPassword_returns400Validation":0.101,"getBookingByRef_notFound_returns404":0.098,"getBookingByRef_returnsBooking":0.413,"listBookings_filterByEventId_returnsOnlyThatEvent":0.392
 };
 </script>
 <div class="row">
@@ -3722,16 +3722,24 @@ var timeline = {
 <div class="card-body pb-0 pt-0"><table class="table table-sm table-bordered">
 <thead><tr class="bg-gray"><th>Name</th><th>Passed</th><th>Failed</th><th>Skipped</th><th>Others</th><th>Passed %</th></tr></thead><tbody>
 <tr>
-<td>smoke</td>
-<td>14</td>
+<td>regression</td>
+<td>27</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
 <td>100%</td>
 </tr>
 <tr>
-<td>regression</td>
-<td>27</td>
+<td>e2e</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>smoke</td>
+<td>14</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>
@@ -3746,14 +3754,6 @@ var timeline = {
 <td>100%</td>
 </tr>
 <tr>
-<td>bookings</td>
-<td>8</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>100%</td>
-</tr>
-<tr>
 <td>auth</td>
 <td>9</td>
 <td>0</td>
@@ -3762,8 +3762,8 @@ var timeline = {
 <td>100%</td>
 </tr>
 <tr>
-<td>e2e</td>
-<td>2</td>
+<td>bookings</td>
+<td>8</td>
 <td>0</td>
 <td>0</td>
 <td>0</td>

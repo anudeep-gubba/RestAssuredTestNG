@@ -2,6 +2,9 @@ package apiframework.core;
 
 import apiframework.config.ConfigManager;
 import apiframework.reporting.ReportContext;
+import apiframework.secrets.SecretStore;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.http.Method;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
@@ -18,6 +21,7 @@ import static io.restassured.RestAssured.given;
 public final class ApiClient {
 
     private static final Logger log = LoggerFactory.getLogger(ApiClient.class);
+    private static final ObjectMapper MAPPER = new ObjectMapper();
 
     private final ConfigManager config;
 
@@ -69,16 +73,29 @@ public final class ApiClient {
                 .append(" &rarr; <b>").append(response.statusCode()).append("</b> (").append(durationMs).append(" ms)");
 
         if (config.logRequestBody() && request.getBody() != null) {
-            summary.append("<br/><i>Request:</i> ").append(escape(String.valueOf(request.getBody())));
+            summary.append("<br/><i>Request:</i> ").append(escape(SecretStore.redact(toJson(request.getBody()))));
         }
         if (config.logResponseBody()) {
             String body = response.getBody().asPrettyString();
             if (body != null && body.length() > 4000) {
                 body = body.substring(0, 4000) + "... (truncated)";
             }
-            summary.append("<br/><i>Response:</i> ").append(escape(body));
+            summary.append("<br/><i>Response:</i> ").append(escape(SecretStore.redact(body)));
         }
         ReportContext.logCall(summary.toString());
+    }
+
+    /**
+     * Serializes a request body to real JSON for display (rather than Java's {@code Map.toString()}
+     * shape) so {@link SecretStore#redact(String)} — which matches quoted JSON fields — can find
+     * and mask password/token/secret values in it before it reaches the report.
+     */
+    private String toJson(Object body) {
+        try {
+            return MAPPER.writeValueAsString(body);
+        } catch (JsonProcessingException e) {
+            return String.valueOf(body);
+        }
     }
 
     private String escape(String value) {

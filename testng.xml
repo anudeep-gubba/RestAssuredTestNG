@@ -8,11 +8,11 @@
     <!-- Full regression: every test class, run in parallel (one thread per class). -->
     <test name="EventHub Regression">
         <classes>
-            <class name="applicationeventhub.tests.HealthAndConfigTests"/>
-            <class name="applicationeventhub.tests.AuthTests"/>
-            <class name="applicationeventhub.tests.EventsTests"/>
-            <class name="applicationeventhub.tests.BookingsTests"/>
-            <class name="applicationeventhub.tests.E2EFlowTests"/>
+            <class name="eventhub.tests.HealthAndConfigTests"/>
+            <class name="eventhub.tests.AuthTests"/>
+            <class name="eventhub.tests.EventsTests"/>
+            <class name="eventhub.tests.BookingsTests"/>
+            <class name="eventhub.tests.E2EFlowTests"/>
         </classes>
     </test>
 

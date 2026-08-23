@@ -1,4 +1,4 @@
-package applicationeventhub.services;
+package eventhub.services;
 
 import apiframework.core.ApiClient;
 import apiframework.core.ApiRequest;

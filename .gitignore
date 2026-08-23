@@ -110,3 +110,8 @@ local.properties
 *.jks
 credentials.json
 secrets.yaml
+
+# Secrets (apiframework.secrets.SecretStore) — real values never committed,
+# only the *.properties.example templates are.
+secrets/*.properties
+!secrets/*.properties.example

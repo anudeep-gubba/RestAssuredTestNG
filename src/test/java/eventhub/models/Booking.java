@@ -1,4 +1,4 @@
-package applicationeventhub.models;
+package eventhub.models;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 

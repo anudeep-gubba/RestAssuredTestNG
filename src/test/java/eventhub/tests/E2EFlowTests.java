@@ -1,7 +1,7 @@
-package applicationeventhub.tests;
+package eventhub.tests;
 
 import apiframework.context.ScenarioContext;
-import applicationeventhub.base.BaseTest;
+import eventhub.base.BaseTest;
 import org.testng.annotations.Test;
 
 import java.util.Map;

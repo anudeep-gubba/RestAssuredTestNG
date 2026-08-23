@@ -17,7 +17,11 @@
         <env>qa</env>
         <!-- Classpath folder ConfigManager reads <env>.properties from. The root-level
              config/ folder (mapped below) is kept out of src/ for easy, non-Java access. -->
-        <config.dir>applicationeventhub/config</config.dir>
+        <config.dir>eventhub/config</config.dir>
+        <!-- Classpath folder SecretStore reads secrets.properties (and <env>.secrets.properties)
+             from. The root-level secrets/ folder (mapped below) holds only *.properties.example
+             templates in git — real *.properties files are gitignored. -->
+        <secrets.dir>eventhub/secrets</secrets.dir>
 
         <rest-assured.version>5.5.6</rest-assured.version>
         <testng.version>7.11.0</testng.version>
@@ -76,17 +80,24 @@
 
     <build>
         <!-- Explicit testResources: keep the default src/test/resources, and additionally
-             map the root-level config/ folder onto the test classpath under
-             applicationeventhub/config, so ConfigManager (-Dconfig.dir=applicationeventhub/config)
-             finds it. Root config/ exists purely so environment properties are easy to find
-             and edit without digging into src/. -->
+             map the root-level config/ and secrets/ folders onto the test classpath under
+             eventhub/config and eventhub/secrets, so ConfigManager (-Dconfig.dir) and
+             SecretStore (-Dsecrets.dir) find them. Both live at the project root purely so
+             they're easy to find and edit without digging into src/. -->
         <testResources>
             <testResource>
                 <directory>src/test/resources</directory>
             </testResource>
             <testResource>
                 <directory>config</directory>
-                <targetPath>applicationeventhub/config</targetPath>
+                <targetPath>eventhub/config</targetPath>
+            </testResource>
+            <testResource>
+                <directory>secrets</directory>
+                <targetPath>eventhub/secrets</targetPath>
+                <!-- Only *.properties.example templates are ever present in git; if a
+                     developer has created a real local secrets.properties, still include
+                     it here (it's excluded from git, not from the build). -->
             </testResource>
         </testResources>
         <plugins>
@@ -101,6 +112,7 @@
                     <systemPropertyVariables>
                         <env>${env}</env>
                         <config.dir>${config.dir}</config.dir>
+                        <secrets.dir>${secrets.dir}</secrets.dir>
                     </systemPropertyVariables>
                 </configuration>
             </plugin>

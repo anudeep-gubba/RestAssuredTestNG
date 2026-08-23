@@ -1,6 +1,6 @@
-package applicationeventhub.tests;
+package eventhub.tests;
 
-import applicationeventhub.base.BaseTest;
+import eventhub.base.BaseTest;
 import org.testng.annotations.Test;
 
 /**

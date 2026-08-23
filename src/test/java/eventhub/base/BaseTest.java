@@ -1,12 +1,12 @@
-package applicationeventhub.base;
+package eventhub.base;
 
 import apiframework.core.ApiClient;
 import apiframework.data.TestDataManager;
-import applicationeventhub.auth.AuthManager;
-import applicationeventhub.services.AuthService;
-import applicationeventhub.services.BookingService;
-import applicationeventhub.services.EventService;
-import applicationeventhub.services.HealthService;
+import eventhub.auth.AuthManager;
+import eventhub.services.AuthService;
+import eventhub.services.BookingService;
+import eventhub.services.EventService;
+import eventhub.services.HealthService;
 import org.testng.annotations.BeforeClass;
 
 /**
@@ -18,15 +18,15 @@ import org.testng.annotations.BeforeClass;
  * thread, under TestNG's {@code parallel="classes"} execution) so classes never
  * see each other's events/bookings.</p>
  *
- * <p>This class, and everything under {@code applicationeventhub}, is the only
+ * <p>This class, and everything under {@code eventhub}, is the only
  * EventHub-specific part of the project. To reuse the framework (under
  * {@code apiframework} in src/main) for a different API, delete this package
- * and the {@code applicationeventhub} test resources and write a new one.</p>
+ * and the {@code eventhub} test resources and write a new one.</p>
  */
 public abstract class BaseTest {
 
     /** Classpath folder (relative to the test resources root) holding this application's JSON test data. */
-    private static final String TEST_DATA_DIR = "applicationeventhub/testdata";
+    private static final String TEST_DATA_DIR = "eventhub/testdata";
 
     protected final ApiClient apiClient = new ApiClient();
     protected final AuthService authService = new AuthService(apiClient);

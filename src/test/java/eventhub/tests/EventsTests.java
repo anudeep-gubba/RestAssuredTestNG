@@ -1,6 +1,6 @@
-package applicationeventhub.tests;
+package eventhub.tests;
 
-import applicationeventhub.base.BaseTest;
+import eventhub.base.BaseTest;
 import org.testng.annotations.Test;
 
 import java.util.Map;
@@ -47,7 +47,7 @@ public class EventsTests extends BaseTest {
         eventService.getById(token, id)
                 .verifyStatusCode(200)
                 .verifyField("data.id", id)
-                .verifyJsonSchema("applicationeventhub/schemas/event-schema.json");
+                .verifyJsonSchema("eventhub/schemas/event-schema.json");
     }
 
     @Test(groups = {"regression", "events"}, description = "Fetching a non-existent event returns 404")

@@ -26,8 +26,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 /**
  * Renders the suite's collected {@link TestRecord}s as one self-contained HTML file —
  * a Newman/Postman-style dashboard (summary cards, tests grouped by module, one
- * collapsed row per test, Expected/Actual instead of raw assertion sentences) rather
- * than the denser default ExtentReports Spark theme this replaced.
+ * collapsed row per test, Expected/Actual instead of raw assertion sentences). Built
+ * from scratch with no reporting library at all.
  *
  * <p>No external CSS/JS/fonts — everything is inlined, because this file has to open
  * standalone from disk (double-click, {@code file://}, a CI artifact download) with no

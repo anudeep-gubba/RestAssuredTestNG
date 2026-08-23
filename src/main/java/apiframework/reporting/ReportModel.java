@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Plain data collected during a test run — no HTML, no ExtentReports, no rendering
- * concerns. {@link ReportRecorder} fills this in as {@code ApiClient}/{@code
+ * Plain data collected during a test run — no HTML, no third-party reporting library,
+ * no rendering concerns. {@link ReportRecorder} fills this in as {@code ApiClient}/{@code
  * ApiResponse}/{@code TestReportListener} report what happened; {@link
  * HtmlReportRenderer} is the only class that turns it into a page, once, at suite end.
  */

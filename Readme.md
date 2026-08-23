@@ -585,7 +585,7 @@ Common validations:
 # 11. Reporting
 
 The framework writes its own lightweight HTML report — a Newman/Postman-style
-dashboard, not a dependency on ExtentReports or any other reporting library.
+dashboard, built from scratch with no third-party reporting library as a dependency.
 
 ```text
 reports/index.html

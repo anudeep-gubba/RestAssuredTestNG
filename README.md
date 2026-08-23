@@ -61,9 +61,17 @@ None of these packages reference EventHub, JSON field names, or endpoint paths.
 | `eventhub.base` | `BaseTest` — wires services + test data for every test class |
 | `eventhub.tests` | The actual `@Test` classes |
 
+## No testng.xml — everything is CLI-driven
+
+There is no suite XML file anywhere in this project:
+
+- **Test discovery**: Surefire's own default include patterns (`**/*Tests.java`) pick up every test class automatically — add a new `@Test` class under `eventhub.tests` and it runs on the next `mvn test`, nothing else to register.
+- **The Extent listener self-registers** via a `META-INF/services/org.testng.ITestNGListener` file shipped inside `apiframework` (`src/main/resources`) — TestNG's `ServiceLoader` picks it up automatically. No `<listeners>` block, no `@Listeners` annotation on any test class.
+- **Parallelism** (`parallel`/`threadCount`) and **group filtering** (`groups`/`excludedGroups`) are plain Maven/Surefire CLI flags — see [Running](#running). Stick to `-Dparallel=classes` (the default): `AuthManager`'s sandbox user is cached per-thread in `@BeforeClass`, so `-Dparallel=methods` would let methods of the same class land on different threads and each register its own user instead of sharing one, breaking assumptions like "the event this class created earlier is still visible."
+
 ## Why this API shape works well for parallel execution
 
-EventHub gives every registered account a fully isolated data sandbox (its own events and bookings). `AuthManager` exploits that: each test **class** — running on its own thread under `parallel="classes"` — registers its own throwaway user in `@BeforeClass`. That gives complete data isolation for free, with no shared mutable state:
+EventHub gives every registered account a fully isolated data sandbox (its own events and bookings). `AuthManager` exploits that: each test **class** — running on its own thread under `parallel="classes"` (the default — see [Running](#running)) — registers its own throwaway user in `@BeforeClass`. That gives complete data isolation for free, with no shared mutable state:
 
 ```
 Thread 1 → HealthAndConfigTests  → account A
@@ -132,24 +140,40 @@ Supported placeholders: `${RANDOM_EMAIL}`, `${RANDOM_STRING:n}`, `${RANDOM_PHONE
 
 ## Reporting
 
-`ExtentTestListener` (registered in `testng.xml`) drives ExtentReports automatically: every request/response `ApiClient` makes is buffered per-thread and attached to the report node for the test that made it, along with pass/fail status and the failure stack trace. No test ever calls `createTest()`, `log()`, or `flush()`.
+`ExtentTestListener` (self-registered — see [No testng.xml](#no-testngxml--everything-is-cli-driven)) drives ExtentReports automatically: every request/response `ApiClient` makes is buffered per-thread and attached to the report node for the test that made it, along with pass/fail status and the failure stack trace. No test ever calls `createTest()`, `log()`, or `flush()`.
 
 The Spark HTML report is written to **`index.html` at the project root** on every run — open it directly in a browser after `mvn test`.
 
 ## Running
 
+Everything below is a plain `mvn test` CLI flag — no suite XML file to edit for any of it.
+
 ```bash
-# Full regression (all classes, 4-way parallel)
+# Full regression — every *Tests.java class, parallel="classes" thread-count=4 (the defaults)
 mvn test
 
-# Fast smoke subset only (@Test(groups = "smoke"))
-mvn test -Dsurefire.suiteXmlFiles=testng-smoke.xml
+# Only @Test(groups = "smoke") methods, across all classes
+mvn test -Dgroups=smoke
+
+# Everything except a group
+mvn test -DexcludedGroups=e2e
+
+# Override parallelism (defaults: parallel=classes, threadCount=4 — set in pom.xml <properties>)
+mvn test -Dparallel=classes -DthreadCount=8
+mvn test -Dparallel=none              # sequential
+
+# Run one class or method (standard Surefire -Dtest, works as usual)
+mvn test -Dtest=AuthTests
+mvn test -Dtest=AuthTests#login_wrongPassword_returns400
 
 # Target a different environment (see config/*.properties)
 mvn test -Denv=staging
+
+# Combine freely
+mvn test -Dgroups=smoke -Denv=staging -Dparallel=classes -DthreadCount=2
 ```
 
-Running a single test from an IDE (not through Maven) needs the same JVM system properties Maven sets automatically: `-Denv=qa -Dconfig.dir=eventhub/config -Dsecrets.dir=eventhub/secrets`.
+Running a single test from an IDE (not through Maven) needs the same JVM system properties Maven sets automatically: `-Denv=qa -Dconfig.dir=eventhub/config -Dsecrets.dir=eventhub/secrets`. The Extent listener still self-registers via `ServiceLoader` either way.
 
 Logs go to `logs/framework.log` (INFO+, console mirrors the same).
 

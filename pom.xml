@@ -23,6 +23,14 @@
              templates in git — real *.properties files are gitignored. -->
         <secrets.dir>eventhub/secrets</secrets.dir>
 
+        <!-- Parallel execution defaults. Override on the CLI, e.g.
+             -Dparallel=methods -DthreadCount=8 — these are plain Maven properties
+             interpolated into the surefire config below, not hardcoded there,
+             so a CLI -D actually wins (a literal value in <configuration> would
+             otherwise always beat a same-named -D system property). -->
+        <parallel>classes</parallel>
+        <threadCount>4</threadCount>
+
         <rest-assured.version>5.5.6</rest-assured.version>
         <testng.version>7.11.0</testng.version>
         <jackson.version>2.18.2</jackson.version>
@@ -106,9 +114,14 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.2</version>
                 <configuration>
-                    <suiteXmlFiles>
-                        <suiteXmlFile>testng.xml</suiteXmlFile>
-                    </suiteXmlFiles>
+                    <!-- No testng.xml anywhere: test classes are auto-discovered by Surefire's
+                         default include patterns (**/*Tests.java matches every class here), the
+                         Extent listener self-registers via META-INF/services (see apiframework's
+                         src/main/resources), and parallelism/groups are both plain CLI overrides
+                         -Dparallel/-DthreadCount/-Dgroups/-DexcludedGroups — no pom.xml edit needed
+                         to change any of them. -->
+                    <parallel>${parallel}</parallel>
+                    <threadCount>${threadCount}</threadCount>
                     <systemPropertyVariables>
                         <env>${env}</env>
                         <config.dir>${config.dir}</config.dir>

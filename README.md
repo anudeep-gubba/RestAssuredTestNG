@@ -1,6 +1,15 @@
-# RestAssuredTestNG — EventHub API Automation Framework
+# RestAssuredTestNG — Reusable API Framework + EventHub Application
 
-A Java + Rest Assured + TestNG framework for the [EventHub](https://api.eventhub.rahulshettyacademy.com/api/docs/) ticket-booking API. Built so a tester writes **test data + a simple `@Test`**, and gets authentication, request execution, chaining, assertions, and an HTML report for free.
+A Java + Rest Assured + TestNG framework, split so the **core is reusable across projects** and only the **EventHub-specific pieces live under `src/test`**:
+
+```
+src/main/java/apiframework/...        <- reusable core. Knows nothing about EventHub.
+src/test/java/applicationeventhub/... <- EventHub-specific: services, models, auth, tests.
+src/test/resources/applicationeventhub/... <- EventHub test data + JSON schemas.
+config/                                <- environment properties (base URL, timeouts, report branding).
+```
+
+**To reuse this for a different API**: delete `src/test/java/applicationeventhub`, `src/test/resources/applicationeventhub`, and the contents of `config/`; write a new application package (services + models + tests) the same shape as `applicationeventhub`, plus new `config/<env>.properties`. `src/main/java/apiframework` doesn't change.
 
 ```java
 @Test
@@ -19,28 +28,37 @@ No request specs, no header/token plumbing, no manual `extent.log()` calls — t
 ## Architecture
 
 ```
-Test Layer        (src/test/java/eventhub/tests, base)
+Test Layer        (applicationeventhub.base, applicationeventhub.tests)
      ↓
-Service Layer     (eventhub.services — AuthService, EventService, BookingService, HealthService)
+Service Layer     (applicationeventhub.services — AuthService, EventService, BookingService, HealthService)
      ↓
-API Core          (eventhub.core — ApiRequest, ApiClient, ApiResponse, RetryPolicy)
+API Core          (apiframework.core — ApiRequest, ApiClient, ApiResponse, RetryPolicy)
      ↓
 Rest Assured
 ```
 
-Supporting components, each with one responsibility:
+### `apiframework` — reusable core (`src/main/java`)
 
 | Package | Responsibility |
 |---|---|
-| `eventhub.config` | Environment selection (`-Denv=qa\|staging\|prod`) + centralized properties |
-| `eventhub.core` | Builds and executes every HTTP call; the only place Rest Assured is touched |
-| `eventhub.auth` | Registers/caches a per-thread sandbox user and its JWT |
-| `eventhub.context` | `ScenarioContext` — thread-local scratch space for chaining values between calls |
-| `eventhub.data` | `TestDataManager` — loads JSON test data, resolves `${PLACEHOLDER}` tokens |
-| `eventhub.services` | Business-level operations tests actually call |
-| `eventhub.reporting` | ExtentReports wiring, driven automatically off TestNG events |
-| `eventhub.models` | Typed `Event`/`Booking` views for `response.as(...)` |
-| `eventhub.exceptions` | `ApiFrameworkException` for framework-level failures |
+| `apiframework.config` | Environment selection (`-Denv=qa\|staging\|prod`) + centralized properties, loaded from a classpath folder named by `-Dconfig.dir` |
+| `apiframework.core` | Builds and executes every HTTP call; the only place Rest Assured is touched; fluent `verify*` assertions; retry on idempotent GETs only |
+| `apiframework.context` | `ScenarioContext` — thread-local scratch space for chaining values between calls |
+| `apiframework.data` | `TestDataManager`/`DataGenerator` — loads JSON test data from a caller-specified folder, resolves `${PLACEHOLDER}` tokens |
+| `apiframework.reporting` | ExtentReports wiring, driven automatically off TestNG events; report title/name come from config, not hardcoded |
+| `apiframework.exceptions` | `ApiFrameworkException` for framework-level failures |
+
+None of these packages reference EventHub, JSON field names, or endpoint paths.
+
+### `applicationeventhub` — EventHub application (`src/test/java`)
+
+| Package | Responsibility |
+|---|---|
+| `applicationeventhub.services` | `AuthService`/`EventService`/`BookingService`/`HealthService` — EventHub's actual endpoints |
+| `applicationeventhub.auth` | `AuthManager` — registers/caches a per-thread EventHub sandbox user |
+| `applicationeventhub.models` | `Event`/`Booking` — typed views of EventHub response bodies |
+| `applicationeventhub.base` | `BaseTest` — wires services + test data for every test class |
+| `applicationeventhub.tests` | The actual `@Test` classes |
 
 ## Why this API shape works well for parallel execution
 
@@ -53,11 +71,34 @@ Thread 3 → EventsTests           → account C → its own events
 Thread 4 → BookingsTests         → account D → its own events/bookings
 ```
 
-`ScenarioContext` and `ReportContext` are `ThreadLocal`-backed for the same reason — no cross-test contamination, no synchronization needed.
+`ScenarioContext` and `ReportContext` (both in `apiframework`) are `ThreadLocal`-backed for the same reason — no cross-test contamination, no synchronization needed.
+
+## Configuration (`config/` at the project root)
+
+Kept outside `src/` so anyone can find and edit environment values without digging through Maven resource folders:
+
+```
+config/
+  qa.properties
+  staging.properties
+  prod.properties
+```
+
+Maven copies this folder onto the test classpath at `applicationeventhub/config` (see `pom.xml`'s `<testResources>`), and `-Dconfig.dir=applicationeventhub/config` (set by default in `pom.xml`) tells `ConfigManager` where to look. Each file holds:
+
+```properties
+base.url=https://api.eventhub.rahulshettyacademy.com/api
+request.timeout.ms=15000
+retry.count=2
+report.title=EventHub API Automation Report
+report.name=EventHub API Automation Framework
+```
+
+Reusing the framework for another project: point `config.dir` at that project's config folder (or keep using root `config/` with different values) — no Java changes needed either way.
 
 ## Test data
 
-`src/test/resources/testdata/*.json` holds named datasets, resolved fresh on every `testData.getMap(...)` call:
+`src/test/resources/applicationeventhub/testdata/*.json` holds named datasets, resolved fresh on every `testData.getMap(...)` call:
 
 ```json
 {
@@ -86,11 +127,13 @@ mvn test
 # Fast smoke subset only (@Test(groups = "smoke"))
 mvn test -Dsurefire.suiteXmlFiles=testng-smoke.xml
 
-# Target a different environment (see src/main/resources/config/*.properties)
+# Target a different environment (see config/*.properties)
 mvn test -Denv=staging
 ```
 
-Logs go to `logs/framework.log` (INFO+ for `eventhub.*`, console mirrors the same).
+Running a single test from an IDE (not through Maven) needs the same two JVM system properties Maven sets automatically: `-Denv=qa -Dconfig.dir=applicationeventhub/config`.
+
+Logs go to `logs/framework.log` (INFO+, console mirrors the same).
 
 ## Test coverage
 
@@ -112,8 +155,16 @@ A few points where the live API's actual behavior differs from its published doc
 
 ## Extending
 
-1. Add/edit a dataset in `src/test/resources/testdata/*.json`.
-2. Call the relevant `*Service` method from a `@Test` in `src/test/java/eventhub/tests`.
+1. Add/edit a dataset in `src/test/resources/applicationeventhub/testdata/*.json`.
+2. Call the relevant `*Service` method from a `@Test` in `src/test/java/applicationeventhub/tests`.
 3. Chain with `ScenarioContext.set/get` if a later step needs an earlier value.
 4. Assert with `ApiResponse`'s `verify*` methods.
 5. Run `mvn test` and open `index.html`.
+
+## Reusing for a different project
+
+1. Delete `src/test/java/applicationeventhub`, `src/test/resources/applicationeventhub`, and the properties in `config/`.
+2. Create a new package under `src/test/java` (any name) shaped like `applicationeventhub` was: `services`, `models` (optional), `base`, `tests`.
+3. Add `config/<env>.properties` with at least `base.url`.
+4. Point `pom.xml`'s `config.dir` testResource `targetPath` and system property at your new package name (or keep the folder name `applicationeventhub` if you'd rather not touch `pom.xml`).
+5. `src/main/java/apiframework` needs no changes.

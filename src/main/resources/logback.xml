@@ -15,12 +15,13 @@
         </encoder>
     </appender>
 
-    <!-- Keep third-party libraries quiet; framework and test packages carry the signal -->
-    <logger name="eventhub" level="INFO"/>
+    <!-- Keep third-party libraries quiet; everything else (framework + any
+         application code under test/) logs at INFO by default via root. -->
     <logger name="org.testng" level="WARN"/>
     <logger name="io.restassured" level="WARN"/>
+    <logger name="org.apache.http" level="WARN"/>
 
-    <root level="WARN">
+    <root level="INFO">
         <appender-ref ref="CONSOLE"/>
         <appender-ref ref="FILE"/>
     </root>

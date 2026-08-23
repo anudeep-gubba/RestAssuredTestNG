@@ -1,0 +1,24 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="EventHub API Smoke Suite" parallel="classes" thread-count="4">
+
+    <listeners>
+        <listener class-name="eventhub.reporting.ExtentTestListener"/>
+    </listeners>
+
+    <!-- Fast, high-value subset: only @Test methods tagged "smoke". -->
+    <test name="EventHub Smoke">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="eventhub.tests.HealthAndConfigTests"/>
+            <class name="eventhub.tests.AuthTests"/>
+            <class name="eventhub.tests.EventsTests"/>
+            <class name="eventhub.tests.BookingsTests"/>
+            <class name="eventhub.tests.E2EFlowTests"/>
+        </classes>
+    </test>
+
+</suite>

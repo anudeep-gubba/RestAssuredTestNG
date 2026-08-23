@@ -1,0 +1,20 @@
+{
+  "validBooking": {
+    "customerName": "Priya Sharma",
+    "customerEmail": "${RANDOM_EMAIL}",
+    "customerPhone": "${RANDOM_PHONE}",
+    "quantity": 2
+  },
+  "singleSeatBooking": {
+    "customerName": "Rahul Verma",
+    "customerEmail": "${RANDOM_EMAIL}",
+    "customerPhone": "${RANDOM_PHONE}",
+    "quantity": 1
+  },
+  "excessiveQuantityBooking": {
+    "customerName": "Greedy Customer",
+    "customerEmail": "${RANDOM_EMAIL}",
+    "customerPhone": "${RANDOM_PHONE}",
+    "quantity": 999
+  }
+}

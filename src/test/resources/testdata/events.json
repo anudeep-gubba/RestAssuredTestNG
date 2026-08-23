@@ -1,0 +1,35 @@
+{
+  "validEvent": {
+    "title": "${RANDOM_TITLE}",
+    "description": "Created by the automated API test suite.",
+    "category": "Workshop",
+    "venue": "Automation Test Hall",
+    "city": "Bangalore",
+    "eventDate": "${FUTURE_DATE:45}",
+    "price": 499,
+    "totalSeats": 25,
+    "imageUrl": "https://example.com/banner.jpg"
+  },
+  "minimalEvent": {
+    "title": "${RANDOM_TITLE}",
+    "category": "Conference",
+    "venue": "Minimal Venue",
+    "city": "Pune",
+    "eventDate": "${FUTURE_DATE:60}",
+    "price": 0,
+    "totalSeats": 1
+  },
+  "updatedEvent": {
+    "title": "${RANDOM_TITLE} (Updated)",
+    "description": "Updated by the automated API test suite.",
+    "category": "Workshop",
+    "venue": "Updated Test Hall",
+    "city": "Chennai",
+    "eventDate": "${FUTURE_DATE:50}",
+    "price": 599,
+    "totalSeats": 30
+  },
+  "missingRequiredFieldsEvent": {
+    "description": "Missing every required field."
+  }
+}

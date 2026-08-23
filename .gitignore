@@ -87,6 +87,7 @@ allure-report/
 extent-reports/
 reports/
 screenshots/
+logs/
 
 # Environment variables
 .env

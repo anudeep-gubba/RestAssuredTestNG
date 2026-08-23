@@ -1,0 +1,14 @@
+{
+  "validUser": {
+    "email": "${RANDOM_EMAIL}",
+    "password": "Secret123"
+  },
+  "shortPasswordUser": {
+    "email": "${RANDOM_EMAIL}",
+    "password": "123"
+  },
+  "invalidEmailUser": {
+    "email": "not-an-email",
+    "password": "Secret123"
+  }
+}

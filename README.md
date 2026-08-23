@@ -183,7 +183,7 @@ Logs go to `logs/framework.log` (INFO+, console mirrors the same).
 |---|---|
 | `HealthAndConfigTests` | `GET /health`, `GET /config` |
 | `AuthTests` | register (success, duplicate email, invalid email, short password), login (success, wrong password, unknown user), `GET /auth/me` (with/without token) |
-| `EventsTests` | full CRUD, missing-field validation, unauthenticated 401, 404s, category filtering, JSON Schema validation |
+| `EventsTests` | full CRUD, missing-field validation, unauthenticated 401, 404s, category/city filtering, JSON Schema validation |
 | `BookingsTests` | booking creation + seat decrement, excessive-quantity validation, non-existent-event 404, lookup by ID/reference, cancellation + seat restoration, filtering |
 | `E2EFlowTests` | chained flows: create event → book → verify seats → cancel → verify restored → booking gone; create → update → delete → verify gone |
 
@@ -195,13 +195,83 @@ A few points where the live API's actual behavior differs from its published doc
 - Cancelling a booking (`DELETE /bookings/{id}`) hard-deletes it — a subsequent `GET` returns 404, not a `cancelled` status.
 - `price`/`totalPrice` are returned as numeric **strings**, not JSON numbers.
 
-## Extending
+## Writing a new test
 
-1. Add/edit a dataset in `src/test/resources/eventhub/testdata/*.json`.
-2. Call the relevant `*Service` method from a `@Test` in `src/test/java/eventhub/tests`.
-3. Chain with `ScenarioContext.set/get` if a later step needs an earlier value.
-4. Assert with `ApiResponse`'s `verify*` methods.
-5. Run `mvn test` and open `index.html`.
+There's no suite file to register anything in (see [No testng.xml](#no-testngxml--everything-is-cli-driven)) — a new `@Test` method just needs to exist to run on the next `mvn test`. Which file(s) you touch depends on how much of what you need already exists:
+
+| What you're adding | File(s) to touch |
+|---|---|
+| An assertion on an endpoint/dataset the framework already exercises | Just the `@Test` method, in the matching class under `src/test/java/eventhub/tests/` |
+| The same, but with different field values | + a new key in the matching `src/test/resources/eventhub/testdata/*.json` file |
+| A call to an endpoint no `*Service` method wraps yet | + a method on the matching class in `src/test/java/eventhub/services/` |
+| A whole new area of the API | A new `*Service` class, optionally a new `testdata/*.json` file, and a new `*Tests.java extends BaseTest` class |
+
+### Worked example: adding `listEvents_withCityFilter_returnsOnlyMatchingCity`
+
+This is a real test added to `EventsTests.java` — `GET /events` supports filtering by `city` the same way it does by `category` (already tested), but nothing exercised it yet. It needed **one file changed, zero new files**, because `events.validEvent` in the test data already sets `city: "Bangalore"`.
+
+**`src/test/java/eventhub/tests/EventsTests.java`** — add a method next to the existing category-filter test:
+
+```java
+@Test(groups = {"regression", "events"}, description = "Listing events with a city filter returns only matching events")
+public void listEvents_withCityFilter_returnsOnlyMatchingCity() {
+    createEvent(testData.getMap("events.validEvent")); // ensure at least one Bangalore event exists
+
+    eventService.list(token, Map.of("city", "Bangalore", "limit", 50))
+            .verifyStatusCode(200)
+            .verifyField("success", true)
+            .verifyEachElement("data", "city", "Bangalore");
+}
+```
+
+Run just that one method, then the whole class:
+
+```bash
+mvn test -Dtest=EventsTests#listEvents_withCityFilter_returnsOnlyMatchingCity
+mvn test -Dtest=EventsTests
+```
+
+Open `index.html` — the new test shows up automatically with its request/response history, no reporting code written.
+
+### If the value you need doesn't exist in test data yet
+
+Add a key next to the others in the relevant `testdata/*.json` file — e.g. in `events.json`:
+
+```json
+"mumbaiEvent": {
+  "title": "${RANDOM_TITLE}",
+  "category": "Concert",
+  "venue": "NSCI Dome",
+  "city": "Mumbai",
+  "eventDate": "${FUTURE_DATE:30}",
+  "price": 999,
+  "totalSeats": 100
+}
+```
+
+then reference it the same way: `testData.getMap("events.mumbaiEvent")`. Placeholders: `${RANDOM_EMAIL}`, `${RANDOM_STRING:n}`, `${RANDOM_PHONE}`, `${RANDOM_TITLE}`, `${FUTURE_DATE:daysAhead}`, `${RANDOM_INT:min-max}` (see [Test data](#test-data)).
+
+### If the endpoint has no service method yet
+
+Add one to the matching class in `src/test/java/eventhub/services/` — every method follows the same shape (build an `ApiRequest`, hand it to `apiClient.execute(...)`), e.g. `EventService.getById`:
+
+```java
+public ApiResponse getById(String token, int id) {
+    return apiClient.execute(ApiRequest.get("/events/{id}").bearerToken(token).pathParam("id", id));
+}
+```
+
+### If it's a whole new area of the API (a new base path)
+
+1. `src/test/java/eventhub/services/YourThingService.java` — same shape as `EventService`.
+2. `src/test/resources/eventhub/testdata/yourthing.json` — if you need request bodies.
+3. `src/test/java/eventhub/tests/YourThingTests.java extends BaseTest` — wire `yourThingService = new YourThingService(apiClient)` into `BaseTest` alongside the others, then write `@Test` methods.
+
+No suite XML, no listener registration, nothing else — it's picked up the moment the class exists.
+
+### Chaining values between steps
+
+Use `ScenarioContext.set("key", value)` / `ScenarioContext.<Type>get("key")` when a later call in the same test needs a value from an earlier one (see `E2EFlowTests` for full examples) — it's `ThreadLocal`-backed so parallel test classes never collide.
 
 ## Reusing for a different project
 

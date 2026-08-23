@@ -96,6 +96,16 @@ public class EventsTests extends BaseTest {
                 .verifyEachElement("data", "category", "Workshop");
     }
 
+    @Test(groups = {"regression", "events"}, description = "Listing events with a city filter returns only matching events")
+    public void listEvents_withCityFilter_returnsOnlyMatchingCity() {
+        createEvent(testData.getMap("events.validEvent")); // ensure at least one Bangalore event exists
+
+        eventService.list(token, Map.of("city", "Bangalore", "limit", 50))
+                .verifyStatusCode(200)
+                .verifyField("success", true)
+                .verifyEachElement("data", "city", "Bangalore");
+    }
+
     private int createEvent(Map<String, Object> body) {
         return eventService.create(token, body)
                 .verifyStatusCode(201)
